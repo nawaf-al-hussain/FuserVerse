@@ -1,0 +1,66 @@
+# Tasks — the live board
+
+Agents claim tasks here (and in the registry). Statuses: `open` → `claimed` →
+`in-review` → `done` (with evidence) or `blocked` (with reason). Append claim
+lines; never rewrite history rows. Task ids are stable and referenced in commit
+messages.
+
+## Phase 0 — asset foundation
+
+| Id | Task | Status | Owner | Evidence |
+| --- | --- | --- | --- | --- |
+| fv-00 | Bootstrap repo: foundation + assets + viewer + all docs | **done** | owner/Z.ai | 2026-12-28 bootstrap commits on `main`; GLB `a1407780`, 357 clips, 100 rigs, viewer patched |
+
+## Phase 1 — 357 clips on the native rig
+
+| Id | Task | Status | Owner | Evidence |
+| --- | --- | --- | --- | --- |
+| fv-01 | Game-budget loading of the 357-clip GLB (subset loading by family, `data.json`-driven) | open | — | |
+| fv-02 | Extend `src/player/spider/clips.js` table to the FuserVerse vocabulary (families, loops, paces, crossfades, fallbacks) | open | — | |
+| fv-03 | State-machine mapping per `GAMEPLAY-SPEC.md` (mechanic → clip rows), with constant-RootT handling | open | — | |
+| fv-04 | In-game vs. viewer ground-truth harness (pose + foot-plant comparisons) | open | — | |
+
+## Phase 2 — SMU roster in-game
+
+| Id | Task | Status | Owner | Evidence |
+| --- | --- | --- | --- | --- |
+| fv-05 | Retarget at game runtime (port from `viewer/utils/smu-retarget.js`; offline rest-pose precompute) | open | — | |
+| fv-06 | Texture pipeline in-game: resolver + sanity pass (v35 pattern) at load | open | — | |
+| fv-07 | Rig cache + LOD/budget policy for SMU figures | open | — | |
+| fv-08 | Roster UI: select any of 100 SMU models (foundation wardrobe/person pattern) | open | — | |
+| fv-09 | 100-rig × core-state in-game smoke test (browser) | open | — | |
+
+## Phase 3 — mechanics 1:1
+
+| Id | Task | Status | Owner | Evidence |
+| --- | --- | --- | --- | --- |
+| fv-10 | Locomotion pacing + blend tree on authentic paces | open | — | |
+| fv-11 | Jump/land vocabulary + by-speed takeoff/landing picks | open | — | |
+| fv-12 | Glide family + additive pose; travel driven by motor (constant-RootT rule) | open | — | |
+| fv-13 | Swing arcs from RootT-authored clips; release/takeoff on upswing | open | — | |
+| fv-14 | Wall crawl + zip operations (per-axis RootT rule) | open | — | |
+| fv-15 | Combat idles/runs; combo chain spec (needs owner captures — see GAMEPLAY-SPEC open questions) | open | — | |
+| fv-16 | Emotes/poses set | open | — | |
+
+## Phase 4 — Cloudflare deployment
+
+| Id | Task | Status | Owner | Evidence |
+| --- | --- | --- | --- | --- |
+| fv-20 | Owner provides Cloudflare API token; create D1 `fuserverse-play`; apply `worker/*.sql` | **blocked** (token pending) | owner | |
+| fv-21 | Uncomment `wrangler.jsonc` D1 block with new id; asset cache-header check (~230 MB) | open | — | |
+| fv-22 | First `npm run deploy` from `main`; record in DEPLOYMENTS.md + registry | open | — | |
+
+## Phase 5 — multiplayer
+
+| Id | Task | Status | Owner | Evidence |
+| --- | --- | --- | --- | --- |
+| fv-30 | Wire extension for mechanic states (glide/swing phase/tricks/combat) — contract change, owner approval required | open | — | |
+| fv-31 | Remote-rig path: trace → controller for SMU rigs | open | — | |
+| fv-32 | Two-peer end-to-end test (foundation `tools/crowd/` + e2e scripts) | open | — | |
+
+## Policy / documentation
+
+| Id | Task | Status | Owner | Evidence |
+| --- | --- | --- | --- | --- |
+| fv-40 | Keep `CONTEXT-CHATGPT.md` current with every material change | ongoing | all agents | |
+| fv-41 | Update `ARCHITECTURE.md` when layers change | ongoing | all agents | |

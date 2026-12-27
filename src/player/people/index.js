@@ -1,0 +1,130 @@
+// Who can play. Rook is built in, from the scene pack. Each other person is
+// a module and a model of their own (see scripts/person.py), fetched only
+// when chosen, so the game loads no more for Rook than before. `picture` is
+// their portrait, painted by the game itself (head and shoulders, in their
+// own outfit), for the Character panel and its menu entry. `outfit` is the
+// one they wear until the player picks another.
+export const people = [
+  {id:'rook', picture:new URL('../../../art/people/rook.webp',import.meta.url).href, name:'Rook', outfit:'tide'},
+  {id:'tam', picture:new URL('../../../art/people/tam.webp',import.meta.url).href, name:'Tam', outfit:'tide', look:()=>import('./tam.js').then(m=>m.look)},
+  {id:'nia', picture:new URL('../../../art/people/nia.webp',import.meta.url).href, name:'Nia', outfit:'chalk', look:()=>import('./nia.js').then(m=>m.look)},
+  {id:'kai', picture:new URL('../../../art/people/kai.webp',import.meta.url).href, name:'Kai', outfit:'moss', look:()=>import('./kai.js').then(m=>m.look)},
+  // The native spider characters (docs/NATIVE-MODELS.md): their whole body
+  // is their pack, so like Rook they carry no look module of their own, and
+  // no painted portrait yet — the panel shows their name alone.
+  // Alex Ross and both Miles Morales packs (miles, miles-fn) retired
+  // 2026-12-26 on the owner's call — the .obj lane gave up on them; the
+  // record of every attempt and the measured findings live in
+  // docs/NATIVE-MODELS.md (§5 forensics, the surgery record, §10).
+  {id:'gwen', name:'Spider-Gwen', outfit:'tide', native:true},
+  {id:'ghost', name:'Ghost Spider', outfit:'tide', native:true},
+  {id:'iron', name:'Iron Spider', outfit:'tide', native:true},
+  // The Spider-Man Unlimited roster (scripts/su-native.mjs): one pack
+  // per rip, registered in rip order — 97 of them, the whole drop minus
+  // the three sources already on the roster above.
+  {id:'1602-spider-man', name:'1602 Spider-Man', outfit:'tide', native:true},
+  {id:'agent-anti-venom', name:'Agent Anti-Venom', outfit:'tide', native:true},
+  {id:'agent-nine', name:'Agent Nine', outfit:'tide', native:true},
+  {id:'agent-venom', name:'Agent Venom', outfit:'tide', native:true},
+  {id:'agent-venom-flash-thompson-unmasked', name:'Agent Venom (Flash Thompson Unmasked)', outfit:'tide', native:true},
+  {id:'agony', name:'Agony', outfit:'tide', native:true},
+  {id:'ai-apaec', name:'Ai Apaec', outfit:'tide', native:true},
+  {id:'alistair-smythe', name:'Alistair Smythe', outfit:'tide', native:true},
+  {id:'all-new-agent-venom', name:'All-New Agent Venom', outfit:'tide', native:true},
+  {id:'all-new-spider-man-2099', name:'All-New Spider-Man 2099', outfit:'tide', native:true},
+  {id:'ana-soria', name:'Ana Soria', outfit:'tide', native:true},
+  {id:'anansi-the-spider-god', name:'Anansi the Spider God', outfit:'tide', native:true},
+  {id:'ancient-venom', name:'Ancient Venom', outfit:'tide', native:true},
+  {id:'annie-parker', name:'Annie Parker', outfit:'tide', native:true},
+  {id:'anti-venom', name:'Anti-Venom', outfit:'tide', native:true},
+  {id:'arachno-man', name:'Arachno-Man', outfit:'tide', native:true},
+  {id:'ara-a', name:'Araña', outfit:'tide', native:true},
+  {id:'assassin-spider-man', name:'Assassin Spider-Man', outfit:'tide', native:true},
+  {id:'baal', name:'Baal', outfit:'tide', native:true},
+  {id:'battle-damaged-spider-man', name:'Battle-Damaged Spider-Man', outfit:'tide', native:true},
+  {id:'betty-brant-spider-girl', name:'Betty Brant (Spider-Girl)', outfit:'tide', native:true},
+  {id:'big-time-spider-man-sonic', name:'Big Time Spider-Man (Sonic)', outfit:'tide', native:true},
+  {id:'big-time-spider-man-stealth', name:'Big Time Spider-Man (Stealth)', outfit:'tide', native:true},
+  {id:'black-cat', name:'Black Cat', outfit:'tide', native:true},
+  {id:'black-cat-inkling', name:'Black Cat (Inkling)', outfit:'tide', native:true},
+  {id:'black-suit-kraven', name:'Black Suit Kraven', outfit:'tide', native:true},
+  {id:'black-suit-spider-girl', name:'Black Suit Spider-Girl', outfit:'tide', native:true},
+  {id:'black-suit-spider-man-2018', name:'Black Suit Spider-Man (2018)', outfit:'tide', native:true},
+  {id:'black-suit-swiney-girl', name:'Black Suit Swiney-Girl', outfit:'tide', native:true},
+  {id:'black-tarantula', name:'Black Tarantula', outfit:'tide', native:true},
+  {id:'blood-spider', name:'Blood Spider', outfit:'tide', native:true},
+  {id:'blood-spider-modern', name:'Blood Spider (Modern)', outfit:'tide', native:true},
+  {id:'bombshell', name:'Bombshell', outfit:'tide', native:true},
+  {id:'bullet-points-spider-man', name:'Bullet Points Spider-Man', outfit:'tide', native:true},
+  {id:'bulletproof-spider-armor', name:'Bulletproof Spider-Armor', outfit:'tide', native:true},
+  {id:'buzz', name:'Buzz', outfit:'tide', native:true},
+  {id:'captain-spider', name:'Captain Spider', outfit:'tide', native:true},
+  {id:'carlie-cooper-spider-island', name:'Carlie Cooper (Spider Island)', outfit:'tide', native:true},
+  {id:'carnage', name:'Carnage', outfit:'tide', native:true},
+  {id:'carnage-venomverse', name:'Carnage (Venomverse)', outfit:'tide', native:true},
+  {id:'classic-spider-woman', name:'Classic Spider-Woman', outfit:'tide', native:true},
+  {id:'classic-superior-spider-man', name:'Classic Superior Spider-Man', outfit:'tide', native:true},
+  {id:'clone-hunter-spider-man', name:'Clone Hunter Spider-Man', outfit:'tide', native:true},
+  {id:'cosmic-spider-man', name:'Cosmic Spider-Man', outfit:'tide', native:true},
+  {id:'cyber-scarlet-spider', name:'Cyber Scarlet Spider', outfit:'tide', native:true},
+  {id:'cyborg-spider-man', name:'Cyborg Spider-Man', outfit:'tide', native:true},
+  {id:'dead-aim', name:'Dead Aim', outfit:'tide', native:true},
+  {id:'deathstorm', name:'Deathstorm', outfit:'tide', native:true},
+  {id:'devil-spider-ii', name:'Devil Spider Ii', outfit:'tide', native:true},
+  {id:'dormammuverse-spider-man', name:'Dormammuverse Spider-Man', outfit:'tide', native:true},
+  {id:'dr-aikman-spider-man', name:'Dr. Aikman Spider-Man', outfit:'tide', native:true},
+  {id:'dusk', name:'Dusk', outfit:'tide', native:true},
+  {id:'earth-x-spider-man', name:'Earth X Spider-Man', outfit:'tide', native:true},
+  {id:'electro-proof-spider-man', name:'Electro-Proof Spider-Man', outfit:'tide', native:true},
+  {id:'ends-of-the-earth-spider-man', name:'Ends of the Earth Spider-Man', outfit:'tide', native:true},
+  {id:'exoskeleton-ara-a', name:'Exoskeleton Araña', outfit:'tide', native:true},
+  {id:'ezekiel', name:'Ezekiel', outfit:'tide', native:true},
+  {id:'father-spider', name:'Father Spider', outfit:'tide', native:true},
+  {id:'fear-itself-spider-man', name:'Fear Itself Spider-Man', outfit:'tide', native:true},
+  {id:'flipside', name:'Flipside', outfit:'tide', native:true},
+  {id:'future-foundation-spider-man', name:'Future Foundation Spider-Man', outfit:'tide', native:true},
+  {id:'guardian-spider-clone', name:'Guardian (Spider-Clone)', outfit:'tide', native:true},
+  {id:'gwenom', name:'Gwenom', outfit:'tide', native:true},
+  {id:'hammerhead-inkling', name:'Hammerhead (Inkling)', outfit:'tide', native:true},
+  {id:'helix-rafael-carago', name:'Helix (Rafael Carago)', outfit:'tide', native:true},
+  {id:'hornet', name:'Hornet', outfit:'tide', native:true},
+  {id:'house-of-m-spider-man', name:'House of M Spider-Man', outfit:'tide', native:true},
+  {id:'hunter-ara-a-anya-corazon', name:'Hunter Araña (Anya Corazon)', outfit:'tide', native:true},
+  {id:'ichor', name:'Ichor', outfit:'tide', native:true},
+  {id:'iguana', name:'Iguana', outfit:'tide', native:true},
+  {id:'iron-spider', name:'Iron Spider', outfit:'tide', native:true},
+  {id:'iron-spider-infinity-war', name:'Iron Spider (Infinity War)', outfit:'tide', native:true},
+  {id:'j-jonah-jameson', name:'J. Jonah Jameson', outfit:'tide', native:true},
+  {id:'jessica-drew', name:'Jessica Drew', outfit:'tide', native:true},
+  {id:'knull', name:'Knull', outfit:'tide', native:true},
+  {id:'kung-fu-spider-man', name:'Kung Fu Spider-Man', outfit:'tide', native:true},
+  {id:'lady-spider', name:'Lady Spider', outfit:'tide', native:true},
+  {id:'lasher', name:'Lasher', outfit:'tide', native:true},
+  {id:'lasher-cell-12', name:'Lasher (Cell-12)', outfit:'tide', native:true},
+  {id:'last-stand-spider-man', name:'Last Stand Spider-Man', outfit:'tide', native:true},
+  {id:'little-venom', name:'Little Venom', outfit:'tide', native:true},
+  {id:'lizard-spider', name:'Lizard-Spider', outfit:'tide', native:true},
+  {id:'mac-gargan-inkling', name:'Mac Gargan (Inkling)', outfit:'tide', native:true},
+  {id:'mace', name:'Mace', outfit:'tide', native:true},
+  {id:'madame-web', name:'Madame Web', outfit:'tide', native:true},
+  {id:'mangaverse-black-cat', name:'Mangaverse Black Cat', outfit:'tide', native:true},
+  {id:'mangaverse-spider-man', name:'Mangaverse Spider-Man', outfit:'tide', native:true},
+  {id:'mangaverse-spider-woman', name:'Mangaverse Spider-Woman', outfit:'tide', native:true},
+  {id:'mania', name:'Mania', outfit:'tide', native:true},
+  {id:'maniac-lee-price', name:'Maniac (Lee Price)', outfit:'tide', native:true},
+  {id:'mary-jane-spider-island', name:'Mary Jane (Spider Island)', outfit:'tide', native:true},
+  {id:'mary-jane-in-a-regent-power-suit', name:'Mary Jane In A Regent Power Suit', outfit:'tide', native:true},
+  {id:'all-new-spider-man', name:'All-New Spider-Man', outfit:'tide', native:true},
+  {id:'spidergwen2', name:'spidergwen2', outfit:'tide', native:true},
+  {id:'spiderham', name:'spiderham', outfit:'tide', native:true},
+  {id:'spidermanhomecoming', name:'spidermanhomecoming', outfit:'tide', native:true},
+  {id:'spidervenom', name:'spidervenom', outfit:'tide', native:true},
+  // Spider-Man himself, the TASM2 pack (docs/NATIVE-MODELS.md), joins at the
+  // end like every native before him. The scene's default has played him
+  // all along, but the menu gave no way to pick him — the 2026-12-22 report
+  // ("TASM2 Spider-Man is not in the select menu") again, after the roster
+  // rebuild stood him down to the default slot alone.
+  {id:'spider', name:'Spider-Man', outfit:'tide', native:true},
+]
+export const rook = people[0]
+export const person = id => people.find(p => p.id === id)
