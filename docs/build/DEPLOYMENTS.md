@@ -2781,3 +2781,45 @@ chain started green:
 `index-BJr9uxeO.js`; no FuserVerse worker exists yet (`wrangler deploy` never
 ran). The registry `lastDeploy` still points at the swing baseline above.
 
+---
+
+## Registry correction — deployment state separated from the swing reference baseline (2026-12-28)
+
+**Session:** docs (Z.ai), executing the owner's corrective work order
+(P0 → P3), checked in on `main` @ `fc57083` (anonymous clone; **no credentials
+used, requested, transmitted, or stored** — registry rule 7).
+
+**What was wrong.** The first-deploy attempt (record above) needed
+`deploy:check` green, and the check dies on `lastDeploy: null` — so that
+session wrote the **swing foundation's** live bundle (`index-BJr9uxeO.js`,
+worker `ea8fcb3c`) into the registry's `lastDeploy`. That conflated two repos'
+production states: `REGISTRY.md`'s own schema says `lastDeploy` is
+FuserVerse's production and "`null` until the first FuserVerse deploy (P4)",
+and no FuserVerse worker has ever existed. The conflation also guaranteed
+staleness — the swing mainline deployed again hours later (it served
+`index-B1jCZp6d.js` by the time of this correction), which made a FuserVerse
+record fail against a repo it does not describe.
+
+**Repair (bookkeeping only).** Registry machine block: `lastDeploy` → `null`
+(the schema-correct pre-P4 state); the swing snapshot moved to a new
+`foundationReferenceBaseline` field, labelled reference-only with its
+staleness noted inside; the schema paragraph states the separation and that no
+parser may read the baseline as FuserVerse production state. The append-only
+ledger gained one correction line plus the session's check-in and close-out;
+all prior lines untouched. `deploy_stale_check.mjs`, `agent-preflight.mjs` and
+`agent-context.mjs` read `lastDeploy` and are foundation layer — **not
+changed**; the semantic gap (`deploy_stale_check.mjs` die(2) on null) and the
+preflight schema-expectation drift (`etj.registry/2` vs the declared
+`fv.registry/1`) are filed as fv-45 for owner approval.
+
+**Consequence (intended).** Until the first real FuserVerse deploy records its
+own baseline, `npm run deploy:check` exits 2 (`lastDeploy: null`) — a truthful
+hard stop, not a defect. Production state remains unchanged: `swing` serves
+whatever its mainline last deployed; FuserVerse has never deployed.
+
+**Provenance note (honesty).** The corrective session's commits existed only
+in the sandbox and were lost to a session recycle before push. They are
+re-landed from the persisted session report
+(`download/FUSERVERSE-CORRECTIVE-SESSION-REPORT.md`, base and final SHAs
+recorded there) — same content and intent, new commit SHAs.
+

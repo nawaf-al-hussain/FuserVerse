@@ -65,7 +65,12 @@ scope paths, ISO timestamp, one-line task. Remove your entry at check-out;
 claims older than 24 h are expired (preflight warns, and takeover is by
 append). `lastDeploy`: exactly what production serves right now — bundle name,
 full sha256, worker version, date, record pointer; `null` until the first
-FuserVerse deploy (P4).
+FuserVerse deploy (P4). `foundationReferenceBaseline`: a read-only snapshot of
+the swing foundation's production, kept for deploy-staleness reference only —
+it is **never** a record of this repo's production, and no parser may read it
+as one. `lastDeploy` records only FuserVerse's own deploys and stays `null`
+until the first one (P4); `deploy:check` exits 2 on `null` — the intended,
+truthful hard stop.
 
 ```registry
 
@@ -74,12 +79,13 @@ FuserVerse deploy (P4).
   "schema": "fv.registry/1",
   "mainline": "main",
   "sessions": [],
-  "lastDeploy": {
+  "lastDeploy": null,
+  "foundationReferenceBaseline": {
     "bundle": "index-BJr9uxeO.js",
     "sha256": "f33710c9fd2458174cc2bb1927f470a685bbc7b0f2f7d98e8fd13db020b88f8b",
     "worker": "ea8fcb3c-e59b-4707-bb9d-dc5fdaafc269",
     "when": "2026-12-28T03:17:34Z",
-    "record": "baseline snapshot: live swing-foundation state at first-deploy time (docs/build/DEPLOYMENTS.md, first-deploy record)"
+    "record": "NOT a FuserVerse deployment — reference snapshot of the swing foundation's live state (swing.ghostcity-mp.workers.dev) taken at the first-deploy session (docs/build/DEPLOYMENTS.md, first-deploy record). Stale by design: the swing mainline has since moved on (it served index-B1jCZp6d.js when this correction landed). Never read this field as FuserVerse production state."
   }
 }
 ```
@@ -98,3 +104,6 @@ FuserVerse deploy (P4).
 | 2026-12-28 | owner/Z.ai (bootstrap) | FuserVerse repo created and bootstrapped on `main`: the Swingverse foundation (earthtojake tip `e4bbe48`, .git history stripped) + the SpideyReverseEng asset set (GLB `a1407780` 357 clips, `data.json`, `smu.json` 100 models, `assets/smu_models/` 185 MB, world props 45 MB) + the adapted QA viewer + the full FuserVerse docs layer (`docs/fuserverse/`: SCOPE, PROJECT-GOAL, TECH-STACK, ROADMAP, GAMEPLAY-SPEC, ASSET-PIPELINE, TASKS, CONTEXT-CHATGPT; AGENTS.md rewritten for FuserVerse; registry reset). No deploy yet — P4 awaits the owner's Cloudflare token. Same day, the sibling project SpideyReverseEng got its v35 texture-repair deploy (the reported black-model defect) — unrelated to this repo's history. |
 | 2026-12-28 | deploy (Z.ai) | First FuserVerse production-deploy session, checked in on `main` @ `416eac5`. Baseline recorded first: the live swing foundation (`swing.ghostcity-mp.workers.dev`) moved past the bootstrap snapshot after it was taken — it now serves `index-BJr9uxeO.js` (worker version `ea8fcb3c`, deployed 2026-12-28T03:17Z by a parallel session); FuserVerse deploys as its own worker and does not touch it. Foundation re-sync filed as fv-42. Running the gated chain (`deploy:check` → `edge` → `wrangler deploy`) with the owner's Cloudflare token, D1 blocks left off per wrangler.jsonc comments. Scope: docs records + the deploy itself. |
 | 2026-12-28 | deploy (Z.ai) | Close-out: blocked (not merged) — the edge build needs the licensed character sources this sandbox lacks (see the first-deploy record in docs/build/DEPLOYMENTS.md); no deploy ran, production unchanged. Session scope claims released. fv-22 stays blocked with the unblock paths. |
+| 2026-12-28 | docs (Z.ai) | CORRECTION: the machine block's `lastDeploy` held the swing foundation's baseline (`index-BJr9uxeO.js` / worker `ea8fcb3c`) — another repo's production conflated with this one's, so a FuserVerse record broke whenever the swing mainline shipped (it moved to `index-B1jCZp6d.js` hours later). No FuserVerse worker has ever deployed; the schema says `lastDeploy` stays `null` until P4. The swing snapshot moved to a new `foundationReferenceBaseline` field (reference-only, staleness noted inside). Existing ledger lines untouched. Readers of the field (`deploy_stale_check.mjs`, `agent-preflight.mjs`, `agent-context.mjs`) are foundation layer, not changed; the semantic gap and the preflight schema-expectation drift are filed as fv-45. |
+| 2026-12-28 | docs (Z.ai) | Corrective-session check-in on `main` @ `fc57083` (anonymous clone; **no credentials used, requested, transmitted, or stored** — registry rule 7): owner's corrective work order — P0 security/production audit, P1 bookkeeping repair, P2 revalidation against canonical main, P3 animation architecture report. Scope: `docs/agents/REGISTRY.md`, `docs/build/DEPLOYMENTS.md`, `docs/fuserverse/TASKS.md`, `docs/fuserverse/CONTEXT-CHATGPT.md`, `viewer/index.html`, `README.md`, `docs/fuserverse/ANIMATION-ARCHITECTURE-REPORT.md`. Tests: `scripts/fv_p2_static_checks.py`, `node --test` (atlas + dance doc tests). Deploys planned: no. |
+| 2026-12-28 | docs (Z.ai) | Close-out: bookkeeping repaired (fv-43), viewer SMU dir remap fixed on this tree (fv-44), README foundation game-surface restored (fv-46), animation architecture report delivered (P3, analysis only — no P1 code). Node suite 1334/1334 after fv-46. Honest limits recorded: commits existed only in the sandbox and were lost to a recycle before push; they are re-landed from the session report (`download/FUSERVERSE-CORRECTIVE-SESSION-REPORT.md`) — same content and intent, new SHAs. Not pushed: no credentials in the sandbox by policy; chat-exposed tokens are burned and rotation is the owner's standing action. Scope claims released. |

@@ -25,7 +25,7 @@ Swingverse quality, in the browser, deployed on Cloudflare, multiplayer-ready.
 | --- | --- | --- |
 | `nawaf-al-hussain/SpideyReverseEng` | The reverse-engineering project: asset pipeline, asset viewer site on GitHub Pages | LIVE and protected. gh-pages serving **v35** (SMU texture repair, deployed 2026-12-28). GLB `a1407780` byte-stable across deploys. **Do not break.** |
 | `nawaf-al-hussain/earthtojake` | The Swingverse downstream (EarthToJake): its own identity, roadmap, multiplayer; 33+ recorded deploys on Cloudflare | LIVE, actively developed by its own agent crews. FuserVerse bootstrapped from its tip (`e4bbe48`, the noir task cut, 2026-12-27) — read-only reference from FuserVerse's side. |
-| `nawaf-al-hussain/FuserVerse` | The fusion game (this repo) | Bootstrap commit on `main`: foundation + assets + viewer + full docs. No Cloudflare deployment yet (owner token pending). |
+| `nawaf-al-hussain/FuserVerse` | The fusion game (this repo) | On `main` @ `fc57083` + corrective-session commits: foundation + assets + viewer + docs, with the bookkeeping repaired (registry `lastDeploy: null`; the swing snapshot kept as `foundationReferenceBaseline`, reference-only — see the correction record in `docs/build/DEPLOYMENTS.md`). **Never deployed** — no FuserVerse worker exists; the first deploy is blocked on licensed pack inputs (fv-22). Chat-exposed tokens are burned and rotation-due (registry rule 7). |
 
 ## 3. Asset inventory (all verified at bootstrap)
 
@@ -87,6 +87,27 @@ sibling tree (147 lines: root causes, fixes, 7 lessons, 5 key findings).
 7. **Report what was NOT verified** — every report must list the unverified
    surface. ChatGPT should treat missing "not verified" sections as a report
    defect.
+8. **Registry fields mean exactly what the schema says** — `lastDeploy`
+   briefly held another repo's baseline so a staleness check could pass; a
+   FuserVerse record that breaks whenever a sibling project ships is not a
+   FuserVerse record. The fix was honest (null + a labelled reference field),
+   not another paper-over.
+9. **Attribute-only reference scans miss importmaps** — the v35 incident's
+   blind spot: importmap module specifiers live in a JSON blob with no
+   `href=`/`src=` attributes, so the publish gate never saw them. A gate must
+   resolve every specifier on disk AND keep an explicit presence list
+   (`three.core.js` is referenced by nothing but `three.module.js` — only the
+   presence list catches it).
+10. **Force-pushed deploy branches destroy audit history** — the sibling's
+    gh-pages holds exactly one commit by design, so an incident audit has no
+    prior state to compare against. Keep the in-repo deploy ledger
+    (`DEPLOYMENTS.md`) complete, or stop force-pushing (owner call).
+11. **Chat-exposed credentials are burned material** — never use, verify,
+    transmit or store them (transmitting a possibly-live token to any service
+    is prohibited handling of compromised material). The only compliant
+    handling is owner-side rotation; sessions operate credential-free
+    (registry rule 7), and pushes happen owner-side or from a properly
+    provisioned session.
 
 ## 6. Hard constraints (unchallengeable)
 
@@ -118,10 +139,56 @@ Pending (in roadmap order):
 - **P3**: mechanics 1:1 per `GAMEPLAY-SPEC.md` (owner decisions needed on the
   three open questions listed there — combat chains, base-life gimmicks, mobile
   controls).
-- **P4**: Cloudflare deploy — **blocked on owner's Cloudflare API token**; D1
-  database `fuserverse-play` to be created then (`wrangler.jsonc` prepared with
-  commented block; never reuse the sibling's database id).
+- **P4**: Cloudflare deploy — **blocked on licensed pack inputs** (fv-22:
+  `out/scans/Carla.glb` and the SU character drop are not available in this
+  environment): run the gated chain where the character sources exist, or
+  supply the pack inputs. D1 `fuserverse-play` remains an owner call
+  (`wrangler.jsonc` prepared with a commented block; never reuse the sibling's
+  database id). Tokens pasted in chat are burned and due for rotation —
+  credentials never travel through chat (registry rule 7).
 - **P5**: multiplayer extension of the wire for mechanic states.
+
+## 7a. Corrective session (2026-12-28)
+
+The owner's corrective work order (P0 audit → P3 report) ran on an anonymous
+clone of `main` @ `fc57083` — **no credentials used, requested, transmitted or
+stored** (registry rule 7); nothing deployed; sibling repos untouched; no
+force pushes; no gameplay implementation.
+
+- **P0 — audit:** the v35 incident's mechanism is now documented from records
+  (importmap specifiers invisible to an attribute-only `href=`/`src=` scan;
+  the revised publish gate demonstrably rejects a tree missing the three.js
+  runtime trio — 13 problems, exit 1 — and passes the restored tree). Process
+  finding recorded: the gh-pages force-push design orphans deploy history;
+  keep DEPLOYMENTS.md as the persisted ledger (done) or stop force-pushing
+  (owner call). Secret scan over the repo's full history: zero token material.
+- **P1 — bookkeeping (fv-43):** the registry conflation is repaired (see the
+  correction record in `DEPLOYMENTS.md`); `deploy:check` now exits 2
+  (intended) until the first real deploy. Preflight schema drift filed as
+  fv-45 (foundation layer — owner approval required, not changed).
+- **P2 — revalidation @ `fc57083`:** GLB `a1407780` (51,182,712 B); `data.json`
+  357 clips / modelsTotal 325 / 93 shipped, all 93 files on disk; `smu.json`
+  100 models / 100 DAEs / 124 textures with every `files[]` entry present;
+  world props 93 GLBs (46,402,867 B). Node suite **1334/1334** after fv-46
+  (two README-reading tests failed at base — a bootstrap regression, not
+  environment). Build/pack chain blocked on licensed inputs (fv-22);
+  everything upstream of `pack` green. Viewer playback re-verified (Agent
+  Venom tex `{fixed:1, broken:0}` bind 41/41; Homecoming 31/41 known-partial
+  rig; 0 errors / 0 404s).
+- **P3 — architecture report:**
+  `docs/fuserverse/ANIMATION-ARCHITECTURE-REPORT.md` (analysis only — no P1
+  code). One flagged decision requires owner review before any
+  implementation: bridge-driven clip data vs engine-layout clips.
+- **fv-44 / fv-46:** viewer SMU dir remap fixed on this tree; the README's
+  foundation game-surface section restored verbatim (fixes the two doc
+  tests).
+
+Honest limit: the corrective session's commits lived only in the sandbox and
+were lost to a session recycle before push; they are re-landed from the
+persisted session report (`download/FUSERVERSE-CORRECTIVE-SESSION-REPORT.md`)
+— same content and intent, new commit SHAs. Landing happens owner-side (from
+the push bundle) or from a properly provisioned session; credentials never
+re-enter chat.
 
 ## 8. How ChatGPT should review (suggested protocol)
 
