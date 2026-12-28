@@ -1,0 +1,335 @@
+<!doctype html>
+<!-- fv-50 — the native-player integration fixture.
+
+     Runs the PRODUCTION player factory (src/player/spider/index.js
+     makeSpiderPlayer), the PRODUCTION loader (fuser-clips.js), the PRODUCTION
+     state resolver (fuser-states.js) and the runtime layer (fuser-layer.js)
+     in a real browser, against the legitimate generated layout fixture
+     (out/fv50_fixture.glb — the game's own rig-layout tree + a generated test
+     mesh + the six fv-48 retargeted banks) and the committed catalog/census.
+
+     This is a NATIVE-PLAYER INTEGRATION FIXTURE, not the licensed production
+     character: the fv-22 licensed pack inputs stay blocked, so the figure is
+     the fixture's generated test mesh on the game's own layout rig.
+
+     The page self-drives the whole scenario and records evidence into
+     window.__fv50_evidence; the playwright driver (test/fv50-browser.mjs)
+     reads it, screenshots the phases and asserts the acceptance criteria. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>fv-50 native-player integration fixture</title>
+<style>
+  html,body{margin:0;background:#101418;color:#cfd8e3;font:12px/1.4 monospace}
+  #stage{position:fixed;inset:0}
+  #log{position:fixed;left:8px;top:8px;max-width:46ch;white-space:pre-wrap;z-index:2}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/node_modules/three/build/three.module.js",
+    "three/addons/": "/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="log">booting…</div>
+<script type="module">
+import * as T from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { makeSpiderPlayer } from '/src/player/spider/index.js'
+
+const log = (line) => { const el = document.getElementById('log'); el.textContent += '\n' + line }
+const evidence = window.__fv50_evidence = {
+  phases: [],            // {phase, state, clip, weight, served}
+  clipsPlayed: new Set(),
+  events: [],            // the fuser layer's event ring, flattened
+  fallbacks: 0,
+  travelConsumed: false,
+  perf: {},              // the §7 measurements
+  deformation: {},       // per-phase worst vertex displacement (m)
+  errors: [],
+  ready: false,
+}
+addEventListener('error', (e) => evidence.errors.push('pageerror: ' + e.message))
+const t0 = performance.now()
+const ms = () => +(performance.now() - t0).toFixed(1)
+
+// ---------- the production loader path, measured ----------
+const perf = evidence.perf
+perf.bankFetchParse = {}
+async function timedLoad(url) {
+  const t = performance.now()
+  const res = await fetch(url)
+  const buffer = await res.arrayBuffer()
+  const fetched = performance.now()
+  const gltf = await new GLTFLoader().parseAsync(buffer, '')
+  const parsed = performance.now()
+  return { gltf, buffer, fetchMs: +(fetched - t).toFixed(1), parseMs: +(parsed - fetched).toFixed(1), bytes: buffer.byteLength, t0: t }
+}
+// every PLAYER needs its own GLTF parse: a shared scene graph reparents out
+// from under the first root the moment a second root .add()s it
+const assetFor = async (src = bank) => {
+  const gltf = await new GLTFLoader().parseAsync(src.buffer.slice(0), '')
+  return { scene: gltf.scene, animations: gltf.animations }
+}
+
+const bank = await timedLoad('/out/fv50_fixture.glb')
+perf.bankFetchParse.bank = { fetchMs: bank.fetchMs, parseMs: bank.parseMs, bytes: bank.bytes }
+log(`fixture bank: ${bank.bytes} B, fetch ${bank.fetchMs} ms, parse ${bank.parseMs} ms`)
+
+// the whole-library comparison (fv-49's finding, measured in the browser):
+// the full 51.8 MB canonical GLB — 344 clips — vs the 6-clip family bank
+try {
+  const full = await timedLoad('/assets/spiderman-animations.glb')
+  perf.bankFetchParse.fullGlb = { fetchMs: full.fetchMs, parseMs: full.parseMs, bytes: full.bytes, animations: full.gltf.animations.length }
+  perf.bankFetchParse.reduction = +(100 - 100 * bank.bytes / full.bytes).toFixed(1)
+  log(`full GLB: ${full.bytes} B, fetch ${full.fetchMs} ms, parse ${full.parseMs} ms, ${full.gltf.animations.length} clips`)
+} catch (e) {
+  perf.bankFetchParse.fullGlb = { error: String(e && e.message || e) }
+}
+
+// ---------- the production player factory, on the fixture asset ----------
+const shared = {
+  sun: { value: new T.Vector3(.26, .225, -.94).normalize() },
+  night: { value: 0 }, lit: { value: 2.6 }, // the fixture's key light: brighter than dusk for clear evidence
+}
+let renderer = null
+try {
+  renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+  renderer.setSize(innerWidth, innerHeight)
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))
+  document.getElementById('stage').appendChild(renderer.domElement)
+} catch (e) { evidence.errors.push('webgl: ' + (e && e.message || e)) }
+
+const scene = new T.Scene()
+scene.background = new T.Color(0x3a4450)
+const camera = new T.PerspectiveCamera(50, innerWidth / innerHeight, .05, 60)
+const grid = new T.GridHelper(6, 12, 0x55636f, 0x414d58)
+scene.add(grid)
+
+let buildMs = null
+let player = makeSpiderPlayer({ scene: bank.gltf.scene, animations: bank.gltf.animations }, shared, {
+  height: 1,
+  fuser: { bank: '/out/fv50_fixture.glb', catalog: '/assets/data.json', census: '/assets/verify/fv47_census.json' },
+})
+buildMs = +(performance.now() - t0).toFixed(1)
+scene.add(player.root)
+player.root.position.set(0, 0, 0)
+camera.position.set(1.5, 1.25, 2.4)
+camera.lookAt(0, .95, 0)
+const probe = player.fuser.probe
+log(`player built at ${buildMs} ms; waiting for the fuser layer…`)
+await player.fuser.whenReady
+perf.familyLoadMs = ms()
+log(`fuser layer ready at ${perf.familyLoadMs} ms (failed: ${probe.failed}${probe.error ? ' — ' + probe.error : ''})`)
+
+// ---------- drive helpers ----------
+const mesh = player.root.getObjectByProperty('isSkinnedMesh', true)
+const bones = Object.fromEntries(mesh.skeleton.bones.map((b) => [b.name, b]))
+const hip = bones.hip
+const restHipX = hip.position.x, restHipZ = hip.position.z
+
+const { skinMesh } = await import('/scripts/fv48_skinning.mjs')
+// GLTFLoader keeps interleaved accessors interleaved; the CPU skinning reads
+// plain arrays — de-interleave once (per-vertex reads for each attribute)
+function plainAttr(attr, comps) {
+  if (!attr.isInterleavedBufferAttribute) return attr.array
+  const out = new Float32Array(attr.count * comps)
+  const get = ['getX', 'getY', 'getZ', 'getW']
+  for (let i = 0; i < attr.count; i++) for (let c = 0; c < comps; c++) out[i * comps + c] = attr[get[c]](i)
+  return out
+}
+const plainPos = plainAttr(mesh.geometry.attributes.position, 3)
+const plainJoints = mesh.geometry.attributes.skinIndex.isInterleavedBufferAttribute
+  ? plainAttr(mesh.geometry.attributes.skinIndex, 4) : mesh.geometry.attributes.skinIndex.array
+const plainWeights = mesh.geometry.attributes.skinWeight.isInterleavedBufferAttribute
+  ? plainAttr(mesh.geometry.attributes.skinWeight, 4) : mesh.geometry.attributes.skinWeight.array
+function worstVertexMove() {
+  player.root.updateMatrixWorld(true)
+  const out = new Float32Array(plainPos.length)
+  skinMesh(new T.Matrix4(), new T.Matrix4(),
+    mesh.skeleton.bones.map((b) => b.matrixWorld), mesh.skeleton.boneInverses,
+    plainJoints, plainWeights, plainPos, out)
+  let worst = 0
+  for (let i = 0; i < plainPos.length / 3; i++) {
+    const d = Math.hypot(out[i * 3] - plainPos[i * 3], out[i * 3 + 1] - plainPos[i * 3 + 1], out[i * 3 + 2] - plainPos[i * 3 + 2])
+    if (d > worst) worst = d
+  }
+  return worst
+}
+
+const DT = 1 / 60
+let frame = 0
+function render() {
+  if (renderer) renderer.render(scene, camera)
+}
+async function run(phase, { frames = 60, speed = 0, action = null } = {}) {
+  const updateCosts = []
+  for (let i = 0; i < frames; i++) {
+    const t = performance.now()
+    player.update(frame++ * DT, DT, speed, false, action)
+    updateCosts.push(performance.now() - t)
+    render()
+    if (i % 4 === 0) await new Promise((r) => setTimeout(r, 0)) // let the loader land
+  }
+  updateCosts.sort((a, b) => a - b)
+  const snap = {
+    phase, state: probe.state, clip: probe.clip, weight: probe.weight,
+    served: probe.served.length, updateMedianMs: +updateCosts[Math.floor(updateCosts.length / 2)].toFixed(3),
+    updateP95Ms: +updateCosts[Math.floor(updateCosts.length * .95)].toFixed(3),
+    hipXZDrift: +Math.hypot(hip.position.x - restHipX, hip.position.z - restHipZ).toFixed(6),
+    deform: +worstVertexMove().toFixed(4),
+    at: ms(),
+  }
+  evidence.phases.push(snap)
+  evidence.clipsPlayed.add(probe.clip)
+  for (const e of probe.events) {
+    const key = e.kind + '|' + (e.clip ?? e.family ?? '') + '|' + (e.from ?? '')
+    if (!evidence.events.some((x) => x.key === key)) evidence.events.push({ key, ...e, t: +e.t.toFixed(3) })
+  }
+  evidence.fallbacks = probe.fallbacks
+  evidence.travelConsumed = probe.travelConsumed
+  log(`${phase}: state=${snap.state} clip=${snap.clip} w=${snap.weight} deform=${snap.deform} m update=${snap.updateMedianMs} ms`)
+  return snap
+}
+const ground = (v = [0, 0, 0]) => ({ mode: 'ground', velocity: new T.Vector3(...v), move: null, moveAge: 0, age: 0 })
+const waitFor = async (cond, { frames = 600, speed = 0, action = null, phase } = {}) => {
+  const updateCosts = []
+  for (let i = 0; i < frames; i++) {
+    const t = performance.now()
+    player.update(frame++ * DT, DT, speed, false, action)
+    updateCosts.push(performance.now() - t)
+    render()
+    if (cond()) break
+    if (i % 4 === 0) await new Promise((r) => setTimeout(r, 0))
+  }
+  updateCosts.sort((a, b) => a - b)
+  return +updateCosts[Math.floor(updateCosts.length / 2)].toFixed(3)
+}
+
+// ---------- time to first playable ----------
+perf.timeToFirstPlayable = ms()
+{
+  const t = performance.now()
+  await waitFor(() => probe.clip === 'Idle' && probe.weight > .9, { frames: 600, action: ground() })
+  perf.timeToFirstPlayable = +(performance.now() - t).toFixed(1)
+}
+
+// ---------- the state scenario (§5) ----------
+await run('idle', { frames: 90, action: ground() })
+await run('walk', { frames: 90, speed: 2, action: ground([0, 0, 2]) })
+// family switching: locomotion → air (fall) — measure the activation latency
+{
+  const t = performance.now()
+  const fall = { mode: 'air', velocity: new T.Vector3(0, -3, 0), move: null, moveAge: .4, age: 1 }
+  await waitFor(() => probe.clip === 'Fall_Back', { frames: 300, speed: 0, action: fall })
+  perf.familySwitchMs = +(performance.now() - t).toFixed(1)
+}
+await run('fall', { frames: 60, speed: 0, action: { mode: 'air', velocity: new T.Vector3(0, -3, 0), move: null, moveAge: .4, age: 1 } })
+// run: Sprint missing from the bank → the in-state fallback to Walk
+await run('run', { frames: 75, speed: 5.5, action: ground([0, 0, 5.5]) })
+// jump: by-speed pick + one-shot completion
+{
+  const jump = { mode: 'jump', velocity: new T.Vector3(0, 5.5, 2), move: 'launch', moveAge: .1, age: .1 }
+  const t = performance.now()
+  await waitFor(() => probe.events.some((e) => e.kind === 'one-shot-complete' && e.clip === 'Jump_High'), { frames: 400, speed: 2, action: jump })
+  perf.oneShotCompleteMs = +(performance.now() - t).toFixed(1)
+}
+await run('jump-done', { frames: 30, speed: 2, action: { mode: 'jump', velocity: new T.Vector3(0, 5.5, 2), move: 'launch', moveAge: .1, age: .1 } })
+// interruption: mid-run → jump (crossfade)
+await run('walk-again', { frames: 45, speed: 2, action: ground([0, 0, 2]) })
+await run('interrupt-jump', { frames: 20, speed: 2, action: { mode: 'jump', velocity: new T.Vector3(0, 5, 2), move: 'launch', moveAge: .05, age: .05 } })
+// land: no bank clip → explicit fallback, procedural continues
+await run('land-fallback', { frames: 45, speed: 3, action: { mode: 'land', velocity: new T.Vector3(0, -9, 1), move: null, moveAge: .05, age: .05, impact: 12 } })
+// swing
+{
+  const start = { mode: 'swing', anchor: new T.Vector3(3, 12, 4), move: 'point', moveAge: .1, age: .3, velocity: new T.Vector3(1, 0, 4), hand: 1, tension: .5 }
+  await waitFor(() => probe.clip === 'Swing6', { frames: 300, speed: 4, action: start })
+  await run('swing', { frames: 60, speed: 4, action: { ...start, moveAge: 2, age: 2.4 } })
+}
+// the scripted combat-family leg (the sixth clip, outside the state table)
+{
+  const still = { mode: 'ground', velocity: new T.Vector3(0, 0, 0), move: null, moveAge: 0, age: 0 }
+  await player.fuser.playOnce('CombatRun')
+  await waitFor(() => probe.clip === 'CombatRun' && probe.weight > .9, { frames: 300, speed: 0, action: still })
+  await run('combat-direct', { frames: 45, speed: 0, action: still })
+}
+
+// ---------- disposal and reload (§5), with the retained-memory measure ----------
+const mem = () => (performance.memory ? performance.memory.usedJSHeapSize : null)
+const reloadCycles = []
+for (let k = 0; k < 3; k++) {
+  const before = mem()
+  const cleared = player.fuser.dispose()
+  const t = performance.now()
+  // rebuild on a FRESH parse of the same bank (the fetch cache is warm; the
+  // decode runs again — the honest reload cost)
+  const player2 = makeSpiderPlayer(await assetFor(), shared, {
+    height: 1,
+    fuser: { bank: '/out/fv50_fixture.glb', catalog: '/assets/data.json', census: '/assets/verify/fv47_census.json' },
+  })
+  scene.remove(player.root)
+  scene.add(player2.root)
+  await player2.fuser.whenReady
+  const ready = +(performance.now() - t).toFixed(1)
+  const after = mem()
+  reloadCycles.push({ cycle: k + 1, disposedActions: cleared, rebuildReadyMs: ready, heapDeltaKB: before != null && after != null ? +((after - before) / 1024).toFixed(1) : null })
+  // swap the live handle for the next cycle
+  player = player2
+}
+perf.reloadCycles = reloadCycles
+log('reload cycles: ' + JSON.stringify(reloadCycles))
+
+// ---------- concurrent actors (§7): three players, one frame ----------
+{
+  const actors = [player]
+  for (let k = 0; k < 2; k++) {
+    const a = makeSpiderPlayer(await assetFor(), shared, {
+      height: 1,
+      fuser: { bank: '/out/fv50_fixture.glb', catalog: '/assets/data.json', census: '/assets/verify/fv47_census.json' },
+    })
+    a.root.position.set(1.5 * (k + 1), 0, -1.2 * (k + 1))
+    scene.add(a.root)
+    await a.fuser.whenReady
+    actors.push(a)
+  }
+  const costs = []
+  for (let i = 0; i < 90; i++) {
+    const t = performance.now()
+    actors.forEach((a, k) => a.update(i * DT, DT, k === 0 ? 2 : 0, false, ground(k === 0 ? [0, 0, 2] : [0, 0, 0])))
+    costs.push(performance.now() - t)
+    render()
+    if (i % 4 === 0) await new Promise((r) => setTimeout(r, 0))
+  }
+  costs.sort((a, b) => a - b)
+  perf.concurrent3Actors = { medianMs: +costs[Math.floor(costs.length / 2)].toFixed(3), p95Ms: +costs[Math.floor(costs.length * .95)].toFixed(3) }
+  perf.singleActorMedianMs = evidence.phases.at(-1).updateMedianMs
+  // actors moved independently?
+  const poses = actors.map((a) => a.root.getObjectByProperty('isSkinnedMesh', true).skeleton.bones.find((b) => b.name === 'upperarm_l').quaternion.toArray().map((v) => +v.toFixed(3)))
+  perf.concurrent3Actors.distinctPoses = new Set(poses.map((p) => p.join(','))).size
+  for (const a of actors.slice(1)) a.fuser.dispose()
+  // clean the stage back to one actor
+  for (const a of actors.slice(1)) scene.remove(a.root)
+  log(`3 concurrent actors: median ${perf.concurrent3Actors.medianMs} ms/frame, ${perf.concurrent3Actors.distinctPoses} distinct poses`)
+}
+
+// ---------- family subsets vs whole-GLB retention (fv-49, browser leg) ----------
+perf.retention = {
+  bankBytes: bank.bytes,
+  fullGlbBytes: perf.bankFetchParse.fullGlb?.bytes ?? null,
+  bankClips: 6,
+  fullGlbClips: perf.bankFetchParse.fullGlb?.animations ?? null,
+  heapNote: performance.memory ? 'performance.memory available' : 'performance.memory unavailable in this browser',
+}
+
+evidence.deformation = Object.fromEntries(evidence.phases.map((p) => [p.phase, p.deform]))
+evidence.clipsPlayed = [...evidence.clipsPlayed] // Sets don't survive JSON
+evidence.ready = true
+log('SCENARIO COMPLETE — evidence recorded; phases: ' + evidence.phases.length)
+render()
+</script>
+</body>
+</html>

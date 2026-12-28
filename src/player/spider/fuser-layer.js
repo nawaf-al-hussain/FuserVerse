@@ -202,7 +202,11 @@ export function createFuserLayer({ asset, bones, look }) {
     runtime.clip = clipName
     runtime.direct = direct
     runtime.loop = loop
-    runtime.travelConsumed = travel !== 'motor'
+    // the XZ strip is unconditional in this build: the authored RootT travel
+    // is NEVER applied to the figure while the RootT→motor interface waits at
+    // its owner gate (the per-activation 'travel' value is recorded in the
+    // event log; the body-height Y rides through the bounce convention)
+    runtime.travelConsumed = false
     runtime.shotDone = false
     action.setLoop(loop ? T.LoopRepeat : T.LoopOnce, loop ? Infinity : 1)
     action.clampWhenFinished = !loop
@@ -275,6 +279,11 @@ export function createFuserLayer({ asset, bones, look }) {
     // and a failed activation retries on the bounded cooldown
     if (stateTarget && stateTarget.clip !== runtime.clip && performance.now() >= (runtime.retryAt ?? 0)) {
       startClip(stateTarget.clip, { state: stateTarget.state, loop: stateTarget.loop, pace: stateTarget.pace, fade: stateTarget.fade ?? 0.2, travel: stateTarget.travel })
+    } else if (stateTarget && stateTarget.clip === runtime.clip && stateTarget.state !== runtime.state) {
+      // the same clip serves the next row of the vocabulary (swingStart →
+      // swing loops on Swing6): the state shifts, the mixer clock continues
+      runtime.state = stateTarget.state
+      event('state-shift', { state: stateTarget.state, clip: runtime.clip })
     }
     // the weight easing: in while a clip is servable, out when it is not
     runtime.weight += (runtime.target - runtime.weight) * (1 - Math.exp(-dt * 9))
