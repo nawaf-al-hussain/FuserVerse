@@ -262,5 +262,8 @@ function bankTrack(track, trackName, TrackClass, comps, clipName) {
   const expected = times.length * comps * (interp === 'CUBICSPLINE' ? 3 : 1);
   if (values.length !== expected) throw new FuserClipError(`clip "${clipName}": track ${trackName} holds ${values.length} floats, expected ${expected} (${times.length} keys × ${comps} comps${interp === 'CUBICSPLINE' ? ' × spline stride' : ''})`);
   for (let i = 1; i < times.length; i++) if (times[i] < times[i - 1]) throw new FuserClipError(`clip "${clipName}": track ${trackName} times not monotonic at key ${i}`);
-  return new TrackClass(trackName, [...times], [...values], interp === 'CUBICSPLINE' ? undefined : undefined);
+  // banks ship LINEAR tracks (the adaptive 30–120 Hz bake); CUBICSPLINE banks
+  // would need the interpolation argument — refused loudly rather than guessed.
+  if (interp === 'CUBICSPLINE') throw new FuserClipError(`clip "${clipName}": bank track ${trackName} is CUBICSPLINE — banks ship LINEAR (adaptive-rate) tracks`);
+  return new TrackClass(trackName, [...times], [...values]);
 }

@@ -138,7 +138,7 @@ skinJoints.forEach((name, i) => {
   const IBM = new T3.Matrix4().fromArray(ibmRawAll, i * 16);
   C_joint.set(name, srcBindWorld[name].clone().multiply(IBM));
 });
-const layoutIbm = layout.order.map((name) => {
+export const layoutIbm = layout.order.map((name) => {
   const src = Object.keys(MAP).find((k) => MAP[k] === name);
   const B0inv = layoutBindWorld[layout.order.indexOf(name)].clone().invert();
   if (!src) return B0inv; // synthesized bone: no weights — convention irrelevant
@@ -226,7 +226,6 @@ function bakeClipAtRate(ch, dur, variant, hz) {
   const worldRest = composeWorlds(restOf, fuserOrder, new Map());
   const rots = {}, hipPos = new Float32Array((n + 1) * 3);
   const hipRest = layout.restWorld['hip'].clone();
-  let prevAcc = null;
   for (let i = 0; i <= n; i++) {
     const { world, q } = sourceWorldDeltas(ch, times[i], worldRest);
     // hips path: FuserRig translation track, referenced to the node's REST
@@ -264,7 +263,6 @@ function bakeClipAtRate(ch, dur, variant, hz) {
         acc[bn] = pw.clone(); // synthesized: rigid rider
       }
     }
-    prevAcc = acc;
   }
   // drop joints that never leave the bind (foundation convention). A pure
   // 180° flip stores xyz = 0 and would read as "unmoved" — compare the FULL

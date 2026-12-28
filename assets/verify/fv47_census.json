@@ -1745,12 +1745,12 @@
    "rootTInterpolation": "STEP",
    "rootTVaries": false,
    "rootTAxisRange": [
-    null,
-    null,
-    null
+    0,
+    0,
+    0
    ],
-   "rootTXZTravel": null,
-   "rootTYRange": null,
+   "rootTXZTravel": 0,
+   "rootTYRange": 0,
    "rootTVariation": 0,
    "rootTVaryingAxes": [],
    "rootTDuplicateTimes": 0,
@@ -1801,12 +1801,12 @@
    "rootTInterpolation": "STEP",
    "rootTVaries": false,
    "rootTAxisRange": [
-    null,
-    null,
-    null
+    0,
+    0,
+    0
    ],
-   "rootTXZTravel": null,
-   "rootTYRange": null,
+   "rootTXZTravel": 0,
+   "rootTYRange": 0,
    "rootTVariation": 0,
    "rootTVaryingAxes": [],
    "rootTDuplicateTimes": 0,
