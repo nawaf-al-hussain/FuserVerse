@@ -169,3 +169,47 @@ approval required where marked):
 Implementation of any of the above; wire extension (fv-30); combat chain
 speculation (owner captures required); SMU in-game retarget cost measurements
 (P2); any deployment action.
+
+---
+
+## 10. Assumptions and limitations (explicit — closure work order §3, added 2026-12-29)
+
+**Assumptions (each is load-bearing; a violated assumption invalidates the
+conclusions that rest on it):**
+
+1. `data.json`'s rootMotion classification (RootT 237 / in-place 48 /
+   None 72) is treated as ground truth for clip eligibility — it is the
+   extraction pipeline's own labeling, not an independent measurement.
+2. The sibling project's v31 retarget census (41/41 bindable on 94 rigs,
+   31/41 on 5, 40/41 on 1, 0.00° pose error) carries over to this repo's
+   SMU set — justified because this repo ships the same 100 packages and the
+   same `smu-retarget.js`; the 2026-12-29 browser rerun reconfirmed the two
+   demonstrated rigs (Agent Venom 41/41, Homecoming 31/41) but not the
+   remaining 98.
+3. Engine Biped layout facts (fingers folded into hands, no twist targets,
+   17-state vocabulary) are read from the bootstrap-era foundation
+   (`e4bbe48` tip); the fv-42 re-sync, when it lands, may shift them —
+   re-check before implementing anything.
+4. The GLB is immutable (`a1407780`): any re-extraction changes clip
+   identity and invalidates the catalog-driven mapping decisions in §4–§5.
+5. The licensed pack inputs remain unavailable in this environment (fv-22),
+   so every engine-side conclusion rests on cited code reading, never on an
+   in-game run of this repo.
+
+**Limitations (what this report cannot do):**
+
+1. No in-game runtime evidence — `npm run pack` is blocked (fv-22), so the
+   mixer-ownership (§3) and travel-integration (§4) claims are code-cited,
+   not runtime-measured; only the standalone QA viewer path has been
+   executed (browser-verified 2026-12-29).
+2. The viewer harness exercises the Fuser→SMU data path only; the
+   Fuser→Biped path — the actual P1 need — has no running implementation to
+   test; its feasibility rests on the mathematical equivalence argued in §2
+   (smu-retarget already solves the same problem class).
+3. Retarget-precompute cost and per-clip build cost for Biped pairs are
+   unmeasured (deferred with §9's P2 items); the roadmap's staged-loading
+   requirement is designed for, not benchmarked.
+4. The foundation mainline has moved past the bootstrap snapshot (fv-42):
+   file shapes and line references cited here may drift before P1 starts.
+5. RootQ misrotation (32–42°) was measured on the sibling project's sample
+   set; no independent measurement was run in this repo.
