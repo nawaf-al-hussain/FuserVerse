@@ -46,9 +46,9 @@ messages.
 
 | Id | Task | Status | Owner | Evidence |
 | --- | --- | --- | --- | --- |
-| fv-20 | Owner provides Cloudflare API token; create D1 `fuserverse-play`; apply `worker/*.sql` | **blocked** (token pending) | owner | |
+| fv-20 | Owner provides Cloudflare API token; create D1 `fuserverse-play`; apply `worker/*.sql` | **in progress** | owner + Z.ai | Token supplied 2026-12-28 (verified active, Workers deploy permission confirmed). First deploy runs WITHOUT D1 (the `wrangler.jsonc` comment block stays off — `/play` answers 404 and the race keeps best times on device until it is enabled). D1 create + SQL apply pending owner call. |
 | fv-21 | Uncomment `wrangler.jsonc` D1 block with new id; asset cache-header check (~230 MB) | open | — | |
-| fv-22 | First `npm run deploy` from `main`; record in DEPLOYMENTS.md + registry | open | — | |
+| fv-22 | First `npm run deploy` from `main`; record in DEPLOYMENTS.md + registry | **blocked** (missing licensed pack inputs) | Z.ai (deploy) | 2026-12-28 attempt: token verified (active, Workers deploy permission), `deploy:check` green against the recorded baseline, edge chain blocked at `npm run pack` — `out/scans/Carla.glb` (licensed Renderpeople rig) is not available in this environment (DEVELOPMENT.md records the same limitation). Unblock: run `npm run deploy` where the character sources exist, or upload the built pack inputs. |
 
 ## Phase 5 — multiplayer
 
@@ -64,3 +64,4 @@ messages.
 | --- | --- | --- | --- | --- |
 | fv-40 | Keep `CONTEXT-CHATGPT.md` current with every material change | ongoing | all agents | |
 | fv-41 | Update `ARCHITECTURE.md` when layers change | ongoing | all agents | |
+| fv-42 | Foundation re-sync: the swing mainline moved past the 2026-12-27 bootstrap snapshot (live `index-BJr9uxeO.js` vs the snapshot's recorded `index-_GSJzEkw.js`); integrate upstream swing changes into the foundation layer at the next integration window | open | — | divergence found + recorded 2026-12-28 (first-deploy record) |

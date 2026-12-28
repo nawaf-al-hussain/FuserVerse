@@ -2742,3 +2742,42 @@ inputs byte-verified against the live deployment (**103/103**). Registry
 chat and due for rotation (GitHub → Developer settings → Tokens;
 Cloudflare → Manage API Tokens). No token material lives in this repo or
 this record.
+---
+
+## First FuserVerse deploy attempt — 2026-12-28 (blocked at the edge build)
+
+**Session:** deploy (Z.ai), checked in on `main` @ `416eac5` (preflight green).
+**What ran.** The owner's Cloudflare API token was verified active with Workers
+deploy permission (`/accounts/.../tokens/verify` + scripts list). The gated
+chain started green:
+
+- `deploy:check` — the registry had `lastDeploy: null` (first deploy), so the
+  current production baseline was recorded first and verified byte-exact: live
+  `swing.ghostcity-mp.workers.dev` serves `assets/index-BJr9uxeO.js`, sha256
+  `f33710c9fd2458174cc2bb1927f470a685bbc7b0f2f7d98e8fd13db020b88f8b`
+  (worker version `ea8fcb3c-e59b-4707-bb9d-dc5fdaafc269`, deployed
+  2026-12-28T03:17Z by a parallel session on the swing mainline). Note for the
+  next deploy window: `lastDeploy` must be updated to FuserVerse's own state
+  after its first deploy, and `deploy_stale_check.mjs` must run with
+  `BASE=https://fuserverse.<account-subdomain>.workers.dev`.
+- `npm run edge` → **blocked at `npm run pack`**: `Missing out/scans/Carla.glb`.
+  The licensed Renderpeople sources (`rp_carla_rigged_001_FBX`,
+  `rp_nathan_animated_003_FBX`) and the owner's SU character drop
+  (`/home/z/my-project/upload/newchars/rips/all`) are not present in this
+  sandbox — DEVELOPMENT.md records the same environment limitation. No
+  workaround was attempted: mixing the live production's packed artifacts with
+  this snapshot's worker/scene code cannot be verified here (the browser
+  suites are downstream of `pack`) and would risk the foundation contract.
+
+**Unblock paths (either).**
+1. Run `npm run deploy` on the machine that holds the character sources (the
+   same environment that deploys the swing foundation) with
+   `CLOUDFLARE_API_TOKEN` set — the chain is otherwise green.
+2. Upload the built pack inputs to the sandbox (`out/scans/Carla.glb` + the
+   nathan walk source, and the SU drop for `npm run native`), then re-run the
+   chain here; `wrangler.jsonc` is unchanged and the D1 blocks stay off.
+
+**Production state after this session:** unchanged — `swing` still serves
+`index-BJr9uxeO.js`; no FuserVerse worker exists yet (`wrangler deploy` never
+ran). The registry `lastDeploy` still points at the swing baseline above.
+

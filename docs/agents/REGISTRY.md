@@ -74,7 +74,13 @@ FuserVerse deploy (P4).
   "schema": "fv.registry/1",
   "mainline": "main",
   "sessions": [],
-  "lastDeploy": null
+  "lastDeploy": {
+    "bundle": "index-BJr9uxeO.js",
+    "sha256": "f33710c9fd2458174cc2bb1927f470a685bbc7b0f2f7d98e8fd13db020b88f8b",
+    "worker": "ea8fcb3c-e59b-4707-bb9d-dc5fdaafc269",
+    "when": "2026-12-28T03:17:34Z",
+    "record": "baseline snapshot: live swing-foundation state at first-deploy time (docs/build/DEPLOYMENTS.md, first-deploy record)"
+  }
 }
 ```
 
@@ -90,3 +96,5 @@ FuserVerse deploy (P4).
 | When (UTC) | Agent | What happened |
 | --- | --- | --- |
 | 2026-12-28 | owner/Z.ai (bootstrap) | FuserVerse repo created and bootstrapped on `main`: the Swingverse foundation (earthtojake tip `e4bbe48`, .git history stripped) + the SpideyReverseEng asset set (GLB `a1407780` 357 clips, `data.json`, `smu.json` 100 models, `assets/smu_models/` 185 MB, world props 45 MB) + the adapted QA viewer + the full FuserVerse docs layer (`docs/fuserverse/`: SCOPE, PROJECT-GOAL, TECH-STACK, ROADMAP, GAMEPLAY-SPEC, ASSET-PIPELINE, TASKS, CONTEXT-CHATGPT; AGENTS.md rewritten for FuserVerse; registry reset). No deploy yet — P4 awaits the owner's Cloudflare token. Same day, the sibling project SpideyReverseEng got its v35 texture-repair deploy (the reported black-model defect) — unrelated to this repo's history. |
+| 2026-12-28 | deploy (Z.ai) | First FuserVerse production-deploy session, checked in on `main` @ `416eac5`. Baseline recorded first: the live swing foundation (`swing.ghostcity-mp.workers.dev`) moved past the bootstrap snapshot after it was taken — it now serves `index-BJr9uxeO.js` (worker version `ea8fcb3c`, deployed 2026-12-28T03:17Z by a parallel session); FuserVerse deploys as its own worker and does not touch it. Foundation re-sync filed as fv-42. Running the gated chain (`deploy:check` → `edge` → `wrangler deploy`) with the owner's Cloudflare token, D1 blocks left off per wrangler.jsonc comments. Scope: docs records + the deploy itself. |
+| 2026-12-28 | deploy (Z.ai) | Close-out: blocked (not merged) — the edge build needs the licensed character sources this sandbox lacks (see the first-deploy record in docs/build/DEPLOYMENTS.md); no deploy ran, production unchanged. Session scope claims released. fv-22 stays blocked with the unblock paths. |
