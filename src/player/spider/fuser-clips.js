@@ -307,6 +307,14 @@ function bankTrack(track, trackName, TrackClass, comps, clipName) {
   const expected = times.length * comps * (interp === 'CUBICSPLINE' ? 3 : 1);
   if (values.length !== expected) throw new FuserClipError(`clip "${clipName}": track ${trackName} holds ${values.length} floats, expected ${expected} (${times.length} keys × ${comps} comps${interp === 'CUBICSPLINE' ? ' × spline stride' : ''})`);
   for (let i = 1; i < times.length; i++) if (times[i] < times[i - 1]) throw new FuserClipError(`clip "${clipName}": track ${trackName} times not monotonic at key ${i}`);
+  // non-finite floats poison the whole skeleton through the mixer (NaN
+  // quaternion → NaN matrixWorld → the mesh vanishes) — refuse loudly
+  for (let i = 0; i < times.length; i++) {
+    if (!Number.isFinite(times[i])) throw new FuserClipError(`clip "${clipName}": track ${trackName} has a non-finite time at key ${i}`);
+  }
+  for (let i = 0; i < values.length; i++) {
+    if (!Number.isFinite(values[i])) throw new FuserClipError(`clip "${clipName}": track ${trackName} has a non-finite value at float ${i} — a NaN bank must never reach the mixer`);
+  }
   // banks ship LINEAR tracks (the adaptive 30–120 Hz bake); CUBICSPLINE banks
   // would need the interpolation argument — refused loudly rather than guessed.
   if (interp === 'CUBICSPLINE') throw new FuserClipError(`clip "${clipName}": bank track ${trackName} is CUBICSPLINE — banks ship LINEAR (adaptive-rate) tracks`);

@@ -185,6 +185,7 @@ export function createFuserLayer({ asset, bones, look }) {
     if (!action) {
       try {
         const clip = await loader.clip(clipName)
+        if (runtime.disposed) return false // the continuation must not land on a dead layer
         // the hip track is rebased per rig at activation (a fresh track)
         const tracks = clip.tracks.map((tr) => tr.name === 'hip.position' ? hipTrackFor(tr) : tr)
         const rigClip = new T.AnimationClip(clip.name, clip.duration, tracks)
@@ -192,12 +193,14 @@ export function createFuserLayer({ asset, bones, look }) {
         runtime.actions.set(clipName, action)
         runtime.drivenFor.set(clipName, drivenFor(rigClip))
       } catch (e) {
+        if (runtime.disposed) return false
         if (!(e instanceof FuserClipError)) throw e
         event('fallback', { state, clip: clipName, reason: e.message })
         runtime.retryAt = performance.now() + 500 // bounded retry, never a spin
         return false
       }
     }
+    if (runtime.disposed) return false // the cache hit path guards too
     runtime.state = state
     runtime.clip = clipName
     runtime.direct = direct
