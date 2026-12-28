@@ -573,3 +573,8 @@ if (isMain) {
   console.log('\nwrote', OUT);
   process.exit(failures ? 2 : 0);
 }
+
+// Exported for the fv-50 §6 convergence harness: the bake-vs-bake rate
+// comparison drives these internals directly. No behavior change — the
+// adaptive bakeClip above stays the bank path.
+export { bakeClipAtRate, evalBaked, layoutBoneWorlds, maxKeyStepDeg };

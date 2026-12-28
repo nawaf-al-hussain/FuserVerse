@@ -1,0 +1,69 @@
+{
+ "task": "fv-50 §6 CombatRun convergence",
+ "clip": "CombatRun",
+ "durationS": 0.7667,
+ "rates": {
+  "adaptive": 120,
+  "keys": 93,
+  "ref240": 185,
+  "ref480": 369
+ },
+ "maxKeyStepDeg": {
+  "adaptive": 13.664343266260222,
+  "ref240": 6.832468925106967,
+  "ref480": 3.416769016555934
+ },
+ "adaptiveVs240": {
+  "worstAngle": 2.0898176390259184,
+  "worstAngleAt": "lowerleg_l@0.4292",
+  "worstPos": 0.02021116352396756,
+  "worstPosAt": "ball_l@0.4292",
+  "worstMesh": 0.02073756588752715,
+  "worstMeshAt": "v2460@0.4292",
+  "worstFoot": 0.011402232327931472,
+  "footShiftMs": 0,
+  "onset": {
+   "foot_l": {
+    "a": 0.5666666666666659,
+    "b": 0.5666666666666659
+   },
+   "foot_r": {
+    "a": 0.004166666666666667,
+    "b": 0.004166666666666667
+   }
+  }
+ },
+ "ref240Vs480": {
+  "worstAngle": 1.339022292913548,
+  "worstAngleAt": "ball_l@0.0479",
+  "worstPos": 0.010211686354331272,
+  "worstPosAt": "ball_l@0.4604",
+  "worstMesh": 0.010684798163400821,
+  "worstMeshAt": "v2457@0.4604",
+  "worstFoot": 0.005997866219999537,
+  "footShiftMs": 0,
+  "onset": {
+   "foot_l": {
+    "a": 0.5666666666666659,
+    "b": 0.5666666666666659
+   },
+   "foot_r": {
+    "a": 0.004166666666666667,
+    "b": 0.004166666666666667
+   }
+  }
+ },
+ "convergence": {
+  "halvingRatios": {
+   "world": 1.56,
+   "joint": 1.98,
+   "mesh": 1.94
+  },
+  "linearInterpModelBoundMm": 6,
+  "footContactOnsetShiftMs": 0,
+  "reading": "the worst-case mid-key deltas halve per rate doubling (clean O(h) within the float32 noise floor); the peak is the linear-interp chord bound accumulated down the leg chain, not a missing transient; the feet 5 mm-contact onsets agree to <1 ms"
+ },
+ "retainedHz": 120,
+ "retentionBasis": "the fv-48 validation certifies the adaptive bank against the SOURCE curve at the fv-48 sample distribution (exact keys + phase-agnostic irregular fractions) under the fv-48 gates; this harness adds the adversarial mid-key worst-case bound at the 1/240 s grid and its midpoints",
+ "note": "mesh = the canonical suit skinned through each bake with the fv-48 C-convention IBMs"
+}
