@@ -18,13 +18,13 @@ if (!fs.existsSync(BANK)) {
 }
 
 let loader = null
-function getLoader() {
-  if (!loader) loader = new FuserClipLoader({ bankPath: BANK })
+async function getLoader() {
+  if (!loader) loader = await FuserClipLoader.fromDisk({ bankPath: BANK })
   return loader
 }
 
-test('the loader holds the catalog/census contract and answers eligibility explicitly', () => {
-  const L = getLoader()
+test('the loader holds the catalog/census contract and answers eligibility explicitly', async () => {
+  const L = await getLoader()
   assert.equal(L.catalog.clips.length, 357)
   assert.ok(L.familyMembership.get('locomotion').includes('Idle'))
   assert.deepEqual(L.eligibility('Idle'), { eligible: true, reason: 'class=RootT family=locomotion', clip: L.byName.get('Idle') })
@@ -36,8 +36,8 @@ test('the loader holds the catalog/census contract and answers eligibility expli
   assert.equal(familyOf(c, { rootMotionClass: 'RootT' }), 'swing')
 })
 
-test('all 357 clips map to exactly one family; camera-class never joins a player family', () => {
-  const L = getLoader()
+test('all 357 clips map to exactly one family; camera-class never joins a player family', async () => {
+  const L = await getLoader()
   const total = [...L.familyMembership.values()].reduce((a, v) => a + v.length, 0)
   assert.equal(total, 357)
   for (const f of ['locomotion', 'air', 'glide', 'swing', 'wall', 'water', 'wind', 'additive', 'combat', 'npc', 'emote']) {
@@ -49,7 +49,7 @@ test('all 357 clips map to exactly one family; camera-class never joins a player
 })
 
 test('clip() resolves deterministically from the bank with the hip world path present', async () => {
-  const L = getLoader()
+  const L = await getLoader()
   const c1 = await L.clip('Idle')
   const c2 = await L.clip('Idle')
   assert.equal(c1, c2, 'cached clip must be the same object (deterministic resolution)')
@@ -60,7 +60,7 @@ test('clip() resolves deterministically from the bank with the hip world path pr
 })
 
 test('failures are explicit: unknown, ineligible, and bank-missing clips all throw with reasons', async () => {
-  const L = getLoader()
+  const L = await getLoader()
   await assert.rejects(() => L.clip('Nope_This_Does_Not_Exist'), FuserClipError)
   await assert.rejects(() => L.clip('1_Cam'), FuserClipError)
   assert.throws(() => L.family('not-a-family'), FuserClipError, /unknown family/)
@@ -69,7 +69,7 @@ test('failures are explicit: unknown, ineligible, and bank-missing clips all thr
 })
 
 test('cache and disposal: per clip, per family, whole cache', async () => {
-  const L = new FuserClipLoader({ bankPath: BANK }) // fresh caches
+  const L = await FuserClipLoader.fromDisk({ bankPath: BANK }) // fresh caches
   const a = await L.clip('Idle')
   const b = await L.clip('Walk')
   assert.equal(L.dispose('Idle'), 1)
@@ -82,7 +82,7 @@ test('cache and disposal: per clip, per family, whole cache', async () => {
 })
 
 test('loadFamily serves the bank∩eligible intersection and reports gaps explicitly', async () => {
-  const L = getLoader()
+  const L = await getLoader()
   const { clips: fam, missing } = await L.loadFamily('locomotion')
   const eligible = L.family('locomotion').filter((n) => L.eligibility(n).eligible)
   assert.equal(fam.size + missing.length, eligible.length, 'served + missing must cover the family exactly')
@@ -135,7 +135,7 @@ async function buildRig() {
 }
 
 test('an actual clip drives an actual layout rig: mixer activation moves real bones and deforms the real mesh', async () => {
-  const L = getLoader()
+  const L = await getLoader()
   const { rig, bones, skinned, ibm, jointNames, geo } = await buildRig()
   const mixer = new T3.AnimationMixer(rig)
   const action = await L.actionFor(mixer, 'Idle')
@@ -232,7 +232,7 @@ test('the loader reports a corrupted bank loudly (missing hip path, non-monotoni
   fs.mkdirSync('out', { recursive: true })
   const broken = 'out/fv48_fixture_broken.glb'
   fs.writeFileSync(broken, Buffer.from(await io.writeBinary(doc)))
-  const L = new FuserClipLoader({ bankPath: broken })
+  const L = await FuserClipLoader.fromDisk({ bankPath: broken })
   await assert.rejects(() => L.clip('Idle'), (e) => FuserClipError === e.constructor && /no hip world path/.test(e.message))
   fs.rmSync(broken)
 })

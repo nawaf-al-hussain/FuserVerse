@@ -29,9 +29,22 @@
 // addition to the FuserVerse layer (src/player/spider/ extension). It touches
 // no foundation file until P1-02/03 wires it into the player's mixer, and it
 // never mutates assets/.
-import fs from 'node:fs';
-import { NodeIO } from '@gltf-transform/core';
-import * as T3 from 'three';
+//
+// Isomorphic since the P1 runtime integration: the Node sources (node:fs,
+// gltf-transform NodeIO) load LAZILY and only on the Node paths, so the same
+// module bundles for the browser — there it takes prefetched catalog/census
+// objects and a bankReader (fuser-bank-web.js) instead of file paths.
+import * as T3 from 'three'
+
+// The Node-only pieces, loaded on first Node use. Never touched in a browser.
+let _node = null
+async function node() {
+  if (!_node) {
+    const [fsMod, gltfMod] = await Promise.all([import('node:fs'), import('@gltf-transform/core')])
+    _node = { fs: fsMod.default ?? fsMod, NodeIO: gltfMod.NodeIO }
+  }
+  return _node
+}
 
 export const CLASSES = { RootT: 'RootT', ConstantT: 'ConstantT', 'in-place': 'in-place', camera: 'camera', 'non-baked': 'non-baked' };
 
@@ -62,24 +75,40 @@ export function familyOf(clip, censusEntry) {
 }
 
 export class FuserClipLoader {
-  // sources: { bankPath } (native path) or { rawPath } (QA path).
-  // catalogPath/censusPath default to the committed pipeline artifacts.
-  constructor({ bankPath = null, rawPath = null, catalogPath = 'assets/data.json', censusPath = 'assets/verify/fv47_census.json', io = null } = {}) {
-    if (!bankPath && !rawPath) throw new FuserClipError('loader needs a bankPath (native) or rawPath (QA source)');
+  // sources: { bankPath } (native Node path), { rawPath } (QA path) or
+  // { bankReader } (async bankPath → parsed bank — the browser path).
+  // catalog/census are the prefetched catalog objects (the browser passes
+  // them); on Node, FuserClipLoader.fromDisk(...) reads the committed
+  // artifact paths for you. The index and cross-checks run either way.
+  constructor({ bankPath = null, rawPath = null, catalog = null, census = null, io = null, bankReader = null } = {}) {
+    if (!bankPath && !rawPath && !bankReader) throw new FuserClipError('loader needs a bankPath (native), rawPath (QA source) or bankReader (browser bank source)');
+    if (!catalog || !census) throw new FuserClipError('loader needs prefetched catalog+census objects — use FuserClipLoader.fromDisk(...) on Node');
     this.bankPath = bankPath;
     this.rawPath = rawPath;
-    this.catalogPath = catalogPath;
-    this.censusPath = censusPath;
-    this.io = io ?? new NodeIO();
-    this.catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    this.bankReader = bankReader;
+    this.io = io;
+    this.catalog = catalog;
+    this.census = census;
+    this._index();
+  }
+
+  // the Node-side constructor: read the committed artifacts from disk
+  static async fromDisk({ bankPath = null, rawPath = null, catalogPath = 'assets/data.json', censusPath = 'assets/verify/fv47_census.json', io = null } = {}) {
+    const { fs, NodeIO } = await node();
+    return new FuserClipLoader({
+      bankPath, rawPath, io: io ?? new NodeIO(),
+      catalog: JSON.parse(fs.readFileSync(catalogPath, 'utf8')),
+      census: JSON.parse(fs.readFileSync(censusPath, 'utf8')),
+    });
+  }
+
+  // deterministic catalog index + census cross-check (fail on inconsistency)
+  _index() {
     if (this.catalog.clips?.length !== 357) throw new FuserClipError(`catalog holds ${this.catalog.clips?.length} clips, expected 357`);
-    this.census = JSON.parse(fs.readFileSync(censusPath, 'utf8'));
     if (this.census.dataJsonClips !== 357) throw new FuserClipError('census/catalog count mismatch');
-    // deterministic catalog index + census cross-check (fail on inconsistency)
     this.byName = new Map();
     for (const c of this.catalog.clips) {
       const e = this.census.census.find((x) => x.clip === c.name);
-      if (c.quality === 'uar' && c.bakedCount !== undefined) { /* shape check only */ }
       this.byName.set(c.name, { ...c, family: familyOf(c, e), measuredClass: e ? e.rootMotionClass : 'non-baked' });
     }
     for (const e of this.census.census) {
@@ -111,35 +140,51 @@ export class FuserClipLoader {
     return { eligible: true, reason: `class=${c.measuredClass} family=${c.family}`, clip: c };
   }
 
-  // parse a bank GLB once; returns { clips: Map(name -> {channels}), hipRestY }
+  // parse a bank GLB once; returns { banks: Map(name -> {channels,duration}), joints }
+  // bankReader (the browser source) produces the same shape; the Node default
+  // reads the file with gltf-transform's NodeIO.
   async _bankFor(bankPath) {
     if (!this._banks.has(bankPath)) {
-      let doc;
-      try {
-        doc = await this.io.read(bankPath);
-      } catch (e) {
-        throw new FuserClipError(`bank "${bankPath}" failed to load: ${e.message}`);
-      }
-      const root = doc.getRoot();
-      const animations = root.listAnimations();
-      if (!animations.length) throw new FuserClipError(`bank "${bankPath}" holds no animations`);
-      const joints = root.listNodes().find((n) => n.getMesh())?.getSkin()?.listJoints().map((j) => j.getName()) ?? [];
-      const banks = new Map();
-      for (const a of animations) {
-        const ch = {};
-        for (const c of a.listChannels()) {
-          const n = c.getTargetNode();
-          if (!n) continue;
-          const sm = c.getSampler();
-          ch[n.getName()] ??= {};
-          ch[n.getName()][c.getTargetPath()] = {
-            times: sm.getInput().getArray(), values: sm.getOutput().getArray(),
-            interp: sm.getInterpolation() === 'CUBICSPLINE' ? 'CUBICSPLINE' : (sm.getInterpolation() || 'LINEAR'),
-          };
+      let parsed;
+      if (this.bankReader) {
+        try {
+          parsed = await this.bankReader(bankPath);
+        } catch (e) {
+          throw new FuserClipError(`bank "${bankPath}" failed to load: ${e.message}`);
         }
-        banks.set(a.getName(), { channels: ch, duration: Math.max(0, ...Object.values(ch).flatMap((p) => Object.values(p).map((tr) => tr.times[tr.times.length - 1]))) });
+      } else {
+        if (!this.io) {
+          const { NodeIO } = await node();
+          this.io = new NodeIO();
+        }
+        let doc;
+        try {
+          doc = await this.io.read(bankPath);
+        } catch (e) {
+          throw new FuserClipError(`bank "${bankPath}" failed to load: ${e.message}`);
+        }
+        const root = doc.getRoot();
+        const animations = root.listAnimations();
+        if (!animations.length) throw new FuserClipError(`bank "${bankPath}" holds no animations`);
+        const joints = root.listNodes().find((n) => n.getMesh())?.getSkin()?.listJoints().map((j) => j.getName()) ?? [];
+        const banks = new Map();
+        for (const a of animations) {
+          const ch = {};
+          for (const c of a.listChannels()) {
+            const n = c.getTargetNode();
+            if (!n) continue;
+            const sm = c.getSampler();
+            ch[n.getName()] ??= {};
+            ch[n.getName()][c.getTargetPath()] = {
+              times: sm.getInput().getArray(), values: sm.getOutput().getArray(),
+              interp: sm.getInterpolation() === 'CUBICSPLINE' ? 'CUBICSPLINE' : (sm.getInterpolation() || 'LINEAR'),
+            };
+          }
+          banks.set(a.getName(), { channels: ch, duration: Math.max(0, ...Object.values(ch).flatMap((p) => Object.values(p).map((tr) => tr.times[tr.times.length - 1]))) });
+        }
+        parsed = { banks, joints };
       }
-      this._banks.set(bankPath, { banks, joints, animations });
+      this._banks.set(bankPath, parsed);
     }
     return this._banks.get(bankPath);
   }
@@ -155,8 +200,8 @@ export class FuserClipLoader {
     const elig = this.eligibility(name);
     if (!elig.eligible) throw new FuserClipError(`clip "${name}" is not player-eligible: ${elig.reason}`);
     if (this._clips.has(name)) return this._clips.get(name);
-    if (!this.bankPath) throw new FuserClipError('no bankPath configured — the native-rig path requires a retarget bank');
-    const bank = await this._bankFor(this.bankPath);
+    if (!this.bankPath && !this.bankReader) throw new FuserClipError('no bankPath/bankReader configured — the native-rig path requires a retarget bank');
+    const bank = await this._bankFor(this.bankPath ?? 'reader');
     const key = this._bankClipName(name);
     const entry = bank.banks.get(key);
     if (!entry) {
@@ -192,8 +237,8 @@ export class FuserClipLoader {
     const missing = [];
     for (const n of names) {
       if (!this.eligibility(n).eligible) continue;
-      if (this.bankPath) {
-        const bank = await this._bankFor(this.bankPath);
+      if (this.bankPath || this.bankReader) {
+        const bank = await this._bankFor(this.bankPath ?? 'reader');
         if (!bank.banks.has(this._bankClipName(n))) { missing.push(n); continue; }
       }
       out.set(n, await this.clip(n));

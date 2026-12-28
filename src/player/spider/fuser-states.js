@@ -149,6 +149,43 @@ export function resolve(state, speed = 0, available = null) {
   return { clip: name, loop: entry.loop ?? false, pace: entry.pace, fade: entry.fade, span: entry.span, travel: cand ? cand.travel : 'none', cls: cand ? cand.cls : null }
 }
 
+// The action → state derivation: which row of THIS table the motor's action
+// names, in the same vocabulary the foundation's clips.js table uses. This
+// only SUPPLIES the state — the caller still goes through resolve() with its
+// availability check, and the foundation controller (movement()/phases.js)
+// stays the authority over what actually plays. Conservative by design: a
+// state the action does not name resolves from the ground gait by speed
+// (the same bands clips.js documents), and nothing is invented for moves the
+// table does not carry (wall/glide/zip resolve only when the action names
+// them).
+export function stateOf(action, speed = 0) {
+  if (!action) return 'idle'
+  const m = action.mode
+  if (m === 'swim') return 'swim'
+  if (m === 'swing') return action.moveAge != null && action.moveAge < 0.5 && action.anchor ? 'swingStart' : 'swing'
+  if (m === 'air' || m === 'jump') {
+    if (action.runWall) return 'wallRun'
+    if (action.gliding) return 'dive'
+    const vy = action.vy ?? (action.velocity ? action.velocity.y : 0)
+    if (m === 'jump' && action.moveAge != null && action.moveAge < 0.5) return 'jump'
+    if (vy < -0.6) return 'fall'
+    if (vy > 0.6) return 'rise'
+    return m === 'jump' ? 'jump' : 'fall'
+  }
+  if (m === 'land') return 'land'
+  if (m === 'ground') {
+    // the ground gait: the same bands clips.js documents (rest .15, walkOn
+    // .35, run 4.6, walk 3.2 — hysteresis is the motor's own runSpeed domain)
+    if (action.move === 'skid' || (action.velocity && Math.hypot(action.velocity.x, action.velocity.z) > speeds.stop && speed > speeds.stop)) return 'stop'
+    if (action.perched || action.windup) return 'crouch'
+    if (speed < speeds.rest) return 'idle'
+    if (speed >= speeds.run) return 'run'
+    if (speed > speeds.walkOn) return speed >= 2.55 ? 'run' : 'walk'
+    return 'walk'
+  }
+  return null
+}
+
 // The measured classes this mapping relies on (fv-47 census), for the record
 // and for the loader's eligibility cross-check.
 export const reliedClasses = CLASSES

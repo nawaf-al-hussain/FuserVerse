@@ -22,6 +22,7 @@ import {dance} from '../dance.js'
 import {depth} from '../layers.js'
 import {aerial} from '../../render/aerial.js'
 import {normalizeBind} from '../bind-normalize.mjs'
+import {createFuserLayer} from './fuser-layer.js'
 
 const u=value=>({value})
 const V=()=>new T.Vector3()
@@ -265,9 +266,16 @@ export function makeSpiderPlayer(asset,shared={},look={}){
   const draft=V()
   const up=V().set(0,1,0)
   let spray
+  // The FuserVerse layer (P1-02/03): authentic clips through the fuser loader
+  // and state mapping, blended over this procedural pose by the same
+  // convention the asm2 bank established. It exists only when look.fuser
+  // configures a bank — without it the player is byte-for-byte the previous
+  // machine, and the procedural fallback stays the ground truth underneath.
+  const fuser=look?.fuser?createFuserLayer({asset,bones,look}):null
   const player={root,update,wear,feet,eyes,wrists,action:null,limits:null,
     wallContacts:wallContacts(table),cadence,pace:hold.pace,
     get outfit(){return null},
+    fuser:fuser?{probe:fuser.probe,dispose:()=>fuser.dispose(),playOnce:(n,f)=>fuser.playOnce(n,f),whenReady:fuser.init.then(()=>true,()=>false)}:null,
     toggleDance:groove.toggle,playDance:groove.play,
     get danceName(){return groove.current},
     get dancing(){return groove.active},get travel(){return groove.travel},
@@ -293,10 +301,15 @@ export function makeSpiderPlayer(asset,shared={},look={}){
     if(dancing)root.updateMatrixWorld(true)
     // The clip layer: captured procedural pose, mixer pose on top, blended
     // by a weight that eases in on the ground states and back out — at
-    // weight zero the procedural pose survives untouched.
+    // weight zero the procedural pose survives untouched. The FuserVerse
+    // layer resolves first: a servable authentic clip takes the state and
+    // the asm2 bank steps aside (its weight eases out while the fuser's
+    // fades in); without one, exactly the release-era machine.
+    const fuserTarget=fuser&&!dancing?fuser.targetOf(action,speed):null
     if(clipMixer){
-      const target=!dancing&&(!action||action.mode==='ground'||action.mode==='land')
+      const asm2=!dancing&&(!action||action.mode==='ground'||action.mode==='land')
         ?(speed<.7?'idle':speed<5?'walk':'run'):null
+      const target=fuserTarget?null:asm2
       if(reset){clipWeight=0;clipState=null;clipMixer.stopAllAction()}
       clipWeight+=((target?1:0)-clipWeight)*(1-Math.exp(-dt*9))
       if(clipWeight<.01&&!target){
@@ -320,9 +333,19 @@ export function makeSpiderPlayer(asset,shared={},look={}){
         root.updateMatrixWorld(true)
       }
     }
+    // The FuserVerse layer blends after the asm2 layer: it captures the
+    // pose this frame has composed so far, lets its mixer write the clip
+    // pose on the driven bones, and eases by its own weight — so a servable
+    // authentic clip takes the bones and an unservable state hands them
+    // back to the procedural pose explicitly (never silently).
+    if(fuser)fuser.update(t,dt,speed,reset,action,dancing)
     follow(dt,reset,uniforms.curlLag.value)
     const still=dancing&&!groove.travel
-    if(clipWeight<.5&&hold.apply(t,dt,reset,action,
+    // The fuser clips play on ones like the asm2 clips do: the two-frame
+    // hold steps aside while an authentic clip is in, and returns when it
+    // hands the bones back.
+    const fuserIn=fuserTarget&&fuser.probe.weight>.5
+    if(clipWeight<.5&&!fuserIn&&hold.apply(t,dt,reset,action,
       feet.stunt||(groove.turned?'turn':still?'dance':null)))
       root.updateMatrixWorld(true)
     if(player.limits)bounds.apply(dt,reset,action,player.limits)
