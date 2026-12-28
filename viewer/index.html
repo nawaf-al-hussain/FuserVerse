@@ -740,7 +740,7 @@ function disposeTreeSMU(o){
   });
 }
 fetch('../assets/smu.json').then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(d=>{
-  d.models.forEach(m=>{ m.dir = m.dir.replace(/^assets\//, '../'); });
+  d.models.forEach(m=>{ m.dir = m.dir.replace(/^assets\//, '../assets/'); });
   SMUDATA=d; buildRigSel();
 }).catch(()=>{ smuSelEl.innerHTML='<option value="fuser">Fuser rig — original player</option>'; smuSelEl.disabled=true; });
 function buildRigSel(){
