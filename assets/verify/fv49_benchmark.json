@@ -1,0 +1,2944 @@
+{
+ "task": "fv-49",
+ "description": "FuserVerse loading & performance benchmark: whole-GLB (A) vs whole-GLB lazy clips (B) vs per-family subset GLBs (C)",
+ "generatedAt": "2026-12-28T18:48:19.999Z",
+ "environment": {
+  "node": "v24.24.0",
+  "cpuModel": "Intel(R) Xeon(R) Processor",
+  "cpuCount": 2,
+  "platform": "linux x64",
+  "hostname": "c-6b329258-1463cd94-4480f3f2774a",
+  "runsPerMeasurement": 5,
+  "gcExposed": true
+ },
+ "canonical": {
+  "glb": {
+   "path": "assets/spiderman-animations.glb",
+   "bytes": 51182712,
+   "sha256": "a140778094f69a22e8712f43740da171d374480674090b236c47bccc9ee514ea",
+   "sha256Prefix": "a1407780",
+   "bakedAnimations": 344
+  },
+  "dataJson": {
+   "path": "assets/data.json",
+   "bytes": 129945,
+   "clips": 357,
+   "bakedCount": 344
+  },
+  "fv47MeasuredClasses": {
+   "RootT": 242,
+   "ConstantT": 42,
+   "in-place": 5,
+   "camera": 55,
+   "non-baked": 13
+  }
+ },
+ "familyMapping": {
+  "definedFrom": "data.json fields: quality + layerName + name-prefix table (see scripts/fv49_lib.mjs familyOf) — verified against fv47 measured census",
+  "sizes": {
+   "locomotion": 15,
+   "air": 33,
+   "glide": 11,
+   "swing": 37,
+   "wall": 31,
+   "water": 7,
+   "wind": 1,
+   "additive": 7,
+   "combat": 40,
+   "npc": 33,
+   "emote": 40,
+   "cinematic": 68,
+   "misc": 34
+  },
+  "cameraClipsMappedToCinematic": 55,
+  "subsetShas": {
+   "locomotion": "e78dfd3d5d90f81e8c5c60987dc705261d3410cc51d943bb893e29a3bdde76d6",
+   "air": "4ea8181226ce8a76c27f5cc85f06d7f1c9f0b9768958f076a6fe1fa3c8ff2a67",
+   "glide": "1636fd39127b3bcbb6abb60ae39a5367b6f7060abf488f46456e5d7466ce3204",
+   "swing": "0a6c6d59a765a2b94e6ae152c9445e83eba06537553d52f490edd4031718cc1e",
+   "wall": "04fcda462b5beb7817a31ecb744d38c1e3aad30c64989796645516c83c9fd4ae",
+   "water": "3a36d0992135708cf65831447c97a6756088219618505722b9a4d18458ba0a6f",
+   "wind": "88269404401489e27889fb671a7274dbcea6ffa6ff42e866c37601f94a0fa0fc",
+   "additive": "8968444124b50ca235d1dd5df3497ab9ee26ff33044accb068604760f1d80ce8",
+   "combat": "9ff0286e2777595a5de26e28b951f918126d2b28425d865fbc14509e68497477",
+   "npc": "323ac8a9f6c4f071a62708cfb1da3a843d9c32d279a8d78adf31b44c8bf71e63",
+   "emote": "b5ebde35303d6dcf228c3bf4c15d43b51ce6e0f777d3873ea846decb480c7f24",
+   "cinematic": "7494578357af0d85d781c9a545da2cb7edc86739c327701b38db9c4453729e88",
+   "misc": "26b1f59f6883fa48dcbf5106098417abe4083186111e6732eb8e04e604f96960"
+  }
+ },
+ "clips": {
+  "representative": [
+   "Idle",
+   "Walk",
+   "Jump_High",
+   "Fall_Back",
+   "Swing6",
+   "CombatRun"
+  ],
+  "randomFive": [
+   "FuserSplash",
+   "Roll_Land_Back",
+   "SwingEnd4",
+   "Bed_Loop",
+   "MoonWalk"
+  ],
+  "randomSeed": 49,
+  "memoryClipSet": [
+   "Idle",
+   "Walk",
+   "Jump_High",
+   "Fall_Back",
+   "Swing6",
+   "CombatRun",
+   "FuserSplash",
+   "Roll_Land_Back",
+   "SwingEnd4",
+   "Bed_Loop"
+  ]
+ },
+ "measurements": {
+  "transfer": {
+   "A_wholeGLB": {
+    "bytes": 51182712,
+    "note": "canonical spiderman-animations.glb — same bytes for A and B"
+   },
+   "B_wholeGLB": {
+    "bytes": 51182712
+   },
+   "C_perFamily": {
+    "locomotion": 6824916,
+    "air": 7563420,
+    "glide": 5792860,
+    "swing": 8468784,
+    "wall": 7555540,
+    "water": 6195804,
+    "wind": 5339704,
+    "additive": 5489736,
+    "combat": 11187372,
+    "npc": 11076388,
+    "emote": 11582076,
+    "cinematic": 6837728,
+    "misc": 19862924
+   },
+   "C_totalAcrossFamilies": 113777252,
+   "C_exampleFamilyLoad_locomotion": 6824916,
+   "C_exampleFamilyLoad_swing": 8468784,
+   "shared_dataJson": {
+    "bytes": 129945,
+    "note": "catalog read once, shared by all approaches"
+   },
+   "strippedFull_headlessCopy": {
+    "bytes": 45572984,
+    "sha256": "102a87a3d0b8fb69e3d7a91a587c0b2744ef4be02d9118631965c0c7bf1b2f26"
+   }
+  },
+  "parse_nodeIO_full": {
+   "n": 5,
+   "unit": "ms",
+   "median": 357.924,
+   "min": 347.214,
+   "max": 396.392,
+   "mean": 367.463,
+   "stages": {
+    "read+parse": {
+     "n": 5,
+     "unit": "ms",
+     "median": 357.924,
+     "min": 347.214,
+     "max": 396.392,
+     "mean": 367.463
+    }
+   }
+  },
+  "parse_gltfLoader_full_stripped": {
+   "n": 5,
+   "unit": "ms",
+   "median": 168.428,
+   "min": 147.081,
+   "max": 179.868,
+   "mean": 167.52,
+   "stages": {
+    "read": {
+     "n": 5,
+     "unit": "ms",
+     "median": 37.297,
+     "min": 19.594,
+     "max": 40.833,
+     "mean": 33.495
+    },
+    "parse": {
+     "n": 5,
+     "unit": "ms",
+     "median": 127.838,
+     "min": 126.58,
+     "max": 145.652,
+     "mean": 134.026
+    }
+   }
+  },
+  "parse_nodeIO_familySubsets": {
+   "locomotion": {
+    "n": 5,
+    "unit": "ms",
+    "median": 16.459,
+    "min": 13.814,
+    "max": 25.094,
+    "mean": 17.958,
+    "stages": {
+     "read+parse": {
+      "n": 5,
+      "unit": "ms",
+      "median": 16.459,
+      "min": 13.814,
+      "max": 25.094,
+      "mean": 17.958
+     }
+    }
+   },
+   "air": {
+    "n": 5,
+    "unit": "ms",
+    "median": 25.807,
+    "min": 23.276,
+    "max": 65.967,
+    "mean": 33.573,
+    "stages": {
+     "read+parse": {
+      "n": 5,
+      "unit": "ms",
+      "median": 25.807,
+      "min": 23.276,
+      "max": 65.967,
+      "mean": 33.573
+     }
+    }
+   },
+   "glide": {
+    "n": 5,
+    "unit": "ms",
+    "median": 10.212,
+    "min": 9.874,
+    "max": 16.065,
+    "mean": 12.426,
+    "stages": {
+     "read+parse": {
+      "n": 5,
+      "unit": "ms",
+      "median": 10.212,
+      "min": 9.874,
+      "max": 16.065,
+      "mean": 12.426
+     }
+    }
+   },
+   "swing": {
+    "n": 5,
+    "unit": "ms",
+    "median": 41.861,
+    "min": 27.221,
+    "max": 60.12,
+    "mean": 41.633,
+    "stages": {
+     "read+parse": {
+      "n": 5,
+      "unit": "ms",
+      "median": 41.861,
+      "min": 27.221,
+      "max": 60.12,
+      "mean": 41.633
+     }
+    }
+   },
+   "wall": {
+    "n": 5,
+    "unit": "ms",
+    "median": 35.131,
+    "min": 22.131,
+    "max": 38.85,
+    "mean": 31.353,
+    "stages": {
+     "read+parse": {
+      "n": 5,
+      "unit": "ms",
+      "median": 35.131,
+      "min": 22.131,
+      "max": 38.85,
+      "mean": 31.353
+     }
+    }
+   },
+   "water": {
+    "n": 5,
+    "unit": "ms",
+    "median": 7.838,
+    "min": 7.487,
+    "max": 13.568,
+    "mean": 9.795,
+    "stages": {
+     "read+parse": {
+      "n": 5,
+      "unit": "ms",
+      "median": 7.838,
+      "min": 7.487,
+      "max": 13.568,
+      "mean": 9.795
+     }
+    }
+   },
+   "wind": {
+    "n": 5,
+    "unit": "ms",
+    "median": 4.954,
+    "min": 3.741,
+    "max": 8.318,
+    "mean": 5.323,
+    "stages": {
+     "read+parse": {
+      "n": 5,
+      "unit": "ms",
+      "median": 4.954,
+      "min": 3.741,
+      "max": 8.318,
+      "mean": 5.323
+     }
+    }
+   },
+   "additive": {
+    "n": 5,
+    "unit": "ms",
+    "median": 11.054,
+    "min": 7.027,
+    "max": 20.907,
+    "mean": 12.192,
+    "stages": {
+     "read+parse": {
+      "n": 5,
+      "unit": "ms",
+      "median": 11.054,
+      "min": 7.027,
+      "max": 20.907,
+      "mean": 12.192
+     }
+    }
+   },
+   "combat": {
+    "n": 5,
+    "unit": "ms",
+    "median": 40.044,
+    "min": 30.216,
+    "max": 49.892,
+    "mean": 39.636,
+    "stages": {
+     "read+parse": {
+      "n": 5,
+      "unit": "ms",
+      "median": 40.044,
+      "min": 30.216,
+      "max": 49.892,
+      "mean": 39.636
+     }
+    }
+   },
+   "npc": {
+    "n": 5,
+    "unit": "ms",
+    "median": 35.857,
+    "min": 24.623,
+    "max": 50.605,
+    "mean": 35.147,
+    "stages": {
+     "read+parse": {
+      "n": 5,
+      "unit": "ms",
+      "median": 35.857,
+      "min": 24.623,
+      "max": 50.605,
+      "mean": 35.147
+     }
+    }
+   },
+   "emote": {
+    "n": 5,
+    "unit": "ms",
+    "median": 45.91,
+    "min": 31.158,
+    "max": 66.038,
+    "mean": 44.436,
+    "stages": {
+     "read+parse": {
+      "n": 5,
+      "unit": "ms",
+      "median": 45.91,
+      "min": 31.158,
+      "max": 66.038,
+      "mean": 44.436
+     }
+    }
+   },
+   "cinematic": {
+    "n": 5,
+    "unit": "ms",
+    "median": 5.403,
+    "min": 5.117,
+    "max": 14.336,
+    "mean": 7.183,
+    "stages": {
+     "read+parse": {
+      "n": 5,
+      "unit": "ms",
+      "median": 5.403,
+      "min": 5.117,
+      "max": 14.336,
+      "mean": 7.183
+     }
+    }
+   },
+   "misc": {
+    "n": 5,
+    "unit": "ms",
+    "median": 43.442,
+    "min": 35.65,
+    "max": 45.748,
+    "mean": 42.429,
+    "stages": {
+     "read+parse": {
+      "n": 5,
+      "unit": "ms",
+      "median": 43.442,
+      "min": 35.65,
+      "max": 45.748,
+      "mean": 42.429
+     }
+    }
+   }
+  },
+  "parse_gltfLoader_familySubsets_stripped": {
+   "locomotion": {
+    "n": 5,
+    "unit": "ms",
+    "median": 7.609,
+    "min": 6.93,
+    "max": 8.823,
+    "mean": 7.624,
+    "stages": {
+     "read+parse": {
+      "n": 5,
+      "unit": "ms",
+      "median": 7.609,
+      "min": 6.93,
+      "max": 8.823,
+      "mean": 7.624
+     }
+    }
+   },
+   "air": {
+    "n": 5,
+    "unit": "ms",
+    "median": 11.693,
+    "min": 11.445,
+    "max": 13.876,
+    "mean": 12.067,
+    "stages": {
+     "read+parse": {
+      "n": 5,
+      "unit": "ms",
+      "median": 11.693,
+      "min": 11.445,
+      "max": 13.876,
+      "mean": 12.067
+     }
+    }
+   },
+   "swing": {
+    "n": 5,
+    "unit": "ms",
+    "median": 12.995,
+    "min": 12.636,
+    "max": 25.08,
+    "mean": 15.32,
+    "stages": {
+     "read+parse": {
+      "n": 5,
+      "unit": "ms",
+      "median": 12.995,
+      "min": 12.636,
+      "max": 25.08,
+      "mean": 15.32
+     }
+    }
+   }
+  },
+  "firstPlayable_A_gltfLoader_full": {
+   "n": 5,
+   "unit": "ms",
+   "median": 149.057,
+   "min": 142.846,
+   "max": 152.416,
+   "mean": 148.371,
+   "stages": {
+    "read": {
+     "n": 5,
+     "unit": "ms",
+     "median": 29.381,
+     "min": 27.648,
+     "max": 36.077,
+     "mean": 30.143
+    },
+    "parse+allClips": {
+     "n": 5,
+     "unit": "ms",
+     "median": 119.143,
+     "min": 113.026,
+     "max": 122.606,
+     "mean": 117.776
+    },
+    "graph": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "mean": 0
+    },
+    "firstAction+update": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.451,
+     "min": 0.424,
+     "max": 0.501,
+     "mean": 0.453
+    }
+   }
+  },
+  "firstPlayable_A2_store_eager_all": {
+   "n": 5,
+   "unit": "ms",
+   "median": 345.674,
+   "min": 332.821,
+   "max": 368.065,
+   "mean": 345.65,
+   "stages": {
+    "parse (NodeIO, incl. file read)": {
+     "n": 5,
+     "unit": "ms",
+     "median": 334.19,
+     "min": 322.55,
+     "max": 352.994,
+     "mean": 333.74
+    },
+    "graph+clips": {
+     "n": 5,
+     "unit": "ms",
+     "median": 11.023,
+     "min": 9.412,
+     "max": 14.628,
+     "mean": 11.48
+    },
+    "firstAction+update": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.444,
+     "min": 0.394,
+     "max": 0.46,
+     "mean": 0.43
+    }
+   }
+  },
+  "firstPlayable_B_store_lazy": {
+   "n": 5,
+   "unit": "ms",
+   "median": 339.188,
+   "min": 309.134,
+   "max": 349.622,
+   "mean": 330.282,
+   "stages": {
+    "parse (NodeIO, incl. file read)": {
+     "n": 5,
+     "unit": "ms",
+     "median": 338.071,
+     "min": 308.004,
+     "max": 346.583,
+     "mean": 328.762
+    },
+    "graph+clips": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.721,
+     "min": 0.657,
+     "max": 1.992,
+     "mean": 0.96
+    },
+    "firstAction+update": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.446,
+     "min": 0.396,
+     "max": 1.046,
+     "mean": 0.56
+    }
+   }
+  },
+  "firstPlayable_C_familySubset_locomotion": {
+   "n": 5,
+   "unit": "ms",
+   "median": 25.228,
+   "min": 14.868,
+   "max": 27.441,
+   "mean": 22.032,
+   "stages": {
+    "parse (NodeIO, incl. file read)": {
+     "n": 5,
+     "unit": "ms",
+     "median": 24.149,
+     "min": 14.201,
+     "max": 26.632,
+     "mean": 21.235
+    },
+    "graph+clips": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.44,
+     "min": 0.369,
+     "max": 0.726,
+     "mean": 0.494
+    },
+    "firstAction+update": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.283,
+     "min": 0.245,
+     "max": 0.353,
+     "mean": 0.302
+    }
+   }
+  },
+  "memory_A_gltfLoader_full_stripped": {
+   "runs": [
+    {
+     "baseline": {
+      "heapUsed": 8295288,
+      "arrayBuffers": 156723,
+      "rss": 65830912
+     },
+     "afterGC": {
+      "heapUsed": 26551016,
+      "heapTotal": 95395840,
+      "arrayBuffers": 83530371,
+      "rss": 233885696
+     },
+     "retained": {
+      "heapUsed": 18255728,
+      "arrayBuffers": 83373648,
+      "footprint": 101629376
+     },
+     "peakFootprint": 162691264,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 7.5,
+       "heapUsed": 8295288,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 65830912
+      },
+      "bytesRead": {
+       "label": "bytesRead",
+       "tMs": 27.6,
+       "heapUsed": 8344736,
+       "heapTotal": 13934592,
+       "arrayBuffers": 91302691,
+       "external": 96371700,
+       "rss": 156983296
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 206.3,
+       "heapUsed": 42039920,
+       "heapTotal": 106405888,
+       "arrayBuffers": 129103355,
+       "external": 141953403,
+       "rss": 277667840
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 273,
+       "heapUsed": 26551016,
+       "heapTotal": 95395840,
+       "arrayBuffers": 83530371,
+       "external": 96380419,
+       "rss": 233885696
+      }
+     },
+     "extra": {
+      "mode": "gltfloader-full",
+      "arg": null,
+      "gcAvailable": true,
+      "clips": 344,
+      "sceneObjects": 70
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295320,
+      "arrayBuffers": 156723,
+      "rss": 64069632
+     },
+     "afterGC": {
+      "heapUsed": 26549696,
+      "heapTotal": 95133696,
+      "arrayBuffers": 83530371,
+      "rss": 224182272
+     },
+     "retained": {
+      "heapUsed": 18254376,
+      "arrayBuffers": 83373648,
+      "footprint": 101628024
+     },
+     "peakFootprint": 165574056,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.3,
+       "heapUsed": 8295320,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 64069632
+      },
+      "bytesRead": {
+       "label": "bytesRead",
+       "tMs": 29.1,
+       "heapUsed": 8321248,
+       "heapTotal": 13934592,
+       "arrayBuffers": 91302691,
+       "external": 96371700,
+       "rss": 155222016
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 221.6,
+       "heapUsed": 44922744,
+       "heapTotal": 98541568,
+       "arrayBuffers": 129103355,
+       "external": 141953403,
+       "rss": 268767232
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 275.8,
+       "heapUsed": 26549696,
+       "heapTotal": 95133696,
+       "arrayBuffers": 83530371,
+       "external": 96380419,
+       "rss": 224182272
+      }
+     },
+     "extra": {
+      "mode": "gltfloader-full",
+      "arg": null,
+      "gcAvailable": true,
+      "clips": 344,
+      "sceneObjects": 70
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295392,
+      "arrayBuffers": 156723,
+      "rss": 64499712
+     },
+     "afterGC": {
+      "heapUsed": 26539752,
+      "heapTotal": 95920128,
+      "arrayBuffers": 83530371,
+      "rss": 231231488
+     },
+     "retained": {
+      "heapUsed": 18244360,
+      "arrayBuffers": 83373648,
+      "footprint": 101618008
+     },
+     "peakFootprint": 164074464,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.4,
+       "heapUsed": 8295392,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 64499712
+      },
+      "bytesRead": {
+       "label": "bytesRead",
+       "tMs": 26.9,
+       "heapUsed": 8321320,
+       "heapTotal": 13934592,
+       "arrayBuffers": 91302691,
+       "external": 96371700,
+       "rss": 155738112
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 207.9,
+       "heapUsed": 43423224,
+       "heapTotal": 106405888,
+       "arrayBuffers": 129103355,
+       "external": 141953403,
+       "rss": 276475904
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 255.2,
+       "heapUsed": 26539752,
+       "heapTotal": 95920128,
+       "arrayBuffers": 83530371,
+       "external": 96380419,
+       "rss": 231231488
+      }
+     },
+     "extra": {
+      "mode": "gltfloader-full",
+      "arg": null,
+      "gcAvailable": true,
+      "clips": 344,
+      "sceneObjects": 70
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295288,
+      "arrayBuffers": 156723,
+      "rss": 65171456
+     },
+     "afterGC": {
+      "heapUsed": 26545800,
+      "heapTotal": 95395840,
+      "arrayBuffers": 83530371,
+      "rss": 233431040
+     },
+     "retained": {
+      "heapUsed": 18250512,
+      "arrayBuffers": 83373648,
+      "footprint": 101624160
+     },
+     "peakFootprint": 161936088,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.6,
+       "heapUsed": 8295288,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 65171456
+      },
+      "bytesRead": {
+       "label": "bytesRead",
+       "tMs": 26.7,
+       "heapUsed": 8344736,
+       "heapTotal": 13934592,
+       "arrayBuffers": 91302691,
+       "external": 96371700,
+       "rss": 156463104
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 207.4,
+       "heapUsed": 41284744,
+       "heapTotal": 105357312,
+       "arrayBuffers": 129103355,
+       "external": 141953403,
+       "rss": 277954560
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 271.5,
+       "heapUsed": 26545800,
+       "heapTotal": 95395840,
+       "arrayBuffers": 83530371,
+       "external": 96380419,
+       "rss": 233431040
+      }
+     },
+     "extra": {
+      "mode": "gltfloader-full",
+      "arg": null,
+      "gcAvailable": true,
+      "clips": 344,
+      "sceneObjects": 70
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295408,
+      "arrayBuffers": 156723,
+      "rss": 62533632
+     },
+     "afterGC": {
+      "heapUsed": 26545152,
+      "heapTotal": 96182272,
+      "arrayBuffers": 83530371,
+      "rss": 232034304
+     },
+     "retained": {
+      "heapUsed": 18249744,
+      "arrayBuffers": 83373648,
+      "footprint": 101623392
+     },
+     "peakFootprint": 162931568,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.3,
+       "heapUsed": 8295408,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 62533632
+      },
+      "bytesRead": {
+       "label": "bytesRead",
+       "tMs": 25.9,
+       "heapUsed": 8344808,
+       "heapTotal": 13934592,
+       "arrayBuffers": 91302691,
+       "external": 96371700,
+       "rss": 153772032
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 206.2,
+       "heapUsed": 42280344,
+       "heapTotal": 107454464,
+       "arrayBuffers": 129103355,
+       "external": 141953403,
+       "rss": 278085632
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 248.2,
+       "heapUsed": 26545152,
+       "heapTotal": 96182272,
+       "arrayBuffers": 83530371,
+       "external": 96380419,
+       "rss": 232034304
+      }
+     },
+     "extra": {
+      "mode": "gltfloader-full",
+      "arg": null,
+      "gcAvailable": true,
+      "clips": 344,
+      "sceneObjects": 70
+     }
+    }
+   ],
+   "retained": {
+    "heapUsed": {
+     "n": 5,
+     "unit": "bytes",
+     "median": 18250512,
+     "min": 18244360,
+     "max": 18255728,
+     "mean": 18250944
+    },
+    "arrayBuffers": {
+     "n": 5,
+     "unit": "bytes",
+     "median": 83373648,
+     "min": 83373648,
+     "max": 83373648,
+     "mean": 83373648
+    },
+    "footprint": {
+     "n": 5,
+     "unit": "bytes",
+     "median": 101624160,
+     "min": 101618008,
+     "max": 101629376,
+     "mean": 101624592
+    }
+   },
+   "afterGCFootprint": {
+    "n": 5,
+    "unit": "bytes",
+    "median": 110076171,
+    "min": 110070123,
+    "max": 110081387,
+    "mean": 110076654.2
+   },
+   "peakFootprint": {
+    "n": 5,
+    "unit": "bytes",
+    "median": 162931568,
+    "min": 161936088,
+    "max": 165574056,
+    "mean": 163441488
+   },
+   "gcAvailable": true
+  },
+  "memory_A2_store_eager_all": {
+   "runs": [
+    {
+     "baseline": {
+      "heapUsed": 8295216,
+      "arrayBuffers": 156723,
+      "rss": 64217088
+     },
+     "afterGC": {
+      "heapUsed": 84800152,
+      "heapTotal": 220794880,
+      "arrayBuffers": 46636232,
+      "rss": 286015488
+     },
+     "retained": {
+      "heapUsed": 76504936,
+      "arrayBuffers": 46479509,
+      "footprint": 122984445
+     },
+     "peakFootprint": 218925341,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.5,
+       "heapUsed": 8295216,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 64217088
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 400.7,
+       "heapUsed": 119151392,
+       "heapTotal": 208642048,
+       "arrayBuffers": 97809728,
+       "external": 102975269,
+       "rss": 323801088
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 430.7,
+       "heapUsed": 129558336,
+       "heapTotal": 208642048,
+       "arrayBuffers": 97818944,
+       "external": 102984485,
+       "rss": 334614528
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 573.7,
+       "heapUsed": 84800152,
+       "heapTotal": 220794880,
+       "arrayBuffers": 46636232,
+       "external": 51801773,
+       "rss": 286015488
+      }
+     },
+     "extra": {
+      "mode": "store-all",
+      "arg": null,
+      "gcAvailable": true,
+      "clips": 344,
+      "tracks": 11952
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295216,
+      "arrayBuffers": 156723,
+      "rss": 64229376
+     },
+     "afterGC": {
+      "heapUsed": 84805080,
+      "heapTotal": 222892032,
+      "arrayBuffers": 46636232,
+      "rss": 281018368
+     },
+     "retained": {
+      "heapUsed": 76509864,
+      "arrayBuffers": 46479509,
+      "footprint": 122989373
+     },
+     "peakFootprint": 214294477,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.9,
+       "heapUsed": 8295216,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 64229376
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 418.3,
+       "heapUsed": 114522048,
+       "heapTotal": 213282816,
+       "arrayBuffers": 97809728,
+       "external": 102975269,
+       "rss": 321904640
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 445.3,
+       "heapUsed": 124927472,
+       "heapTotal": 213544960,
+       "arrayBuffers": 97818944,
+       "external": 102984485,
+       "rss": 331907072
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 580.7,
+       "heapUsed": 84805080,
+       "heapTotal": 222892032,
+       "arrayBuffers": 46636232,
+       "external": 51801773,
+       "rss": 281018368
+      }
+     },
+     "extra": {
+      "mode": "store-all",
+      "arg": null,
+      "gcAvailable": true,
+      "clips": 344,
+      "tracks": 11952
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295288,
+      "arrayBuffers": 156723,
+      "rss": 62566400
+     },
+     "afterGC": {
+      "heapUsed": 84826288,
+      "heapTotal": 221843456,
+      "arrayBuffers": 46636232,
+      "rss": 284319744
+     },
+     "retained": {
+      "heapUsed": 76531000,
+      "arrayBuffers": 46479509,
+      "footprint": 123010509
+     },
+     "peakFootprint": 216805533,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.6,
+       "heapUsed": 8295288,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 62566400
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 418.9,
+       "heapUsed": 117030072,
+       "heapTotal": 209874944,
+       "arrayBuffers": 97809728,
+       "external": 102975269,
+       "rss": 323059712
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 446.2,
+       "heapUsed": 127438600,
+       "heapTotal": 210137088,
+       "arrayBuffers": 97818944,
+       "external": 102984485,
+       "rss": 333332480
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 605.4,
+       "heapUsed": 84826288,
+       "heapTotal": 221843456,
+       "arrayBuffers": 46636232,
+       "external": 51801773,
+       "rss": 284319744
+      }
+     },
+     "extra": {
+      "mode": "store-all",
+      "arg": null,
+      "gcAvailable": true,
+      "clips": 344,
+      "tracks": 11952
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8307912,
+      "arrayBuffers": 156723,
+      "rss": 65101824
+     },
+     "afterGC": {
+      "heapUsed": 84833992,
+      "heapTotal": 221581312,
+      "arrayBuffers": 46636232,
+      "rss": 286629888
+     },
+     "retained": {
+      "heapUsed": 76526080,
+      "arrayBuffers": 46479509,
+      "footprint": 123005589
+     },
+     "peakFootprint": 218675693,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.5,
+       "heapUsed": 8307912,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 65101824
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 421.2,
+       "heapUsed": 118917160,
+       "heapTotal": 208117760,
+       "arrayBuffers": 97809728,
+       "external": 102975269,
+       "rss": 325079040
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 459.2,
+       "heapUsed": 129321384,
+       "heapTotal": 208379904,
+       "arrayBuffers": 97818944,
+       "external": 102984485,
+       "rss": 335351808
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 610.7,
+       "heapUsed": 84833992,
+       "heapTotal": 221581312,
+       "arrayBuffers": 46636232,
+       "external": 51801773,
+       "rss": 286629888
+      }
+     },
+     "extra": {
+      "mode": "store-all",
+      "arg": null,
+      "gcAvailable": true,
+      "clips": 344,
+      "tracks": 11952
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295368,
+      "arrayBuffers": 156723,
+      "rss": 64344064
+     },
+     "afterGC": {
+      "heapUsed": 84827040,
+      "heapTotal": 221057024,
+      "arrayBuffers": 46636232,
+      "rss": 287805440
+     },
+     "retained": {
+      "heapUsed": 76531672,
+      "arrayBuffers": 46479509,
+      "footprint": 123011181
+     },
+     "peakFootprint": 218680645,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.4,
+       "heapUsed": 8295368,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 64344064
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 426.7,
+       "heapUsed": 118877144,
+       "heapTotal": 208379904,
+       "arrayBuffers": 97809728,
+       "external": 102975269,
+       "rss": 325849088
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 455.8,
+       "heapUsed": 129313792,
+       "heapTotal": 208379904,
+       "arrayBuffers": 97818944,
+       "external": 102984485,
+       "rss": 336392192
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 610.6,
+       "heapUsed": 84827040,
+       "heapTotal": 221057024,
+       "arrayBuffers": 46636232,
+       "external": 51801773,
+       "rss": 287805440
+      }
+     },
+     "extra": {
+      "mode": "store-all",
+      "arg": null,
+      "gcAvailable": true,
+      "clips": 344,
+      "tracks": 11952
+     }
+    }
+   ],
+   "retained": {
+    "heapUsed": {
+     "n": 5,
+     "unit": "bytes",
+     "median": 76526080,
+     "min": 76504936,
+     "max": 76531672,
+     "mean": 76520710.4
+    },
+    "arrayBuffers": {
+     "n": 5,
+     "unit": "bytes",
+     "median": 46479509,
+     "min": 46479509,
+     "max": 46479509,
+     "mean": 46479509
+    },
+    "footprint": {
+     "n": 5,
+     "unit": "bytes",
+     "median": 123005589,
+     "min": 122984445,
+     "max": 123011181,
+     "mean": 123000219.4
+    }
+   },
+   "afterGCFootprint": {
+    "n": 5,
+    "unit": "bytes",
+    "median": 131462520,
+    "min": 131436384,
+    "max": 131470224,
+    "mean": 131454742.4
+   },
+   "peakFootprint": {
+    "n": 5,
+    "unit": "bytes",
+    "median": 218675693,
+    "min": 214294477,
+    "max": 218925341,
+    "mean": 217476337.8
+   },
+   "gcAvailable": true
+  },
+  "memory_B_store_10clips": {
+   "runs": [
+    {
+     "baseline": {
+      "heapUsed": 8295464,
+      "arrayBuffers": 156723,
+      "rss": 64049152
+     },
+     "afterGC": {
+      "heapUsed": 81856432,
+      "heapTotal": 218959872,
+      "arrayBuffers": 46635056,
+      "rss": 275292160
+     },
+     "retained": {
+      "heapUsed": 73560968,
+      "arrayBuffers": 46478333,
+      "footprint": 120039301
+     },
+     "peakFootprint": 207123981,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.3,
+       "heapUsed": 8295464,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 64049152
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 405.7,
+       "heapUsed": 116675624,
+       "heapTotal": 207970304,
+       "arrayBuffers": 97809728,
+       "external": 102975269,
+       "rss": 322404352
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 411.3,
+       "heapUsed": 117758400,
+       "heapTotal": 207970304,
+       "arrayBuffers": 97817768,
+       "external": 102983309,
+       "rss": 323485696
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 537.7,
+       "heapUsed": 81856432,
+       "heapTotal": 218959872,
+       "arrayBuffers": 46635056,
+       "external": 51800597,
+       "rss": 275292160
+      }
+     },
+     "extra": {
+      "mode": "store-10",
+      "arg": "[\"Idle\",\"Walk\",\"Jump_High\",\"Fall_Back\",\"Swing6\",\"CombatRun\",\"FuserSplash\",\"Roll_Land_Back\",\"SwingEnd4\",\"Bed_Loop\"]",
+      "gcAvailable": true,
+      "clips": 10,
+      "names": [
+       "Idle",
+       "Walk",
+       "Jump_High",
+       "Fall_Back",
+       "Swing6",
+       "CombatRun",
+       "FuserSplash",
+       "Roll_Land_Back",
+       "SwingEnd4",
+       "Bed_Loop"
+      ]
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295376,
+      "arrayBuffers": 156723,
+      "rss": 64389120
+     },
+     "afterGC": {
+      "heapUsed": 81881224,
+      "heapTotal": 218435584,
+      "arrayBuffers": 46635056,
+      "rss": 278216704
+     },
+     "retained": {
+      "heapUsed": 73585848,
+      "arrayBuffers": 46478333,
+      "footprint": 120064181
+     },
+     "peakFootprint": 209684877,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.6,
+       "heapUsed": 8295376,
+       "heapTotal": 13672448,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 64389120
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 408.1,
+       "heapUsed": 119238096,
+       "heapTotal": 207855616,
+       "arrayBuffers": 97809728,
+       "external": 102975269,
+       "rss": 325582848
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 413.8,
+       "heapUsed": 120319208,
+       "heapTotal": 207855616,
+       "arrayBuffers": 97817768,
+       "external": 102983309,
+       "rss": 326393856
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 553.6,
+       "heapUsed": 81881224,
+       "heapTotal": 218435584,
+       "arrayBuffers": 46635056,
+       "external": 51800597,
+       "rss": 278216704
+      }
+     },
+     "extra": {
+      "mode": "store-10",
+      "arg": "[\"Idle\",\"Walk\",\"Jump_High\",\"Fall_Back\",\"Swing6\",\"CombatRun\",\"FuserSplash\",\"Roll_Land_Back\",\"SwingEnd4\",\"Bed_Loop\"]",
+      "gcAvailable": true,
+      "clips": 10,
+      "names": [
+       "Idle",
+       "Walk",
+       "Jump_High",
+       "Fall_Back",
+       "Swing6",
+       "CombatRun",
+       "FuserSplash",
+       "Roll_Land_Back",
+       "SwingEnd4",
+       "Bed_Loop"
+      ]
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295448,
+      "arrayBuffers": 156723,
+      "rss": 63840256
+     },
+     "afterGC": {
+      "heapUsed": 81892368,
+      "heapTotal": 218959872,
+      "arrayBuffers": 46635056,
+      "rss": 278327296
+     },
+     "retained": {
+      "heapUsed": 73596920,
+      "arrayBuffers": 46478333,
+      "footprint": 120075253
+     },
+     "peakFootprint": 209293069,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.2,
+       "heapUsed": 8295448,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 63840256
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 411,
+       "heapUsed": 118845688,
+       "heapTotal": 207593472,
+       "arrayBuffers": 97809728,
+       "external": 102975269,
+       "rss": 326209536
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 416.6,
+       "heapUsed": 119927472,
+       "heapTotal": 207593472,
+       "arrayBuffers": 97817768,
+       "external": 102983309,
+       "rss": 327290880
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 551.9,
+       "heapUsed": 81892368,
+       "heapTotal": 218959872,
+       "arrayBuffers": 46635056,
+       "external": 51800597,
+       "rss": 278327296
+      }
+     },
+     "extra": {
+      "mode": "store-10",
+      "arg": "[\"Idle\",\"Walk\",\"Jump_High\",\"Fall_Back\",\"Swing6\",\"CombatRun\",\"FuserSplash\",\"Roll_Land_Back\",\"SwingEnd4\",\"Bed_Loop\"]",
+      "gcAvailable": true,
+      "clips": 10,
+      "names": [
+       "Idle",
+       "Walk",
+       "Jump_High",
+       "Fall_Back",
+       "Swing6",
+       "CombatRun",
+       "FuserSplash",
+       "Roll_Land_Back",
+       "SwingEnd4",
+       "Bed_Loop"
+      ]
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295344,
+      "arrayBuffers": 156723,
+      "rss": 64065536
+     },
+     "afterGC": {
+      "heapUsed": 81867040,
+      "heapTotal": 219222016,
+      "arrayBuffers": 46635056,
+      "rss": 273416192
+     },
+     "retained": {
+      "heapUsed": 73571696,
+      "arrayBuffers": 46478333,
+      "footprint": 120050029
+     },
+     "peakFootprint": 207208285,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.7,
+       "heapUsed": 8295344,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 64065536
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 388.5,
+       "heapUsed": 116761424,
+       "heapTotal": 208826368,
+       "arrayBuffers": 97809728,
+       "external": 102975269,
+       "rss": 322306048
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 393.9,
+       "heapUsed": 117842584,
+       "heapTotal": 208826368,
+       "arrayBuffers": 97817768,
+       "external": 102983309,
+       "rss": 323387392
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 555.1,
+       "heapUsed": 81867040,
+       "heapTotal": 219222016,
+       "arrayBuffers": 46635056,
+       "external": 51800597,
+       "rss": 273416192
+      }
+     },
+     "extra": {
+      "mode": "store-10",
+      "arg": "[\"Idle\",\"Walk\",\"Jump_High\",\"Fall_Back\",\"Swing6\",\"CombatRun\",\"FuserSplash\",\"Roll_Land_Back\",\"SwingEnd4\",\"Bed_Loop\"]",
+      "gcAvailable": true,
+      "clips": 10,
+      "names": [
+       "Idle",
+       "Walk",
+       "Jump_High",
+       "Fall_Back",
+       "Swing6",
+       "CombatRun",
+       "FuserSplash",
+       "Roll_Land_Back",
+       "SwingEnd4",
+       "Bed_Loop"
+      ]
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295448,
+      "arrayBuffers": 156723,
+      "rss": 63737856
+     },
+     "afterGC": {
+      "heapUsed": 81880816,
+      "heapTotal": 218173440,
+      "arrayBuffers": 46635056,
+      "rss": 277479424
+     },
+     "retained": {
+      "heapUsed": 73585368,
+      "arrayBuffers": 46478333,
+      "footprint": 120063701
+     },
+     "peakFootprint": 209445389,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.2,
+       "heapUsed": 8295448,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 63737856
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 399.3,
+       "heapUsed": 118993792,
+       "heapTotal": 207855616,
+       "arrayBuffers": 97809728,
+       "external": 102975269,
+       "rss": 325251072
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 404.8,
+       "heapUsed": 120079792,
+       "heapTotal": 207855616,
+       "arrayBuffers": 97817768,
+       "external": 102983309,
+       "rss": 326332416
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 561.5,
+       "heapUsed": 81880816,
+       "heapTotal": 218173440,
+       "arrayBuffers": 46635056,
+       "external": 51800597,
+       "rss": 277479424
+      }
+     },
+     "extra": {
+      "mode": "store-10",
+      "arg": "[\"Idle\",\"Walk\",\"Jump_High\",\"Fall_Back\",\"Swing6\",\"CombatRun\",\"FuserSplash\",\"Roll_Land_Back\",\"SwingEnd4\",\"Bed_Loop\"]",
+      "gcAvailable": true,
+      "clips": 10,
+      "names": [
+       "Idle",
+       "Walk",
+       "Jump_High",
+       "Fall_Back",
+       "Swing6",
+       "CombatRun",
+       "FuserSplash",
+       "Roll_Land_Back",
+       "SwingEnd4",
+       "Bed_Loop"
+      ]
+     }
+    }
+   ],
+   "retained": {
+    "heapUsed": {
+     "n": 5,
+     "unit": "bytes",
+     "median": 73585368,
+     "min": 73560968,
+     "max": 73596920,
+     "mean": 73580160
+    },
+    "arrayBuffers": {
+     "n": 5,
+     "unit": "bytes",
+     "median": 46478333,
+     "min": 46478333,
+     "max": 46478333,
+     "mean": 46478333
+    },
+    "footprint": {
+     "n": 5,
+     "unit": "bytes",
+     "median": 120063701,
+     "min": 120039301,
+     "max": 120075253,
+     "mean": 120058493
+    }
+   },
+   "afterGCFootprint": {
+    "n": 5,
+    "unit": "bytes",
+    "median": 128515872,
+    "min": 128491488,
+    "max": 128527424,
+    "mean": 128510632
+   },
+   "peakFootprint": {
+    "n": 5,
+    "unit": "bytes",
+    "median": 209293069,
+    "min": 207123981,
+    "max": 209684877,
+    "mean": 208551120.2
+   },
+   "gcAvailable": true
+  },
+  "memory_C_family_locomotion": {
+   "runs": [
+    {
+     "baseline": {
+      "heapUsed": 8295312,
+      "arrayBuffers": 156723,
+      "rss": 63881216
+     },
+     "afterGC": {
+      "heapUsed": 13307088,
+      "heapTotal": 24326144,
+      "arrayBuffers": 13601400,
+      "rss": 102244352
+     },
+     "retained": {
+      "heapUsed": 5011776,
+      "arrayBuffers": 13444677,
+      "footprint": 18456453
+     },
+     "peakFootprint": 33676489,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.2,
+       "heapUsed": 8295312,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 63881216
+      },
+      "bytesRead": {
+       "label": "bytesRead",
+       "tMs": 8.6,
+       "heapUsed": 8706872,
+       "heapTotal": 13934592,
+       "arrayBuffers": 6981639,
+       "external": 12050648,
+       "rss": 70832128
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 56.5,
+       "heapUsed": 20072760,
+       "heapTotal": 23183360,
+       "arrayBuffers": 20418180,
+       "external": 25487189,
+       "rss": 103784448
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 64,
+       "heapUsed": 21702064,
+       "heapTotal": 24494080,
+       "arrayBuffers": 20426460,
+       "external": 25495469,
+       "rss": 105406464
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 88.6,
+       "heapUsed": 13307088,
+       "heapTotal": 24326144,
+       "arrayBuffers": 13601400,
+       "external": 18670409,
+       "rss": 102244352
+      }
+     },
+     "extra": {
+      "mode": "family",
+      "arg": "locomotion",
+      "gcAvailable": true,
+      "clips": 15,
+      "tracks": 616,
+      "bytes": 6824916
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295360,
+      "arrayBuffers": 156723,
+      "rss": 64262144
+     },
+     "afterGC": {
+      "heapUsed": 13315976,
+      "heapTotal": 31404032,
+      "arrayBuffers": 13601400,
+      "rss": 99196928
+     },
+     "retained": {
+      "heapUsed": 5020616,
+      "arrayBuffers": 13444677,
+      "footprint": 18465293
+     },
+     "peakFootprint": 27421801,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.1,
+       "heapUsed": 8295360,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 64262144
+      },
+      "bytesRead": {
+       "label": "bytesRead",
+       "tMs": 8.6,
+       "heapUsed": 8461296,
+       "heapTotal": 13934592,
+       "arrayBuffers": 6981639,
+       "external": 12050648,
+       "rss": 71151616
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 54.3,
+       "heapUsed": 13753656,
+       "heapTotal": 29044736,
+       "arrayBuffers": 20418036,
+       "external": 25487045,
+       "rss": 101040128
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 61.7,
+       "heapUsed": 15447568,
+       "heapTotal": 30093312,
+       "arrayBuffers": 20426316,
+       "external": 25495325,
+       "rss": 102662144
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 94.9,
+       "heapUsed": 13315976,
+       "heapTotal": 31404032,
+       "arrayBuffers": 13601400,
+       "external": 25495325,
+       "rss": 99196928
+      }
+     },
+     "extra": {
+      "mode": "family",
+      "arg": "locomotion",
+      "gcAvailable": true,
+      "clips": 15,
+      "tracks": 616,
+      "bytes": 6824916
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295240,
+      "arrayBuffers": 156723,
+      "rss": 64335872
+     },
+     "afterGC": {
+      "heapUsed": 13352624,
+      "heapTotal": 31141888,
+      "arrayBuffers": 13601400,
+      "rss": 101904384
+     },
+     "retained": {
+      "heapUsed": 5057384,
+      "arrayBuffers": 13444677,
+      "footprint": 18502061
+     },
+     "peakFootprint": 28109089,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.3,
+       "heapUsed": 8295240,
+       "heapTotal": 13410304,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 64335872
+      },
+      "bytesRead": {
+       "label": "bytesRead",
+       "tMs": 8.6,
+       "heapUsed": 8504872,
+       "heapTotal": 13410304,
+       "arrayBuffers": 6981639,
+       "external": 12050648,
+       "rss": 71225344
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 54.2,
+       "heapUsed": 13621304,
+       "heapTotal": 29306880,
+       "arrayBuffers": 20418180,
+       "external": 25487189,
+       "rss": 103886848
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 62,
+       "heapUsed": 16134592,
+       "heapTotal": 30355456,
+       "arrayBuffers": 20426460,
+       "external": 25495469,
+       "rss": 107401216
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 96.4,
+       "heapUsed": 13352624,
+       "heapTotal": 31141888,
+       "arrayBuffers": 13601400,
+       "external": 18670409,
+       "rss": 101904384
+      }
+     },
+     "extra": {
+      "mode": "family",
+      "arg": "locomotion",
+      "gcAvailable": true,
+      "clips": 15,
+      "tracks": 616,
+      "bytes": 6824916
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295216,
+      "arrayBuffers": 156723,
+      "rss": 64032768
+     },
+     "afterGC": {
+      "heapUsed": 13301184,
+      "heapTotal": 31404032,
+      "arrayBuffers": 13601400,
+      "rss": 99270656
+     },
+     "retained": {
+      "heapUsed": 5005968,
+      "arrayBuffers": 13444677,
+      "footprint": 18450645
+     },
+     "peakFootprint": 27638369,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.3,
+       "heapUsed": 8295216,
+       "heapTotal": 13410304,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 64032768
+      },
+      "bytesRead": {
+       "label": "bytesRead",
+       "tMs": 8.1,
+       "heapUsed": 8473232,
+       "heapTotal": 13410304,
+       "arrayBuffers": 6981639,
+       "external": 12050648,
+       "rss": 70860800
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 48.8,
+       "heapUsed": 14369520,
+       "heapTotal": 29569024,
+       "arrayBuffers": 20418036,
+       "external": 25487045,
+       "rss": 103256064
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 56.1,
+       "heapUsed": 15663992,
+       "heapTotal": 30093312,
+       "arrayBuffers": 20426316,
+       "external": 25495325,
+       "rss": 104607744
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 91.2,
+       "heapUsed": 13301184,
+       "heapTotal": 31404032,
+       "arrayBuffers": 13601400,
+       "external": 18670409,
+       "rss": 99270656
+      }
+     },
+     "extra": {
+      "mode": "family",
+      "arg": "locomotion",
+      "gcAvailable": true,
+      "clips": 15,
+      "tracks": 616,
+      "bytes": 6824916
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295272,
+      "arrayBuffers": 156723,
+      "rss": 64925696
+     },
+     "afterGC": {
+      "heapUsed": 13305960,
+      "heapTotal": 24326144,
+      "arrayBuffers": 13601400,
+      "rss": 102719488
+     },
+     "retained": {
+      "heapUsed": 5010688,
+      "arrayBuffers": 13444677,
+      "footprint": 18455365
+     },
+     "peakFootprint": 33328065,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.2,
+       "heapUsed": 8295272,
+       "heapTotal": 13672448,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 64925696
+      },
+      "bytesRead": {
+       "label": "bytesRead",
+       "tMs": 8.6,
+       "heapUsed": 8458176,
+       "heapTotal": 13672448,
+       "arrayBuffers": 6981639,
+       "external": 12050648,
+       "rss": 71815168
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 52.6,
+       "heapUsed": 20176144,
+       "heapTotal": 23183360,
+       "arrayBuffers": 20418180,
+       "external": 25487189,
+       "rss": 103944192
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 60.1,
+       "heapUsed": 21353600,
+       "heapTotal": 24231936,
+       "arrayBuffers": 20426460,
+       "external": 25495469,
+       "rss": 105566208
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 99.1,
+       "heapUsed": 13305960,
+       "heapTotal": 24326144,
+       "arrayBuffers": 13601400,
+       "external": 18670409,
+       "rss": 102719488
+      }
+     },
+     "extra": {
+      "mode": "family",
+      "arg": "locomotion",
+      "gcAvailable": true,
+      "clips": 15,
+      "tracks": 616,
+      "bytes": 6824916
+     }
+    }
+   ],
+   "retained": {
+    "heapUsed": {
+     "n": 5,
+     "unit": "bytes",
+     "median": 5011776,
+     "min": 5005968,
+     "max": 5057384,
+     "mean": 5021286.4
+    },
+    "arrayBuffers": {
+     "n": 5,
+     "unit": "bytes",
+     "median": 13444677,
+     "min": 13444677,
+     "max": 13444677,
+     "mean": 13444677
+    },
+    "footprint": {
+     "n": 5,
+     "unit": "bytes",
+     "median": 18456453,
+     "min": 18450645,
+     "max": 18502061,
+     "mean": 18465963.4
+    }
+   },
+   "afterGCFootprint": {
+    "n": 5,
+    "unit": "bytes",
+    "median": 26908488,
+    "min": 26902584,
+    "max": 26954024,
+    "mean": 26917966.4
+   },
+   "peakFootprint": {
+    "n": 5,
+    "unit": "bytes",
+    "median": 28109089,
+    "min": 27421801,
+    "max": 33676489,
+    "mean": 30034762.6
+   },
+   "gcAvailable": true
+  },
+  "memory_C_family_swing": {
+   "runs": [
+    {
+     "baseline": {
+      "heapUsed": 8295336,
+      "arrayBuffers": 156723,
+      "rss": 63754240
+     },
+     "afterGC": {
+      "heapUsed": 18871112,
+      "heapTotal": 56938496,
+      "arrayBuffers": 16600052,
+      "rss": 123981824
+     },
+     "retained": {
+      "heapUsed": 10575776,
+      "arrayBuffers": 16443329,
+      "footprint": 27019105
+     },
+     "peakFootprint": 46241289,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6,
+       "heapUsed": 8295336,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 63754240
+      },
+      "bytesRead": {
+       "label": "bytesRead",
+       "tMs": 8.8,
+       "heapUsed": 8547976,
+       "heapTotal": 13934592,
+       "arrayBuffers": 8625507,
+       "external": 13694516,
+       "rss": 72196096
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 79.5,
+       "heapUsed": 27334360,
+       "heapTotal": 38232064,
+       "arrayBuffers": 25060940,
+       "external": 30129949,
+       "rss": 123990016
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 89.4,
+       "heapUsed": 29624368,
+       "heapTotal": 40067072,
+       "arrayBuffers": 25068980,
+       "external": 30137989,
+       "rss": 126152704
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 133.2,
+       "heapUsed": 18871112,
+       "heapTotal": 56938496,
+       "arrayBuffers": 16600052,
+       "external": 21669061,
+       "rss": 123981824
+      }
+     },
+     "extra": {
+      "mode": "family",
+      "arg": "swing",
+      "gcAvailable": true,
+      "clips": 37,
+      "tracks": 1516,
+      "bytes": 8468784
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295336,
+      "arrayBuffers": 156723,
+      "rss": 65150976
+     },
+     "afterGC": {
+      "heapUsed": 18874160,
+      "heapTotal": 56676352,
+      "arrayBuffers": 16600052,
+      "rss": 122687488
+     },
+     "retained": {
+      "heapUsed": 10578824,
+      "arrayBuffers": 16443329,
+      "footprint": 27022153
+     },
+     "peakFootprint": 46079097,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.2,
+       "heapUsed": 8295336,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 65150976
+      },
+      "bytesRead": {
+       "label": "bytesRead",
+       "tMs": 8.6,
+       "heapUsed": 8563152,
+       "heapTotal": 13934592,
+       "arrayBuffers": 8625507,
+       "external": 13694516,
+       "rss": 73539584
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 78.9,
+       "heapUsed": 27225424,
+       "heapTotal": 37183488,
+       "arrayBuffers": 25060940,
+       "external": 30129949,
+       "rss": 121516032
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 89,
+       "heapUsed": 29462176,
+       "heapTotal": 39018496,
+       "arrayBuffers": 25068980,
+       "external": 30137989,
+       "rss": 124219392
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 123.4,
+       "heapUsed": 18874160,
+       "heapTotal": 56676352,
+       "arrayBuffers": 16600052,
+       "external": 21669061,
+       "rss": 122687488
+      }
+     },
+     "extra": {
+      "mode": "family",
+      "arg": "swing",
+      "gcAvailable": true,
+      "clips": 37,
+      "tracks": 1516,
+      "bytes": 8468784
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8307576,
+      "arrayBuffers": 156723,
+      "rss": 64442368
+     },
+     "afterGC": {
+      "heapUsed": 18904456,
+      "heapTotal": 56152064,
+      "arrayBuffers": 16600052,
+      "rss": 123822080
+     },
+     "retained": {
+      "heapUsed": 10596880,
+      "arrayBuffers": 16443329,
+      "footprint": 27040209
+     },
+     "peakFootprint": 46036313,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.3,
+       "heapUsed": 8307576,
+       "heapTotal": 13410304,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 64442368
+      },
+      "bytesRead": {
+       "label": "bytesRead",
+       "tMs": 9.1,
+       "heapUsed": 8463504,
+       "heapTotal": 13410304,
+       "arrayBuffers": 8625507,
+       "external": 13694516,
+       "rss": 72884224
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 76.6,
+       "heapUsed": 27234552,
+       "heapTotal": 37183488,
+       "arrayBuffers": 25060940,
+       "external": 30129949,
+       "rss": 122257408
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 86.3,
+       "heapUsed": 29431632,
+       "heapTotal": 39018496,
+       "arrayBuffers": 25068980,
+       "external": 30137989,
+       "rss": 125292544
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 123.1,
+       "heapUsed": 18904456,
+       "heapTotal": 56152064,
+       "arrayBuffers": 16600052,
+       "external": 21669061,
+       "rss": 123822080
+      }
+     },
+     "extra": {
+      "mode": "family",
+      "arg": "swing",
+      "gcAvailable": true,
+      "clips": 37,
+      "tracks": 1516,
+      "bytes": 8468784
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295336,
+      "arrayBuffers": 156723,
+      "rss": 63692800
+     },
+     "afterGC": {
+      "heapUsed": 18872792,
+      "heapTotal": 56676352,
+      "arrayBuffers": 16600052,
+      "rss": 122675200
+     },
+     "retained": {
+      "heapUsed": 10577456,
+      "arrayBuffers": 16443329,
+      "footprint": 27020785
+     },
+     "peakFootprint": 46403633,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.1,
+       "heapUsed": 8295336,
+       "heapTotal": 13934592,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 63692800
+      },
+      "bytesRead": {
+       "label": "bytesRead",
+       "tMs": 8.9,
+       "heapUsed": 8648648,
+       "heapTotal": 13934592,
+       "arrayBuffers": 8625507,
+       "external": 13694516,
+       "rss": 72134656
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 79,
+       "heapUsed": 27303864,
+       "heapTotal": 36921344,
+       "arrayBuffers": 25060940,
+       "external": 30129949,
+       "rss": 121806848
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 89,
+       "heapUsed": 29786712,
+       "heapTotal": 38756352,
+       "arrayBuffers": 25068980,
+       "external": 30137989,
+       "rss": 123969536
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 134.6,
+       "heapUsed": 18872792,
+       "heapTotal": 56676352,
+       "arrayBuffers": 16600052,
+       "external": 21669061,
+       "rss": 122675200
+      }
+     },
+     "extra": {
+      "mode": "family",
+      "arg": "swing",
+      "gcAvailable": true,
+      "clips": 37,
+      "tracks": 1516,
+      "bytes": 8468784
+     }
+    },
+    {
+     "baseline": {
+      "heapUsed": 8295232,
+      "arrayBuffers": 156723,
+      "rss": 64208896
+     },
+     "afterGC": {
+      "heapUsed": 18872728,
+      "heapTotal": 55889920,
+      "arrayBuffers": 16600052,
+      "rss": 123142144
+     },
+     "retained": {
+      "heapUsed": 10577496,
+      "arrayBuffers": 16443329,
+      "footprint": 27020825
+     },
+     "peakFootprint": 46128145,
+     "stages": {
+      "baseline": {
+       "label": "baseline",
+       "tMs": 6.3,
+       "heapUsed": 8295232,
+       "heapTotal": 13410304,
+       "arrayBuffers": 156723,
+       "external": 5376006,
+       "rss": 64208896
+      },
+      "bytesRead": {
+       "label": "bytesRead",
+       "tMs": 9.1,
+       "heapUsed": 8458456,
+       "heapTotal": 13410304,
+       "arrayBuffers": 8625507,
+       "external": 13694516,
+       "rss": 72650752
+      },
+      "parsed": {
+       "label": "parsed",
+       "tMs": 78.2,
+       "heapUsed": 27648656,
+       "heapTotal": 36659200,
+       "arrayBuffers": 25060940,
+       "external": 30129949,
+       "rss": 122347520
+      },
+      "constructed": {
+       "label": "constructed",
+       "tMs": 88.2,
+       "heapUsed": 29511120,
+       "heapTotal": 38756352,
+       "arrayBuffers": 25068980,
+       "external": 30137989,
+       "rss": 124239872
+      },
+      "afterGC": {
+       "label": "afterGC",
+       "tMs": 121.2,
+       "heapUsed": 18872728,
+       "heapTotal": 55889920,
+       "arrayBuffers": 16600052,
+       "external": 21669061,
+       "rss": 123142144
+      }
+     },
+     "extra": {
+      "mode": "family",
+      "arg": "swing",
+      "gcAvailable": true,
+      "clips": 37,
+      "tracks": 1516,
+      "bytes": 8468784
+     }
+    }
+   ],
+   "retained": {
+    "heapUsed": {
+     "n": 5,
+     "unit": "bytes",
+     "median": 10577496,
+     "min": 10575776,
+     "max": 10596880,
+     "mean": 10581286.4
+    },
+    "arrayBuffers": {
+     "n": 5,
+     "unit": "bytes",
+     "median": 16443329,
+     "min": 16443329,
+     "max": 16443329,
+     "mean": 16443329
+    },
+    "footprint": {
+     "n": 5,
+     "unit": "bytes",
+     "median": 27020825,
+     "min": 27019105,
+     "max": 27040209,
+     "mean": 27024615.4
+    }
+   },
+   "afterGCFootprint": {
+    "n": 5,
+    "unit": "bytes",
+    "median": 35472844,
+    "min": 35471164,
+    "max": 35504508,
+    "mean": 35479101.6
+   },
+   "peakFootprint": {
+    "n": 5,
+    "unit": "bytes",
+    "median": 46128145,
+    "min": 46036313,
+    "max": 46403633,
+    "mean": 46177695.4
+   },
+   "gcAvailable": true
+  },
+  "perClipActivation": {
+   "clips": {
+    "Idle": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.329,
+     "min": 0.297,
+     "max": 0.564,
+     "mean": 0.376
+    },
+    "Walk": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.097,
+     "min": 0.09,
+     "max": 0.186,
+     "mean": 0.124
+    },
+    "Jump_High": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.083,
+     "min": 0.063,
+     "max": 0.154,
+     "mean": 0.1
+    },
+    "Fall_Back": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.082,
+     "min": 0.066,
+     "max": 0.111,
+     "mean": 0.086
+    },
+    "Swing6": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.091,
+     "min": 0.075,
+     "max": 0.13,
+     "mean": 0.097
+    },
+    "CombatRun": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.09,
+     "min": 0.064,
+     "max": 0.101,
+     "mean": 0.086
+    },
+    "FuserSplash": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.088,
+     "min": 0.068,
+     "max": 0.113,
+     "mean": 0.092
+    },
+    "Roll_Land_Back": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.091,
+     "min": 0.072,
+     "max": 0.116,
+     "mean": 0.089
+    },
+    "SwingEnd4": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.093,
+     "min": 0.074,
+     "max": 0.114,
+     "mean": 0.092
+    },
+    "Bed_Loop": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.082,
+     "min": 0.063,
+     "max": 0.131,
+     "mean": 0.092
+    },
+    "MoonWalk": {
+     "n": 5,
+     "unit": "ms",
+     "median": 0.082,
+     "min": 0.064,
+     "max": 0.118,
+     "mean": 0.086
+    }
+   },
+   "cacheHit_Idle_secondGet": {
+    "n": 5,
+    "unit": "ms",
+    "median": 0.001,
+    "min": 0.001,
+    "max": 0.004,
+    "mean": 0.002
+   },
+   "note": "first-request cost includes lazy clip construction; GLB parse + graph are excluded (measured in §2/§3)"
+  },
+  "familySwitch": {
+   "B_activationFromParsedWholeGLB": {
+    "prepOnce": {
+     "n": 5,
+     "unit": "ms",
+     "median": 436.42,
+     "min": 430.087,
+     "max": 441.358,
+     "mean": 436.059
+    },
+    "steps": {
+     "Idle": {
+      "n": 5,
+      "unit": "ms",
+      "median": 0.294,
+      "min": 0.268,
+      "max": 0.317,
+      "mean": 0.293
+     },
+     "Jump_High": {
+      "n": 5,
+      "unit": "ms",
+      "median": 0.074,
+      "min": 0.059,
+      "max": 0.091,
+      "mean": 0.074
+     },
+     "Swing6": {
+      "n": 5,
+      "unit": "ms",
+      "median": 0.08,
+      "min": 0.065,
+      "max": 0.096,
+      "mean": 0.08
+     }
+    },
+    "totalAfterPrep": {
+     "n": 15,
+     "unit": "ms",
+     "median": 0.088,
+     "min": 0.059,
+     "max": 0.317,
+     "mean": 0.149
+    }
+   },
+   "C_familyModuleLoad": {
+    "steps": {
+     "locomotion": {
+      "n": 5,
+      "unit": "ms",
+      "median": 19.3,
+      "min": 14.823,
+      "max": 183.633,
+      "mean": 79.57
+     },
+     "air": {
+      "n": 5,
+      "unit": "ms",
+      "median": 31.482,
+      "min": 27.642,
+      "max": 159.194,
+      "mean": 59.589
+     },
+     "swing": {
+      "n": 5,
+      "unit": "ms",
+      "median": 35.242,
+      "min": 28.317,
+      "max": 63.379,
+      "mean": 40.937
+     }
+    },
+    "total": {
+     "n": 5,
+     "unit": "ms",
+     "median": 225.648,
+     "min": 94.87,
+     "max": 241.865,
+     "mean": 180.088
+    },
+    "perStepBytes": {
+     "locomotion": 6824916,
+     "air": 7563420,
+     "swing": 8468784
+    }
+   }
+  },
+  "cycles": {
+   "family": "swing",
+   "subsetBytes": 8468784,
+   "metric": "footprint = heapUsed + arrayBuffers, sampled post-gc per cycle",
+   "runs": [
+    {
+     "cycle1": 18411128,
+     "cycle10": 18594976,
+     "cycle1Footprint": 26534356,
+     "cycle10Footprint": 26718204,
+     "retainedDelta": 183848,
+     "retainedDeltaPct": 1,
+     "retainedDeltaFootprint": 183848,
+     "retainedDeltaFootprintPct": 0.69,
+     "footprintAfterCycle": [
+      26534356,
+      26426876,
+      26488788,
+      26504148,
+      26628172,
+      26666788,
+      26528788,
+      26721236,
+      26954964,
+      26718204
+     ]
+    },
+    {
+     "cycle1": 18411672,
+     "cycle10": 18646464,
+     "cycle1Footprint": 26534900,
+     "cycle10Footprint": 26769692,
+     "retainedDelta": 234792,
+     "retainedDeltaPct": 1.28,
+     "retainedDeltaFootprint": 234792,
+     "retainedDeltaFootprintPct": 0.88,
+     "footprintAfterCycle": [
+      26534900,
+      26397684,
+      26524084,
+      26455996,
+      26577156,
+      26524324,
+      26585724,
+      26759236,
+      26708548,
+      26769692
+     ]
+    },
+    {
+     "cycle1": 18410544,
+     "cycle10": 18600712,
+     "cycle1Footprint": 26533772,
+     "cycle10Footprint": 26723940,
+     "retainedDelta": 190168,
+     "retainedDeltaPct": 1.03,
+     "retainedDeltaFootprint": 190168,
+     "retainedDeltaFootprintPct": 0.72,
+     "footprintAfterCycle": [
+      26533772,
+      26463844,
+      26491908,
+      26456196,
+      26581380,
+      26580316,
+      26580228,
+      26728828,
+      26977108,
+      26723940
+     ]
+    },
+    {
+     "cycle1": 18422456,
+     "cycle10": 18618232,
+     "cycle1Footprint": 26545684,
+     "cycle10Footprint": 26741460,
+     "retainedDelta": 195776,
+     "retainedDeltaPct": 1.06,
+     "retainedDeltaFootprint": 195776,
+     "retainedDeltaFootprintPct": 0.74,
+     "footprintAfterCycle": [
+      26545684,
+      26473580,
+      26543940,
+      26503612,
+      26604764,
+      26533804,
+      26617452,
+      26630548,
+      26967492,
+      26741460
+     ]
+    },
+    {
+     "cycle1": 18428072,
+     "cycle10": 18617952,
+     "cycle1Footprint": 26551300,
+     "cycle10Footprint": 26741180,
+     "retainedDelta": 189880,
+     "retainedDeltaPct": 1.03,
+     "retainedDeltaFootprint": 189880,
+     "retainedDeltaFootprintPct": 0.72,
+     "footprintAfterCycle": [
+      26551300,
+      26481404,
+      26533412,
+      26470860,
+      26598180,
+      26596844,
+      26595652,
+      26691284,
+      26994980,
+      26741180
+     ]
+    }
+   ],
+   "cycle1Footprint": {
+    "n": 5,
+    "unit": "bytes",
+    "median": 26534900,
+    "min": 26533772,
+    "max": 26551300,
+    "mean": 26540002.4
+   },
+   "retainedDeltaFootprint": {
+    "n": 5,
+    "unit": "bytes",
+    "median": 190168,
+    "min": 183848,
+    "max": 234792,
+    "mean": 198892.8
+   },
+   "maxRetainedDeltaFootprintPct": 0.88,
+   "within15pct": true
+  }
+ },
+ "units": {
+  "time": "ms (median/min/max of 5 runs)",
+  "memory": "bytes (heapUsed via process.memoryUsage, child processes with --expose-gc)",
+  "size": "bytes on disk"
+ },
+ "limitations": [
+  "Node-only measurements: transfer is bytes read from disk — no network RTT/compression/windowing effects.",
+  "No GPU: mixer.update is CPU animation evaluation only; rendering cost is not measured.",
+  "three-native (GLTFLoader) measurements use the texture-stripped copy (out/fv49/stripped/) — real browsers additionally fetch/decode the 4 PNG textures (~4.7 MB) and upload to GPU; textures must be stripped because headless Node cannot decode images.",
+  "Peak heap is stage-sampled (after read/parse/construct), not continuous sampling.",
+  "Family subsets repeat the ~5.3 MB static payload (node/skin/mesh/texture set) per family; totalAcrossFamilies is NOT what a runtime transfers — it loads only the families a state needs.",
+  "Node heap numbers vary run-to-run (V8 heap growth heuristics); 5-run medians/min/max reported.",
+  "GLTFLoader.parse time includes constructing all 344 AnimationClips (three does this inside parse); approach B defers the same work per clip."
+ ]
+}
