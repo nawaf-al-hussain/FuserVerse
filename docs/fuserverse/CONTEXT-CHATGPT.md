@@ -46,6 +46,19 @@ Swingverse quality, in the browser, deployed on Cloudflare, multiplayer-ready.
   subway, piers, props, `Spider_Fuser.glb`, `Mr.Fuser.glb`, …).
 - `viewer/` — the QA viewer (adapted paths; plays every clip on every rig; v35
   texture-repair layer included).
+- `src/player/spider/fuser-*.js` — the P1 native-player animation stack
+  (2026-12-29): `fuser-clips.js` (the isomorphic 357-clip loader — family
+  subsets, eligibility, explicit failures), `fuser-states.js` (the 21-state
+  authentic mapping + the action→state derivation), `fuser-layer.js` (the
+  runtime layer inside `makeSpiderPlayer` — lazy family loading, clip
+  activation, crossfades, the RootT-ownership strip: XZ travel never applied,
+  body height rides Y), `fuser-bank-web.js` (the browser bank source through
+  the page's own GLTFLoader). Wired through the production player lifecycle
+  and proven in a real browser by `test/fv50-fixture.html` +
+  `test/fv50-browser.mjs` on the generated rig-layout fixture
+  (`scripts/fv50_fixture_pack.mjs` → out/fv50_fixture.glb). RootT→motor
+  displacement stays behind its owner-approval gate; travelConsumed is false
+  by construction.
 
 ## 4. What was already achieved before FuserVerse existed
 
