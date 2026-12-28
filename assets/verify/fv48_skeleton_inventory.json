@@ -1,0 +1,3376 @@
+{
+ "task": "fv-48 §4.1",
+ "glb": "assets/spiderman-animations.glb",
+ "summary": {
+  "fuser": {
+   "totalNodes": 69,
+   "armatureBones": 48,
+   "skinJoints": 40,
+   "animatedNodes": 40,
+   "animations": 344,
+   "channelsPerNode": {
+    "mixamorig:Hips": [
+     "rotation"
+    ],
+    "mixamorig:LeftUpLeg": [
+     "rotation"
+    ],
+    "mixamorig:LeftLeg": [
+     "rotation"
+    ],
+    "mixamorig:LeftFoot": [
+     "rotation"
+    ],
+    "mixamorig:LeftToeBase": [
+     "rotation"
+    ],
+    "mixamorig:RightUpLeg": [
+     "rotation"
+    ],
+    "mixamorig:RightLeg": [
+     "rotation"
+    ],
+    "mixamorig:RightFoot": [
+     "rotation"
+    ],
+    "mixamorig:RightToeBase": [
+     "rotation"
+    ],
+    "mixamorig:Spine": [
+     "rotation"
+    ],
+    "mixamorig:Spine1": [
+     "rotation"
+    ],
+    "mixamorig:Spine2": [
+     "rotation"
+    ],
+    "mixamorig:LeftShoulder": [
+     "rotation"
+    ],
+    "mixamorig:LeftArm": [
+     "rotation"
+    ],
+    "mixamorig:LeftForeArm": [
+     "rotation"
+    ],
+    "mixamorig:LeftHand": [
+     "rotation"
+    ],
+    "mixamorig:LeftHandIndex1": [
+     "rotation"
+    ],
+    "mixamorig:LeftHandIndex2": [
+     "rotation"
+    ],
+    "mixamorig:LeftHandIndex3": [
+     "rotation"
+    ],
+    "mixamorig:LeftHandRing1": [
+     "rotation"
+    ],
+    "mixamorig:LeftHandRing2": [
+     "rotation"
+    ],
+    "mixamorig:LeftHandRing3": [
+     "rotation"
+    ],
+    "mixamorig:LeftHandThumb1": [
+     "rotation"
+    ],
+    "mixamorig:LeftHandThumb2": [
+     "rotation"
+    ],
+    "mixamorig:LeftHandThumb3": [
+     "rotation"
+    ],
+    "mixamorig:Neck": [
+     "rotation"
+    ],
+    "mixamorig:Head": [
+     "rotation"
+    ],
+    "mixamorig:RightShoulder": [
+     "rotation"
+    ],
+    "mixamorig:RightArm": [
+     "rotation"
+    ],
+    "mixamorig:RightForeArm": [
+     "rotation"
+    ],
+    "mixamorig:RightHand": [
+     "rotation"
+    ],
+    "mixamorig:RightHandIndex1": [
+     "rotation"
+    ],
+    "mixamorig:RightHandIndex2": [
+     "rotation"
+    ],
+    "mixamorig:RightHandIndex3": [
+     "rotation"
+    ],
+    "mixamorig:RightHandRing1": [
+     "rotation"
+    ],
+    "mixamorig:RightHandRing2": [
+     "rotation"
+    ],
+    "mixamorig:RightHandRing3": [
+     "rotation"
+    ],
+    "mixamorig:RightHandThumb1": [
+     "rotation"
+    ],
+    "mixamorig:RightHandThumb2": [
+     "rotation"
+    ],
+    "mixamorig:RightHandThumb3": [
+     "rotation"
+    ]
+   },
+   "fingerBones": 18,
+   "twistBones": [],
+   "bindHeight": 1.6594,
+   "bindFrame": {
+    "up": [
+     -0.0543,
+     0.9953,
+     0.0801
+    ],
+    "forward": [
+     0.5542,
+     0.0968,
+     -0.8267
+    ],
+    "right": [
+     0.8306,
+     0,
+     0.5568
+    ]
+   }
+  },
+  "layout": {
+   "bones": 88,
+   "identityTurns": true,
+   "tPose": true,
+   "proportionsFrom": "Fuser bind (mapped joints) + scaled tree offsets (synthesized)",
+   "scale": {
+    "hand": 1.261179416983178,
+    "arm": 0.8846503599562401,
+    "calf": 1.1338358591991742,
+    "foot": 1.2358593981884465,
+    "head": 1.4610113219293364
+   },
+   "bindFrame": {
+    "up": [
+     -0.0543,
+     0.9953,
+     0.0801
+    ],
+    "forward": [
+     0.5542,
+     0.0968,
+     -0.8267
+    ],
+    "right": [
+     0.8306,
+     0,
+     0.5568
+    ]
+   },
+   "frameAlignQ": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "fuserBindYawOffForwardDeg": 34.23
+  },
+  "smu": {
+   "modelsTotal": 100,
+   "representative": {
+    "name": "Agent Venom",
+    "dir": "assets/smu_models/Agent_Venom/",
+    "dae": "Agent Venom.dae",
+    "kb": 1946
+   },
+   "measuredCensus_v31": {
+    "bindable41": 94,
+    "partial31": 5,
+    "bindable40": 1,
+    "poseErrorDeg": 0
+   }
+  },
+  "armTwistResolution": {
+   "finding": "The Fuser authored rig carries NO arm-twist bones (no *ForeArmTwist/*UpperArmTwist nodes exist in the GLB hierarchy, and no twist role appears in any clip track). The engine layout rig carries synthesized twist bones (upperarm_twist, lowerarm_twist ×2 sides, unweighted — the pack folds their skin weights into the forearm/hand). Therefore: no twist distribution is required for the Fuser→layout retarget — the layout twist bones stay at rest, exactly as the foundation's own spider pack does. The architecture report's \"41 tracks incl. … arm-twist bones\" phrasing is corrected here: the 41 tracks are hips + torso + limbs + thumb/index/ring finger chains, with no twist family."
+  }
+ },
+ "fuserBones": [
+  {
+   "name": "mixamorig:Hips",
+   "parent": "Armature",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.79823,
+     41.630754,
+     -772.997408
+    ],
+    "q": [
+     -0.000036,
+     0.95605,
+     -0.000011,
+     0.293205
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftUpLeg",
+   "parent": "mixamorig:Hips",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.735981,
+     41.581294,
+     -773.043768
+    ],
+    "q": [
+     0.955928,
+     0.012929,
+     0.293215,
+     -0.007702
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftLeg",
+   "parent": "mixamorig:LeftUpLeg",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.749904,
+     41.105299,
+     -773.04717
+    ],
+    "q": [
+     0.955289,
+     -0.022413,
+     0.29241,
+     0.037638
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftFoot",
+   "parent": "mixamorig:LeftLeg",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.719792,
+     40.642637,
+     -773.019859
+    ],
+    "q": [
+     0.85827,
+     0.091426,
+     0.266148,
+     -0.42916
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftToeBase",
+   "parent": "mixamorig:LeftFoot",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.787984,
+     40.533827,
+     -773.1416
+    ],
+    "q": [
+     -0.677567,
+     -0.175573,
+     -0.202534,
+     0.684877
+    ]
+   }
+  },
+  {
+   "name": "HitBox_LFoot",
+   "parent": "mixamorig:LeftLeg",
+   "drivenInClips": 0,
+   "channels": [],
+   "inSkinBinding": false,
+   "restWorld": {
+    "t": [
+     297.730648,
+     40.809439,
+     -773.029706
+    ],
+    "q": [
+     0.955289,
+     -0.022413,
+     0.29241,
+     0.037638
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightUpLeg",
+   "parent": "mixamorig:Hips",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.864774,
+     41.581306,
+     -772.957379
+    ],
+    "q": [
+     0.955955,
+     -0.006112,
+     0.293089,
+     -0.014528
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightLeg",
+   "parent": "mixamorig:RightUpLeg",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.863265,
+     41.105333,
+     -772.972313
+    ],
+    "q": [
+     0.954911,
+     -0.003039,
+     0.293393,
+     0.045338
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightFoot",
+   "parent": "mixamorig:RightLeg",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.848208,
+     40.642637,
+     -772.932912
+    ],
+    "q": [
+     0.856938,
+     0.16668,
+     0.259159,
+     -0.413173
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightToeBase",
+   "parent": "mixamorig:RightFoot",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.938398,
+     40.533827,
+     -773.0451
+    ],
+    "q": [
+     -0.674314,
+     -0.237828,
+     -0.213115,
+     0.665823
+    ]
+   }
+  },
+  {
+   "name": "HitBox_RFoot",
+   "parent": "mixamorig:RightLeg",
+   "drivenInClips": 0,
+   "channels": [],
+   "inSkinBinding": false,
+   "restWorld": {
+    "t": [
+     297.85364,
+     40.80956,
+     -772.947126
+    ],
+    "q": [
+     0.954911,
+     -0.003039,
+     0.293393,
+     0.045338
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:Spine",
+   "parent": "mixamorig:Hips",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.793376,
+     41.719715,
+     -772.990251
+    ],
+    "q": [
+     -0.014201,
+     0.954927,
+     0.046306,
+     0.292862
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:Spine1",
+   "parent": "mixamorig:Spine",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.787719,
+     41.823504,
+     -772.981896
+    ],
+    "q": [
+     -0.014201,
+     0.954927,
+     0.046306,
+     0.292862
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:Spine2",
+   "parent": "mixamorig:Spine1",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.781255,
+     41.942119,
+     -772.972348
+    ],
+    "q": [
+     -0.014201,
+     0.954927,
+     0.046306,
+     0.292862
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftShoulder",
+   "parent": "mixamorig:Spine2",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.729224,
+     42.054786,
+     -772.991609
+    ],
+    "q": [
+     0.406394,
+     -0.558165,
+     0.674541,
+     0.261323
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftArm",
+   "parent": "mixamorig:LeftShoulder",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.636505,
+     42.027147,
+     -773.053781
+    ],
+    "q": [
+     -0.360204,
+     0.63941,
+     -0.608485,
+     -0.301917
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftForeArm",
+   "parent": "mixamorig:LeftArm",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.431672,
+     42.027146,
+     -773.192464
+    ],
+    "q": [
+     -0.359185,
+     0.638904,
+     -0.609086,
+     -0.302987
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftHand",
+   "parent": "mixamorig:LeftForeArm",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.170589,
+     42.027146,
+     -773.36923
+    ],
+    "q": [
+     -0.443693,
+     0.569649,
+     -0.548734,
+     -0.42134
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftHandIndex1",
+   "parent": "mixamorig:LeftHand",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.061834,
+     42.027146,
+     -773.442863
+    ],
+    "q": [
+     -0.362473,
+     0.646308,
+     -0.606307,
+     -0.288601
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftHandIndex2",
+   "parent": "mixamorig:LeftHandIndex1",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.033105,
+     42.027146,
+     -773.462314
+    ],
+    "q": [
+     -0.369564,
+     0.64197,
+     -0.603137,
+     -0.295843
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftHandIndex3",
+   "parent": "mixamorig:LeftHandIndex2",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.005866,
+     42.027146,
+     -773.480756
+    ],
+    "q": [
+     -0.372047,
+     0.640705,
+     -0.601965,
+     -0.297853
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftHandRing1",
+   "parent": "mixamorig:LeftHand",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.052916,
+     42.027146,
+     -773.384676
+    ],
+    "q": [
+     -0.385734,
+     0.65285,
+     -0.592366,
+     -0.272212
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftHandRing2",
+   "parent": "mixamorig:LeftHandRing1",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.024148,
+     42.027146,
+     -773.404153
+    ],
+    "q": [
+     -0.388674,
+     0.651165,
+     -0.591119,
+     -0.274764
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftHandRing3",
+   "parent": "mixamorig:LeftHandRing2",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     296.998386,
+     42.027146,
+     -773.421595
+    ],
+    "q": [
+     -0.386318,
+     0.652536,
+     -0.592114,
+     -0.272682
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftHandThumb1",
+   "parent": "mixamorig:LeftHand",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.142057,
+     42.01041,
+     -773.409181
+    ],
+    "q": [
+     0.284291,
+     -0.50217,
+     0.805854,
+     0.132675
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftHandThumb2",
+   "parent": "mixamorig:LeftHandThumb1",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.125846,
+     41.991853,
+     -773.442566
+    ],
+    "q": [
+     0.2759,
+     -0.512666,
+     0.807198,
+     0.097387
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:LeftHandThumb3",
+   "parent": "mixamorig:LeftHandThumb2",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.108675,
+     41.972198,
+     -773.477928
+    ],
+    "q": [
+     0.21039,
+     -0.543658,
+     0.812486,
+     -0.006148
+    ]
+   }
+  },
+  {
+   "name": "WebPoint_L",
+   "parent": "mixamorig:LeftHand",
+   "drivenInClips": 0,
+   "channels": [],
+   "inSkinBinding": false,
+   "restWorld": {
+    "t": [
+     297.045031,
+     41.98871,
+     -773.403563
+    ],
+    "q": [
+     -0.443693,
+     0.569649,
+     -0.548734,
+     -0.42134
+    ]
+   }
+  },
+  {
+   "name": "HitBox_LHand",
+   "parent": "mixamorig:LeftForeArm",
+   "drivenInClips": 0,
+   "channels": [],
+   "inSkinBinding": false,
+   "restWorld": {
+    "t": [
+     297.185738,
+     42.027146,
+     -773.358974
+    ],
+    "q": [
+     -0.359185,
+     0.638904,
+     -0.609086,
+     -0.302987
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:Neck",
+   "parent": "mixamorig:Spine2",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.773982,
+     42.075561,
+     -772.961606
+    ],
+    "q": [
+     0,
+     0.956049,
+     0,
+     0.293206
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:Head",
+   "parent": "mixamorig:Neck",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.788852,
+     42.189393,
+     -772.983569
+    ],
+    "q": [
+     0,
+     0.956049,
+     0,
+     0.293206
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightShoulder",
+   "parent": "mixamorig:Spine2",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.81874,
+     42.054785,
+     -772.931604
+    ],
+    "q": [
+     0.713009,
+     0.317737,
+     -0.334333,
+     0.528094
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightArm",
+   "parent": "mixamorig:RightShoulder",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     297.911459,
+     42.027147,
+     -772.869431
+    ],
+    "q": [
+     0.639121,
+     0.359623,
+     -0.302527,
+     0.60883
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightForeArm",
+   "parent": "mixamorig:RightArm",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     298.116234,
+     42.027149,
+     -772.730788
+    ],
+    "q": [
+     0.638614,
+     0.358607,
+     -0.303593,
+     0.60943
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightHand",
+   "parent": "mixamorig:RightForeArm",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     298.377322,
+     42.027151,
+     -772.554018
+    ],
+    "q": [
+     0.675285,
+     0.235312,
+     -0.205201,
+     0.668215
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightHandIndex1",
+   "parent": "mixamorig:RightHand",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     298.483275,
+     42.027152,
+     -772.482282
+    ],
+    "q": [
+     0.640183,
+     0.369958,
+     -0.299163,
+     0.603157
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightHandIndex2",
+   "parent": "mixamorig:RightHandIndex1",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     298.512506,
+     42.027152,
+     -772.462491
+    ],
+    "q": [
+     0.643834,
+     0.36339,
+     -0.293167,
+     0.6062
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightHandIndex3",
+   "parent": "mixamorig:RightHandIndex2",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     298.540873,
+     42.027152,
+     -772.443286
+    ],
+    "q": [
+     0.643039,
+     0.364671,
+     -0.294506,
+     0.605625
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightHandRing1",
+   "parent": "mixamorig:RightHand",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     298.434607,
+     42.027152,
+     -772.45192
+    ],
+    "q": [
+     0.653374,
+     0.383453,
+     -0.271699,
+     0.593504
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightHandRing2",
+   "parent": "mixamorig:RightHandRing1",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     298.463489,
+     42.027152,
+     -772.432366
+    ],
+    "q": [
+     0.653898,
+     0.383621,
+     -0.270664,
+     0.59329
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightHandRing3",
+   "parent": "mixamorig:RightHandRing2",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     298.49029,
+     42.027152,
+     -772.41422
+    ],
+    "q": [
+     0.647861,
+     0.394063,
+     -0.279764,
+     0.588831
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightHandThumb1",
+   "parent": "mixamorig:RightHand",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     298.42475,
+     42.009294,
+     -772.542416
+    ],
+    "q": [
+     0.692084,
+     0.339207,
+     -0.502291,
+     0.391997
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightHandThumb2",
+   "parent": "mixamorig:RightHandThumb1",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     298.461856,
+     41.990693,
+     -772.539756
+    ],
+    "q": [
+     0.683158,
+     0.372156,
+     -0.510976,
+     0.365648
+    ]
+   }
+  },
+  {
+   "name": "mixamorig:RightHandThumb3",
+   "parent": "mixamorig:RightHandThumb2",
+   "drivenInClips": 289,
+   "channels": [
+    "rotation"
+   ],
+   "inSkinBinding": true,
+   "restWorld": {
+    "t": [
+     298.500849,
+     41.971147,
+     -772.536961
+    ],
+    "q": [
+     0.629089,
+     0.459611,
+     -0.553372,
+     0.294592
+    ]
+   }
+  },
+  {
+   "name": "WebPoint_R",
+   "parent": "mixamorig:RightHand",
+   "drivenInClips": 0,
+   "channels": [],
+   "inSkinBinding": false,
+   "restWorld": {
+    "t": [
+     298.377322,
+     42.027151,
+     -772.554018
+    ],
+    "q": [
+     0.675285,
+     0.235312,
+     -0.205201,
+     0.668215
+    ]
+   }
+  },
+  {
+   "name": "HitBox_RHand",
+   "parent": "mixamorig:RightForeArm",
+   "drivenInClips": 0,
+   "channels": [],
+   "inSkinBinding": false,
+   "restWorld": {
+    "t": [
+     298.362167,
+     42.027151,
+     -772.564278
+    ],
+    "q": [
+     0.638614,
+     0.358607,
+     -0.303593,
+     0.60943
+    ]
+   }
+  },
+  {
+   "name": "PizzaBag",
+   "parent": "mixamorig:Spine2",
+   "drivenInClips": 0,
+   "channels": [],
+   "inSkinBinding": false,
+   "restWorld": {
+    "t": [
+     297.79998,
+     40.529999,
+     -773.000005
+    ],
+    "q": [
+     -0.207328,
+     0.676029,
+     0.676029,
+     0.207328
+    ]
+   }
+  },
+  {
+   "name": "SlideSmoke",
+   "parent": "mixamorig:Hips",
+   "drivenInClips": 0,
+   "channels": [],
+   "inSkinBinding": false,
+   "restWorld": {
+    "t": [
+     297.79823,
+     41.630754,
+     -772.997408
+    ],
+    "q": [
+     -0.000036,
+     0.95605,
+     -0.000011,
+     0.293205
+    ]
+   }
+  }
+ ],
+ "layoutBones": [
+  {
+   "name": "root",
+   "parent": null,
+   "restLocalT": [
+    0,
+    0,
+    0
+   ],
+   "restWorldT": [
+    0,
+    0,
+    0
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "hip",
+   "parent": "root",
+   "restLocalT": [
+    297.79823,
+    41.630754,
+    -772.997408
+   ],
+   "restWorldT": [
+    297.79823,
+    41.630754,
+    -772.997408
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:Hips"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "spine_01",
+   "parent": "hip",
+   "restLocalT": [
+    -0.004854,
+    0.088962,
+    0.007157
+   ],
+   "restWorldT": [
+    297.793376,
+    41.719715,
+    -772.990251
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:Spine"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "spine_02",
+   "parent": "spine_01",
+   "restLocalT": [
+    -0.005657,
+    0.103788,
+    0.008355
+   ],
+   "restWorldT": [
+    297.787719,
+    41.823504,
+    -772.981896
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:Spine1"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "spine_03",
+   "parent": "spine_02",
+   "restLocalT": [
+    -0.006465,
+    0.118615,
+    0.009548
+   ],
+   "restWorldT": [
+    297.781255,
+    41.942119,
+    -772.972348
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:Spine2"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "neck",
+   "parent": "spine_03",
+   "restLocalT": [
+    -0.007273,
+    0.133442,
+    0.010742
+   ],
+   "restWorldT": [
+    297.773982,
+    42.075561,
+    -772.961606
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:Neck"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "head",
+   "parent": "neck",
+   "restLocalT": [
+    0.01487,
+    0.113832,
+    -0.021962
+   ],
+   "restWorldT": [
+    297.788852,
+    42.189393,
+    -772.983569
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:Head"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "head_end",
+   "parent": "head",
+   "restLocalT": [
+    0,
+    0.292202,
+    0
+   ],
+   "restWorldT": [
+    297.788852,
+    42.481595,
+    -772.983569
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "jaw",
+   "parent": "head",
+   "restLocalT": [
+    0,
+    0.02922,
+    0.04383
+   ],
+   "restWorldT": [
+    297.788852,
+    42.218613,
+    -772.939738
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "jaw_end",
+   "parent": "jaw",
+   "restLocalT": [
+    0,
+    -0.073051,
+    0.087661
+   ],
+   "restWorldT": [
+    297.788852,
+    42.145563,
+    -772.852078
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "eye_l",
+   "parent": "head",
+   "restLocalT": [
+    0.04383,
+    0.116881,
+    0.116881
+   ],
+   "restWorldT": [
+    297.832682,
+    42.306274,
+    -772.866688
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "eye_end_l",
+   "parent": "eye_l",
+   "restLocalT": [
+    0,
+    0,
+    0.02922
+   ],
+   "restWorldT": [
+    297.832682,
+    42.306274,
+    -772.837468
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "mouth_l",
+   "parent": "head",
+   "restLocalT": [
+    0.02922,
+    0.02922,
+    0.131491
+   ],
+   "restWorldT": [
+    297.818072,
+    42.218613,
+    -772.852078
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "eyelid_l",
+   "parent": "head",
+   "restLocalT": [
+    0.04383,
+    0.131491,
+    0.124186
+   ],
+   "restWorldT": [
+    297.832682,
+    42.320884,
+    -772.859383
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "eyelid_end_l",
+   "parent": "eyelid_l",
+   "restLocalT": [
+    0,
+    0,
+    0.01461
+   ],
+   "restWorldT": [
+    297.832682,
+    42.320884,
+    -772.844773
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "eyebrow_l",
+   "parent": "head",
+   "restLocalT": [
+    0.04383,
+    0.160711,
+    0.131491
+   ],
+   "restWorldT": [
+    297.832682,
+    42.350104,
+    -772.852078
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "shoulder_l",
+   "parent": "spine_03",
+   "restLocalT": [
+    -0.052031,
+    0.112667,
+    -0.019261
+   ],
+   "restWorldT": [
+    297.729224,
+    42.054786,
+    -772.991609
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:LeftShoulder"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "upperarm_l",
+   "parent": "shoulder_l",
+   "restLocalT": [
+    -0.092719,
+    -0.027638,
+    -0.062173
+   ],
+   "restWorldT": [
+    297.636505,
+    42.027147,
+    -773.053781
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:LeftArm"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "lowerarm_l",
+   "parent": "upperarm_l",
+   "restLocalT": [
+    -0.204833,
+    -0.000001,
+    -0.138682
+   ],
+   "restWorldT": [
+    297.431672,
+    42.027146,
+    -773.192464
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:LeftForeArm"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "hand_l",
+   "parent": "lowerarm_l",
+   "restLocalT": [
+    -0.261083,
+    0,
+    -0.176767
+   ],
+   "restWorldT": [
+    297.170589,
+    42.027146,
+    -773.36923
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:LeftHand"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "thumb_01_l",
+   "parent": "hand_l",
+   "restLocalT": [
+    0.100894,
+    0,
+    0.050447
+   ],
+   "restWorldT": [
+    297.271484,
+    42.027146,
+    -773.318783
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "thumb_02_l",
+   "parent": "thumb_01_l",
+   "restLocalT": [
+    0.037835,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.309319,
+    42.027146,
+    -773.318783
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "thumb_03_l",
+   "parent": "thumb_02_l",
+   "restLocalT": [
+    0.031529,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.340848,
+    42.027146,
+    -773.318783
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "thumb_end_l",
+   "parent": "thumb_03_l",
+   "restLocalT": [
+    0.025224,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.366072,
+    42.027146,
+    -773.318783
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "index_01_l",
+   "parent": "hand_l",
+   "restLocalT": [
+    0.100894,
+    0,
+    0.025224
+   ],
+   "restWorldT": [
+    297.271484,
+    42.027146,
+    -773.344007
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "index_02_l",
+   "parent": "index_01_l",
+   "restLocalT": [
+    0.037835,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.309319,
+    42.027146,
+    -773.344007
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "index_03_l",
+   "parent": "index_02_l",
+   "restLocalT": [
+    0.031529,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.340848,
+    42.027146,
+    -773.344007
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "index_end_l",
+   "parent": "index_03_l",
+   "restLocalT": [
+    0.025224,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.366072,
+    42.027146,
+    -773.344007
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "middle_01_l",
+   "parent": "hand_l",
+   "restLocalT": [
+    0.100894,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.271484,
+    42.027146,
+    -773.36923
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "middle_02_l",
+   "parent": "middle_01_l",
+   "restLocalT": [
+    0.037835,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.309319,
+    42.027146,
+    -773.36923
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "middle_03_l",
+   "parent": "middle_02_l",
+   "restLocalT": [
+    0.031529,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.340848,
+    42.027146,
+    -773.36923
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "middle_end_l",
+   "parent": "middle_03_l",
+   "restLocalT": [
+    0.025224,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.366072,
+    42.027146,
+    -773.36923
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "ring_01_l",
+   "parent": "hand_l",
+   "restLocalT": [
+    0.100894,
+    0,
+    -0.025224
+   ],
+   "restWorldT": [
+    297.271484,
+    42.027146,
+    -773.394454
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "ring_02_l",
+   "parent": "ring_01_l",
+   "restLocalT": [
+    0.037835,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.309319,
+    42.027146,
+    -773.394454
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "ring_03_l",
+   "parent": "ring_02_l",
+   "restLocalT": [
+    0.031529,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.340848,
+    42.027146,
+    -773.394454
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "ring_end_l",
+   "parent": "ring_03_l",
+   "restLocalT": [
+    0.025224,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.366072,
+    42.027146,
+    -773.394454
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "pinky_01_l",
+   "parent": "hand_l",
+   "restLocalT": [
+    0.100894,
+    0,
+    -0.050447
+   ],
+   "restWorldT": [
+    297.271484,
+    42.027146,
+    -773.419677
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "pinky_02_l",
+   "parent": "pinky_01_l",
+   "restLocalT": [
+    0.037835,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.309319,
+    42.027146,
+    -773.419677
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "pinky_03_l",
+   "parent": "pinky_02_l",
+   "restLocalT": [
+    0.031529,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.340848,
+    42.027146,
+    -773.419677
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "pinky_end_l",
+   "parent": "pinky_03_l",
+   "restLocalT": [
+    0.025224,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.366072,
+    42.027146,
+    -773.419677
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "lowerarm_twist_l",
+   "parent": "lowerarm_l",
+   "restLocalT": [
+    0.106158,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.537831,
+    42.027146,
+    -773.192464
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "upperarm_twist_l",
+   "parent": "upperarm_l",
+   "restLocalT": [
+    0.115005,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.75151,
+    42.027147,
+    -773.053781
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "upperleg_l",
+   "parent": "hip",
+   "restLocalT": [
+    -0.062249,
+    -0.04946,
+    -0.04636
+   ],
+   "restWorldT": [
+    297.735981,
+    41.581294,
+    -773.043768
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:LeftUpLeg"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "lowerleg_l",
+   "parent": "upperleg_l",
+   "restLocalT": [
+    0.013922,
+    -0.475995,
+    -0.003402
+   ],
+   "restWorldT": [
+    297.749904,
+    41.105299,
+    -773.04717
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:LeftLeg"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "foot_l",
+   "parent": "lowerleg_l",
+   "restLocalT": [
+    -0.030112,
+    -0.462662,
+    0.027311
+   ],
+   "restWorldT": [
+    297.719792,
+    40.642637,
+    -773.019859
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:LeftFoot"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "ball_l",
+   "parent": "foot_l",
+   "restLocalT": [
+    0.068192,
+    -0.10881,
+    -0.121741
+   ],
+   "restWorldT": [
+    297.787984,
+    40.533827,
+    -773.1416
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:LeftToeBase"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "foot_end_l",
+   "parent": "ball_l",
+   "restLocalT": [
+    0,
+    0,
+    0.08651
+   ],
+   "restWorldT": [
+    297.787984,
+    40.533827,
+    -773.05509
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "lowerleg_twist_l",
+   "parent": "lowerleg_l",
+   "restLocalT": [
+    0,
+    -0.226767,
+    0
+   ],
+   "restWorldT": [
+    297.749904,
+    40.878532,
+    -773.04717
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "upperleg_twist_l",
+   "parent": "upperleg_l",
+   "restLocalT": [
+    0,
+    -0.226767,
+    0
+   ],
+   "restWorldT": [
+    297.735981,
+    41.354527,
+    -773.043768
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "eye_r",
+   "parent": "head",
+   "restLocalT": [
+    -0.04383,
+    0.116881,
+    0.116881
+   ],
+   "restWorldT": [
+    297.745021,
+    42.306274,
+    -772.866688
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "eye_end_r",
+   "parent": "eye_r",
+   "restLocalT": [
+    0,
+    0,
+    0.02922
+   ],
+   "restWorldT": [
+    297.745021,
+    42.306274,
+    -772.837468
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "mouth_r",
+   "parent": "head",
+   "restLocalT": [
+    -0.02922,
+    0.02922,
+    0.131491
+   ],
+   "restWorldT": [
+    297.759631,
+    42.218613,
+    -772.852078
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "eyelid_r",
+   "parent": "head",
+   "restLocalT": [
+    -0.04383,
+    0.131491,
+    0.124186
+   ],
+   "restWorldT": [
+    297.745021,
+    42.320884,
+    -772.859383
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "eyelid_end_r",
+   "parent": "eyelid_r",
+   "restLocalT": [
+    0,
+    0,
+    0.01461
+   ],
+   "restWorldT": [
+    297.745021,
+    42.320884,
+    -772.844773
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "eyebrow_r",
+   "parent": "head",
+   "restLocalT": [
+    -0.04383,
+    0.160711,
+    0.131491
+   ],
+   "restWorldT": [
+    297.745021,
+    42.350104,
+    -772.852078
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "shoulder_r",
+   "parent": "spine_03",
+   "restLocalT": [
+    0.037486,
+    0.112666,
+    0.040744
+   ],
+   "restWorldT": [
+    297.81874,
+    42.054785,
+    -772.931604
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:RightShoulder"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "upperarm_r",
+   "parent": "shoulder_r",
+   "restLocalT": [
+    0.092719,
+    -0.027638,
+    0.062173
+   ],
+   "restWorldT": [
+    297.911459,
+    42.027147,
+    -772.869431
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:RightArm"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "lowerarm_r",
+   "parent": "upperarm_r",
+   "restLocalT": [
+    0.204775,
+    0.000001,
+    0.138643
+   ],
+   "restWorldT": [
+    298.116234,
+    42.027149,
+    -772.730788
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:RightForeArm"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "hand_r",
+   "parent": "lowerarm_r",
+   "restLocalT": [
+    0.261089,
+    0.000002,
+    0.17677
+   ],
+   "restWorldT": [
+    298.377322,
+    42.027151,
+    -772.554018
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:RightHand"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "thumb_01_r",
+   "parent": "hand_r",
+   "restLocalT": [
+    -0.100894,
+    0,
+    0.050447
+   ],
+   "restWorldT": [
+    298.276428,
+    42.027151,
+    -772.503571
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "thumb_02_r",
+   "parent": "thumb_01_r",
+   "restLocalT": [
+    -0.037835,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.238593,
+    42.027151,
+    -772.503571
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "thumb_03_r",
+   "parent": "thumb_02_r",
+   "restLocalT": [
+    -0.031529,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.207063,
+    42.027151,
+    -772.503571
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "thumb_end_r",
+   "parent": "thumb_03_r",
+   "restLocalT": [
+    -0.025224,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.181839,
+    42.027151,
+    -772.503571
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "index_01_r",
+   "parent": "hand_r",
+   "restLocalT": [
+    -0.100894,
+    0,
+    0.025224
+   ],
+   "restWorldT": [
+    298.276428,
+    42.027151,
+    -772.528794
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "index_02_r",
+   "parent": "index_01_r",
+   "restLocalT": [
+    -0.037835,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.238593,
+    42.027151,
+    -772.528794
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "index_03_r",
+   "parent": "index_02_r",
+   "restLocalT": [
+    -0.031529,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.207063,
+    42.027151,
+    -772.528794
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "index_end_r",
+   "parent": "index_03_r",
+   "restLocalT": [
+    -0.025224,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.181839,
+    42.027151,
+    -772.528794
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "middle_01_r",
+   "parent": "hand_r",
+   "restLocalT": [
+    -0.100894,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.276428,
+    42.027151,
+    -772.554018
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "middle_02_r",
+   "parent": "middle_01_r",
+   "restLocalT": [
+    -0.037835,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.238593,
+    42.027151,
+    -772.554018
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "middle_03_r",
+   "parent": "middle_02_r",
+   "restLocalT": [
+    -0.031529,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.207063,
+    42.027151,
+    -772.554018
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "middle_end_r",
+   "parent": "middle_03_r",
+   "restLocalT": [
+    -0.025224,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.181839,
+    42.027151,
+    -772.554018
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "ring_01_r",
+   "parent": "hand_r",
+   "restLocalT": [
+    -0.100894,
+    0,
+    -0.025224
+   ],
+   "restWorldT": [
+    298.276428,
+    42.027151,
+    -772.579241
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "ring_02_r",
+   "parent": "ring_01_r",
+   "restLocalT": [
+    -0.037835,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.238593,
+    42.027151,
+    -772.579241
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "ring_03_r",
+   "parent": "ring_02_r",
+   "restLocalT": [
+    -0.031529,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.207063,
+    42.027151,
+    -772.579241
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "ring_end_r",
+   "parent": "ring_03_r",
+   "restLocalT": [
+    -0.025224,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.181839,
+    42.027151,
+    -772.579241
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "pinky_01_r",
+   "parent": "hand_r",
+   "restLocalT": [
+    -0.100894,
+    0,
+    -0.050447
+   ],
+   "restWorldT": [
+    298.276428,
+    42.027151,
+    -772.604465
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "pinky_02_r",
+   "parent": "pinky_01_r",
+   "restLocalT": [
+    -0.037835,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.238593,
+    42.027151,
+    -772.604465
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "pinky_03_r",
+   "parent": "pinky_02_r",
+   "restLocalT": [
+    -0.031529,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.207063,
+    42.027151,
+    -772.604465
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "pinky_end_r",
+   "parent": "pinky_03_r",
+   "restLocalT": [
+    -0.025224,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.181839,
+    42.027151,
+    -772.604465
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "lowerarm_twist_r",
+   "parent": "lowerarm_r",
+   "restLocalT": [
+    -0.106158,
+    0,
+    0
+   ],
+   "restWorldT": [
+    298.010076,
+    42.027149,
+    -772.730788
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "upperarm_twist_r",
+   "parent": "upperarm_r",
+   "restLocalT": [
+    -0.115005,
+    0,
+    0
+   ],
+   "restWorldT": [
+    297.796454,
+    42.027147,
+    -772.869431
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "upperleg_r",
+   "parent": "hip",
+   "restLocalT": [
+    0.066544,
+    -0.049448,
+    0.040029
+   ],
+   "restWorldT": [
+    297.864774,
+    41.581306,
+    -772.957379
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:RightUpLeg"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "lowerleg_r",
+   "parent": "upperleg_r",
+   "restLocalT": [
+    -0.001509,
+    -0.475973,
+    -0.014934
+   ],
+   "restWorldT": [
+    297.863265,
+    41.105333,
+    -772.972313
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:RightLeg"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "foot_r",
+   "parent": "lowerleg_r",
+   "restLocalT": [
+    -0.015057,
+    -0.462696,
+    0.039401
+   ],
+   "restWorldT": [
+    297.848208,
+    40.642637,
+    -772.932912
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:RightFoot"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "ball_r",
+   "parent": "foot_r",
+   "restLocalT": [
+    0.090191,
+    -0.10881,
+    -0.112189
+   ],
+   "restWorldT": [
+    297.938398,
+    40.533827,
+    -773.0451
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [
+    "mixamorig:RightToeBase"
+   ],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "foot_end_r",
+   "parent": "ball_r",
+   "restLocalT": [
+    0,
+    0,
+    0.08651
+   ],
+   "restWorldT": [
+    297.938398,
+    40.533827,
+    -772.95859
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "lowerleg_twist_r",
+   "parent": "lowerleg_r",
+   "restLocalT": [
+    0,
+    -0.226767,
+    0
+   ],
+   "restWorldT": [
+    297.863265,
+    40.878566,
+    -772.972313
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  },
+  {
+   "name": "upperleg_twist_r",
+   "parent": "upperleg_r",
+   "restLocalT": [
+    0,
+    -0.226767,
+    0
+   ],
+   "restWorldT": [
+    297.864774,
+    41.354539,
+    -772.957379
+   ],
+   "restRotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "mappedFromFuser": [],
+   "inFuserSkinBinding": false,
+   "drivenInClips": 0
+  }
+ ],
+ "mapping": {
+  "mixamorig:Hips": "hip",
+  "mixamorig:Spine": "spine_01",
+  "mixamorig:Spine1": "spine_02",
+  "mixamorig:Spine2": "spine_03",
+  "mixamorig:Neck": "neck",
+  "mixamorig:Head": "head",
+  "mixamorig:LeftShoulder": "shoulder_l",
+  "mixamorig:LeftArm": "upperarm_l",
+  "mixamorig:LeftForeArm": "lowerarm_l",
+  "mixamorig:LeftHand": "hand_l",
+  "mixamorig:LeftUpLeg": "upperleg_l",
+  "mixamorig:LeftLeg": "lowerleg_l",
+  "mixamorig:LeftFoot": "foot_l",
+  "mixamorig:LeftToeBase": "ball_l",
+  "mixamorig:LeftHandThumb1": "thumb_l_01",
+  "mixamorig:LeftHandThumb2": "thumb_l_02",
+  "mixamorig:LeftHandThumb3": "thumb_l_03",
+  "mixamorig:LeftHandIndex1": "index_l_01",
+  "mixamorig:LeftHandIndex2": "index_l_02",
+  "mixamorig:LeftHandIndex3": "index_l_03",
+  "mixamorig:LeftHandMiddle1": "middle_l_01",
+  "mixamorig:LeftHandMiddle2": "middle_l_02",
+  "mixamorig:LeftHandMiddle3": "middle_l_03",
+  "mixamorig:LeftHandRing1": "ring_l_01",
+  "mixamorig:LeftHandRing2": "ring_l_02",
+  "mixamorig:LeftHandRing3": "ring_l_03",
+  "mixamorig:LeftHandPinky1": "pinky_l_01",
+  "mixamorig:LeftHandPinky2": "pinky_l_02",
+  "mixamorig:LeftHandPinky3": "pinky_l_03",
+  "mixamorig:RightShoulder": "shoulder_r",
+  "mixamorig:RightArm": "upperarm_r",
+  "mixamorig:RightForeArm": "lowerarm_r",
+  "mixamorig:RightHand": "hand_r",
+  "mixamorig:RightUpLeg": "upperleg_r",
+  "mixamorig:RightLeg": "lowerleg_r",
+  "mixamorig:RightFoot": "foot_r",
+  "mixamorig:RightToeBase": "ball_r",
+  "mixamorig:RightHandThumb1": "thumb_r_01",
+  "mixamorig:RightHandThumb2": "thumb_r_02",
+  "mixamorig:RightHandThumb3": "thumb_r_03",
+  "mixamorig:RightHandIndex1": "index_r_01",
+  "mixamorig:RightHandIndex2": "index_r_02",
+  "mixamorig:RightHandIndex3": "index_r_03",
+  "mixamorig:RightHandMiddle1": "middle_r_01",
+  "mixamorig:RightHandMiddle2": "middle_r_02",
+  "mixamorig:RightHandMiddle3": "middle_r_03",
+  "mixamorig:RightHandRing1": "ring_r_01",
+  "mixamorig:RightHandRing2": "ring_r_02",
+  "mixamorig:RightHandRing3": "ring_r_03",
+  "mixamorig:RightHandPinky1": "pinky_r_01",
+  "mixamorig:RightHandPinky2": "pinky_r_02",
+  "mixamorig:RightHandPinky3": "pinky_r_03"
+ }
+}
