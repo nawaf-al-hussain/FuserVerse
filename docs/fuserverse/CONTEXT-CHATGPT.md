@@ -29,8 +29,14 @@ Swingverse quality, in the browser, deployed on Cloudflare, multiplayer-ready.
 
 ## 3. Asset inventory (all verified at bootstrap)
 
-- `assets/spiderman-animations.glb` — 51.8 MB, 357 clips (237 RootT root-motion
-  / 48 in-place / 72 non-character; 344 playable). sha256[:8] `a1407780`.
+- `assets/spiderman-animations.glb` — 51.8 MB, 344 baked clips of the 357-catalog
+  library. data.json labels: 237 RootT root-motion / 48 in-place / 72 unlabeled;
+  the measured fv-47 census classifies 242 animated RootT / 42 constant-root /
+  5 trackless character / 55 camera / 13 non-baked, 289 player-eligible. The
+  per-clip reconciliation (`assets/verify/fv47_reconciliation.json`) resolves the
+  two views clip by clip — the old "72 non-character" shorthand mixed 55 camera
+  clips, 13 never-baked clips and 4 character clips without root tracks. sha256[:8]
+  `a1407780`.
 - `assets/data.json` — clip catalog: name, duration, quality, loop, layer/state,
   rootMotion class + rootCurve/rootSource/rootNote per clip.
 - `assets/smu.json` — 100 SMU models (categories; dir/dae/tex/files[] per model).

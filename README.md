@@ -19,7 +19,7 @@ Status, scope and the full plan live in [`docs/fuserverse/`](docs/fuserverse/). 
 | Path | What it is |
 | --- | --- |
 | `src/`, `worker/`, `tools/`, `scripts/`, `test/`, `data/` | The Swingverse foundation — game source, Cloudflare Worker backend, island build tools, agent tooling and the test suite (see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)) |
-| `assets/spiderman-animations.glb` | The Spider Fuser animation library — 357 clips (237 RootT root-motion, 48 in-place, 72 non-character), GLB `a1407780` |
+| `assets/spiderman-animations.glb` | The Spider Fuser animation library — 357 catalog clips; data.json labels: 237 RootT / 48 in-place / 72 unlabeled; measured census (fv-47): 242 animated RootT / 42 constant-root / 5 trackless character / 55 camera / 13 non-baked, 344 baked in the GLB, 289 player-eligible (`assets/verify/fv47_reconciliation.json` reconciles every clip), GLB `a1407780` |
 | `assets/data.json` | Clip catalog: names, families, root-motion classification, durations, per-clip notes |
 | `assets/smu.json` | The SMU roster manifest — 100 models with categories, DAE + texture file lists |
 | `assets/smu_models/` | The 100 SMU characters (Collada + textures, ~185 MB) |
