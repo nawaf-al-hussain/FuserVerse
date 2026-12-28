@@ -78,7 +78,16 @@ truthful hard stop.
 {
   "schema": "fv.registry/1",
   "mainline": "main",
-  "sessions": [],
+  "sessions": [
+    {
+      "agent": "anim",
+      "branch": "task/p1-anim-execution",
+      "worktree": "/home/z/my-project/work/fuserverse",
+      "scope": ["src/player/spider/", "test/", "scripts/", "docs/fuserverse/", "viewer/"],
+      "when": "2026-12-29T00:00:00Z",
+      "task": "P1 sustained execution: fv-47 census, fv-48 retarget PoC, fv-49 loading/perf, fv-42 audit, P1-01 loader, P1-02/03 state integration, fv-04 harness (owner work order 2026-12-29); foundation contract files (wire.js, motor.js, play.js) not touched"
+    }
+  ],
   "lastDeploy": null,
   "foundationReferenceBaseline": {
     "bundle": "index-BJr9uxeO.js",
@@ -109,3 +118,4 @@ truthful hard stop.
 | 2026-12-28 | docs (Z.ai) | Close-out: bookkeeping repaired (fv-43), viewer SMU dir remap fixed on this tree (fv-44), README foundation game-surface restored (fv-46), animation architecture report delivered (P3, analysis only — no P1 code). Node suite 1334/1334 after fv-46. Honest limits recorded: commits existed only in the sandbox and were lost to a recycle before push; they are re-landed from the session report (`download/FUSERVERSE-CORRECTIVE-SESSION-REPORT.md`) — same content and intent, new SHAs. Not pushed: no credentials in the sandbox by policy; chat-exposed tokens are burned and rotation is the owner's standing action. Scope claims released. |
 | 2026-12-29 | docs (Z.ai) | Audit-closure session check-in on `main` @ `fdba7d5` (anonymous local tree; **no credentials used, requested, transmitted, or stored** — registry rule 7): owner's closure work order — deliver the four corrective commits as a verified git bundle, correct the incident report's production-integrity statement (sandbox-side deliverable), re-verify fv-43/44/46 + the architecture report, complete the fv-45 task record. Scope: `docs/fuserverse/TASKS.md`, `docs/fuserverse/ANIMATION-ARCHITECTURE-REPORT.md`, `docs/agents/REGISTRY.md` (this ledger only). Tests: `python3 scripts/fv_p2_static_checks.py`, `npm run test:activity`, `node scripts/fv_viewer_smoke.mjs`, `npm run deploy:check` (expected exit 2), `git bundle verify`. Deploys planned: no. |
 | 2026-12-29 | docs (Z.ai) | Audit-closure close-out: the corrective bundle (base `fc57083`, tip = the check-in commit above) is delivered in `download/` with its SHA-256 and `git bundle verify` output recorded in the closure report — **not pushed** (no credentials in the sandbox by policy; the two PATs re-surfaced in chat 2026-12-29 are burned like the earlier pair, rotation remains the owner's standing action). Re-verification green: node suite 1334/1334; static checks (GLB `a1407780`, 357 clips / 325 modelsTotal / 93 shipped, smu 100/100/124, props 93 GLBs); browser smoke from the actual viewer URL (Agent Venom 41/41, Homecoming 31/41 with all 10 missing finger tracks named separately, 0 × 404, 0 page errors, playback advancing with loop wrap); fv-45 record completed with all four drift items (scripts untouched); architecture report gained explicit §10 assumptions/limitations; incident report corrected in the session report §4 with a §13 correction log (prior evidence preserved). Nothing deployed; D1 untouched; sibling repos untouched; no protected script or foundation contract changed. Scope claims released. |
+| 2026-12-29 | anim (Z.ai) | P1 sustained-execution check-in on `task/p1-anim-execution` @ `62e2d7c` (local main fast-forwarded `fc57083`→`62e2d7c` from the owner-supplied bundle `FUSERVERSE-MAIN-fc57083-62e2d7c.bundle`, sha256 `bf8c246c…65e27e`, `git bundle verify` okay; backup ref `imported-main-62e2d7c` preserved; anonymous clone — **no credentials used, requested, transmitted, or stored**, registry rule 7): owner work order "SUSTAINED P1 ENGINEERING EXECUTION" — fv-47 census, fv-48 retarget PoC, fv-49 loading/perf, fv-42 foundation audit, P1-01 loader, P1-02/03 state integration, fv-04 harness, three self-review passes. Scope: `src/player/spider/` (extension layer + documented foundation edits with registry notice), `test/`, `scripts/`, `docs/fuserverse/`, `viewer/`. Foundation contract files (`wire.js`, `motor.js`, `play.js`, `worker/`, `wrangler.jsonc`, `package.json`, `AGENTS.md`) not touched. Tests: `npm run test:activity`, new fv-47/48/49 suites, browser harness where available. Deploys planned: no. |
