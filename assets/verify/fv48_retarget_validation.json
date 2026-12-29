@@ -5,7 +5,7 @@
   "Idle": {
    "clip": "Idle",
    "duration": 4.0333,
-   "gridSamples": 122,
+   "gridSamples": 219,
    "variant": "correct",
    "checks": {
     "bindPoseDeviation": {
@@ -13,23 +13,23 @@
      "tolerance": 0.00001
     },
     "worstWorldAngleGridDeg": {
-     "value": 0.141645,
+     "value": 0.137735,
      "tolerance": 0.25
     },
     "worstWorldAngleGridAt": {
-     "value": "index_02_r@3.100",
+     "value": "index_02_r@1.200",
      "tolerance": "attribution"
     },
     "perBoneWorstDeg": {
-     "value": "index_02_r:0.14 thumb_03_r:0.14 index_03_r:0.14 lowerarm_r:0.13 index_01_r:0.12 thumb_02_r:0.12 ring_02_r:0.12 hand_r:0.11",
+     "value": "index_02_r:0.14 thumb_03_r:0.14 index_03_r:0.13 lowerarm_r:0.12 index_01_r:0.12 thumb_02_r:0.11 ring_02_r:0.11 hand_r:0.11",
      "tolerance": "attribution"
     },
     "worstWorldAngleIrrDeg": {
-     "value": 0.135997,
+     "value": 0.131269,
      "tolerance": 2
     },
     "worstWorldAngleIrrAt": {
-     "value": "thumb_03_r@1.028",
+     "value": "thumb_03_r@0.457",
      "tolerance": "attribution"
     },
     "worstJointPosGrid": {
@@ -37,89 +37,11 @@
      "tolerance": 0.0001
     },
     "worstJointPosGridAt": {
-     "value": "ring_03_l@1.267",
+     "value": "ring_03_l@2.933",
      "tolerance": "attribution"
     },
     "worstJointPosIrr": {
-     "value": 0.000798,
-     "tolerance": 0.02
-    },
-    "worstSegmentLengthDrift": {
-     "value": 0,
-     "tolerance": 0.00001
-    },
-    "worstHipsPathDrift": {
-     "value": 0.000075,
-     "tolerance": 0.0005
-    },
-    "meshBindKnownAnswer": {
-     "value": 0.000008,
-     "tolerance": 0.0001
-    },
-    "meshBindDeviation": {
-     "value": 0.000008,
-     "tolerance": 0.0001
-    },
-    "meshDeformationGridMax": {
-     "value": 0.000015,
-     "tolerance": 0.005
-    },
-    "meshDeformationIrrMax": {
-     "value": 0.001305,
-     "tolerance": 0.02
-    },
-    "worstFootContactDrift": {
-     "value": 0.000024,
-     "tolerance": 0.02
-    },
-    "worstKeyStepDeg": {
-     "value": 0.3695,
-     "bone": "shoulder_l",
-     "note": "informational — flags broken interpolation (>40°/frame)"
-    }
-   },
-   "failures": []
-  },
-  "Walk": {
-   "clip": "Walk",
-   "duration": 1.0667,
-   "gridSamples": 65,
-   "variant": "correct",
-   "checks": {
-    "bindPoseDeviation": {
-     "value": 0,
-     "tolerance": 0.00001
-    },
-    "worstWorldAngleGridDeg": {
-     "value": 0.186518,
-     "tolerance": 0.25
-    },
-    "worstWorldAngleGridAt": {
-     "value": "index_02_r@1.067",
-     "tolerance": "attribution"
-    },
-    "perBoneWorstDeg": {
-     "value": "index_02_r:0.19 thumb_03_r:0.16 ring_01_r:0.15 index_01_r:0.15 ring_02_r:0.14 lowerarm_r:0.14 index_03_r:0.14 ring_03_r:0.14",
-     "tolerance": "attribution"
-    },
-    "worstWorldAngleIrrDeg": {
-     "value": 0.163428,
-     "tolerance": 2
-    },
-    "worstWorldAngleIrrAt": {
-     "value": "index_02_r@0.535",
-     "tolerance": "attribution"
-    },
-    "worstJointPosGrid": {
-     "value": 0.000031,
-     "tolerance": 0.0001
-    },
-    "worstJointPosGridAt": {
-     "value": "ball_l@0.533",
-     "tolerance": "attribution"
-    },
-    "worstJointPosIrr": {
-     "value": 0.000042,
+     "value": 0.000486,
      "tolerance": 0.02
     },
     "worstSegmentLengthDrift": {
@@ -143,11 +65,89 @@
      "tolerance": 0.005
     },
     "meshDeformationIrrMax": {
+     "value": 0.000978,
+     "tolerance": 0.02
+    },
+    "worstFootContactDrift": {
+     "value": 0.000023,
+     "tolerance": 0.02
+    },
+    "worstKeyStepDeg": {
+     "value": 0.348,
+     "bone": "shoulder_r",
+     "note": "informational — flags broken interpolation (>40°/frame)"
+    }
+   },
+   "failures": []
+  },
+  "Walk": {
+   "clip": "Walk",
+   "duration": 1.0667,
+   "gridSamples": 75,
+   "variant": "correct",
+   "checks": {
+    "bindPoseDeviation": {
+     "value": 0,
+     "tolerance": 0.00001
+    },
+    "worstWorldAngleGridDeg": {
+     "value": 0.186518,
+     "tolerance": 0.25
+    },
+    "worstWorldAngleGridAt": {
+     "value": "index_02_r@1.067",
+     "tolerance": "attribution"
+    },
+    "perBoneWorstDeg": {
+     "value": "index_02_r:0.19 thumb_03_r:0.16 ring_01_r:0.15 index_01_r:0.15 lowerarm_r:0.14 index_03_r:0.14 ring_02_r:0.14 thumb_02_r:0.14",
+     "tolerance": "attribution"
+    },
+    "worstWorldAngleIrrDeg": {
+     "value": 0.157661,
+     "tolerance": 2
+    },
+    "worstWorldAngleIrrAt": {
+     "value": "index_02_r@0.446",
+     "tolerance": "attribution"
+    },
+    "worstJointPosGrid": {
+     "value": 0.000031,
+     "tolerance": 0.0001
+    },
+    "worstJointPosGridAt": {
+     "value": "ball_l@0.800",
+     "tolerance": "attribution"
+    },
+    "worstJointPosIrr": {
+     "value": 0.000042,
+     "tolerance": 0.02
+    },
+    "worstSegmentLengthDrift": {
+     "value": 0,
+     "tolerance": 0.00001
+    },
+    "worstHipsPathDrift": {
+     "value": 0.000032,
+     "tolerance": 0.0005
+    },
+    "meshBindKnownAnswer": {
+     "value": 0.000008,
+     "tolerance": 0.0001
+    },
+    "meshBindDeviation": {
+     "value": 0.000008,
+     "tolerance": 0.0001
+    },
+    "meshDeformationGridMax": {
+     "value": 0.000015,
+     "tolerance": 0.005
+    },
+    "meshDeformationIrrMax": {
      "value": 0.000522,
      "tolerance": 0.02
     },
     "worstFootContactDrift": {
-     "value": 0.000008,
+     "value": 0.000007,
      "tolerance": 0.02
     },
     "worstKeyStepDeg": {
@@ -317,7 +317,7 @@
   "Swing6": {
    "clip": "Swing6",
    "duration": 2.8,
-   "gridSamples": 169,
+   "gridSamples": 170,
    "variant": "correct",
    "checks": {
     "bindPoseDeviation": {
@@ -325,15 +325,15 @@
      "tolerance": 0.00001
     },
     "worstWorldAngleGridDeg": {
-     "value": 0.1753,
+     "value": 0.17184,
      "tolerance": 0.25
     },
     "worstWorldAngleGridAt": {
-     "value": "thumb_03_r@2.150",
+     "value": "thumb_03_r@2.167",
      "tolerance": "attribution"
     },
     "perBoneWorstDeg": {
-     "value": "thumb_03_r:0.18 index_02_r:0.16 index_03_r:0.15 lowerarm_r:0.15 thumb_02_r:0.15 thumb_01_r:0.15 index_01_r:0.14 hand_r:0.14",
+     "value": "thumb_03_r:0.17 index_02_r:0.16 index_03_r:0.15 lowerarm_r:0.15 thumb_02_r:0.14 thumb_01_r:0.14 index_01_r:0.14 hand_r:0.14",
      "tolerance": "attribution"
     },
     "worstWorldAngleIrrDeg": {
@@ -395,7 +395,7 @@
   "CombatRun": {
    "clip": "CombatRun",
    "duration": 0.7667,
-   "gridSamples": 93,
+   "gridSamples": 120,
    "variant": "correct",
    "checks": {
     "bindPoseDeviation": {
@@ -403,23 +403,23 @@
      "tolerance": 0.00001
     },
     "worstWorldAngleGridDeg": {
-     "value": 0.235626,
+     "value": 0.238075,
      "tolerance": 0.25
     },
     "worstWorldAngleGridAt": {
-     "value": "index_03_r@0.000",
+     "value": "index_03_r@0.302",
      "tolerance": "attribution"
     },
     "perBoneWorstDeg": {
-     "value": "index_03_r:0.24 index_02_r:0.22 ring_03_r:0.20 index_01_r:0.19 ring_02_r:0.18 thumb_03_r:0.18 thumb_02_r:0.18 thumb_01_r:0.18",
+     "value": "index_03_r:0.24 index_02_r:0.22 ring_03_r:0.20 index_01_r:0.20 thumb_03_r:0.19 lowerarm_r:0.19 thumb_01_r:0.19 ring_02_r:0.19",
      "tolerance": "attribution"
     },
     "worstWorldAngleIrrDeg": {
-     "value": 0.201631,
+     "value": 0.206993,
      "tolerance": 2
     },
     "worstWorldAngleIrrAt": {
-     "value": "index_03_r@0.385",
+     "value": "index_03_r@0.028",
      "tolerance": "attribution"
     },
     "worstJointPosGrid": {
@@ -427,11 +427,11 @@
      "tolerance": 0.0001
     },
     "worstJointPosGridAt": {
-     "value": "thumb_03_l@0.000",
+     "value": "ball_l@0.533",
      "tolerance": "attribution"
     },
     "worstJointPosIrr": {
-     "value": 0.000499,
+     "value": 0.000232,
      "tolerance": 0.02
     },
     "worstSegmentLengthDrift": {
@@ -439,7 +439,7 @@
      "tolerance": 0.00001
     },
     "worstHipsPathDrift": {
-     "value": 0.000218,
+     "value": 0.000052,
      "tolerance": 0.0005
     },
     "meshBindKnownAnswer": {
@@ -455,15 +455,15 @@
      "tolerance": 0.005
     },
     "meshDeformationIrrMax": {
-     "value": 0.000731,
+     "value": 0.000748,
      "tolerance": 0.02
     },
     "worstFootContactDrift": {
-     "value": 0.000234,
+     "value": 0.000042,
      "tolerance": 0.02
     },
     "worstKeyStepDeg": {
-     "value": 13.6643,
+     "value": 21.5922,
      "bone": "lowerleg_l",
      "note": "informational — flags broken interpolation (>40°/frame)"
     }

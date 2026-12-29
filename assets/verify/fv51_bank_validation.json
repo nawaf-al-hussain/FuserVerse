@@ -1,0 +1,4295 @@
+{
+ "task": "fv-51",
+ "generatedBy": "scripts/fv51_bank_pack.mjs",
+ "canonical": {
+  "path": "assets/spiderman-animations.glb",
+  "sha256_8": "a1407780"
+ },
+ "bankSet": {
+  "dir": "assets/banks",
+  "families": {
+   "locomotion": {
+    "file": "assets/banks/locomotion.glb",
+    "sha256": "735fe246001c45d59f21f4011521c09135d789a69b7b767be953c8c067f4253e",
+    "bytes": 724076,
+    "clips": 8,
+    "keys": 761,
+    "verified": true
+   },
+   "air": {
+    "file": "assets/banks/air.glb",
+    "sha256": "23bb4dcb87cbef1b25f7babc9451c550ae4af9e996477759f97f29e8f71cfd81",
+    "bytes": 1505572,
+    "clips": 18,
+    "keys": 1634,
+    "verified": true
+   },
+   "glide": {
+    "file": "assets/banks/glide.glb",
+    "sha256": "8c7a7f07d6770455bcf22443bff3f3510bfd2e6725645066422220ae3dca4a27",
+    "bytes": 688796,
+    "clips": 13,
+    "keys": 664,
+    "verified": true
+   },
+   "swing": {
+    "file": "assets/banks/swing.glb",
+    "sha256": "3d76664e14d5453969f33970ec98ce0f5ba31c68f34f9616648fd88dec114c67",
+    "bytes": 9728904,
+    "clips": 49,
+    "keys": 12747,
+    "verified": true
+   },
+   "wall": {
+    "file": "assets/banks/wall.glb",
+    "sha256": "742f3076c09907bfb7d7d2f2344d7ec5015ae9627a2b2455942fb0c834165999",
+    "bytes": 894544,
+    "clips": 11,
+    "keys": 927,
+    "verified": true
+   },
+   "water": {
+    "file": "assets/banks/water.glb",
+    "sha256": "342bf42a5be84e1d3dd56c7036cf5159362ea917306598ed8ef6c8f864237d38",
+    "bytes": 981024,
+    "clips": 5,
+    "keys": 1243,
+    "verified": true
+   },
+   "wind": {
+    "file": "assets/banks/wind.glb",
+    "sha256": "4b861c1a55bff5e23f07f8689f5d067b89d3bdfa8c0afdc08bf1f42a0e4b1800",
+    "bytes": 94680,
+    "clips": 3,
+    "keys": 54,
+    "verified": true
+   },
+   "combat": {
+    "file": "assets/banks/combat.glb",
+    "sha256": "aa92f0155dec209f9d4a3a7854f2e982e49e98a066f63a32058815350b474671",
+    "bytes": 5994776,
+    "clips": 30,
+    "keys": 6847,
+    "verified": true
+   },
+   "emote": {
+    "file": "assets/banks/emote.glb",
+    "sha256": "d772bce41cbdc74c77caf4dab17787bd79fc123ac67a6c08a8d5f8e575bb84c7",
+    "bytes": 16341012,
+    "clips": 47,
+    "keys": 19797,
+    "verified": true
+   },
+   "cinematic": {
+    "file": "assets/banks/cinematic.glb",
+    "sha256": "cc9e5130cf30e69a3a6963bda4918a3e27262960e84321dff6ead55d2c90cd66",
+    "bytes": 20725456,
+    "clips": 20,
+    "keys": 26027,
+    "verified": true
+   },
+   "misc": {
+    "file": "assets/banks/misc.glb",
+    "sha256": "08d97f50b58bcd7ba2730c7d077f610447765cd0633e34197f89beecb5ba97ef",
+    "bytes": 47136616,
+    "clips": 85,
+    "keys": 57257,
+    "verified": true
+   }
+  },
+  "clips": 289,
+  "keys": 127958,
+  "bytes": 104815456
+ },
+ "eligible": 289,
+ "baked": 289,
+ "refused": [],
+ "perClip": [
+  {
+   "clip": "CombatRun",
+   "family": "locomotion",
+   "duration": 0.7667,
+   "hz": 60,
+   "keys": 120,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 21.59,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "Crouch_Idle",
+   "family": "locomotion",
+   "duration": 1.8,
+   "hz": 30,
+   "keys": 88,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 1,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "Crouch_Walk",
+   "family": "locomotion",
+   "duration": 1.2667,
+   "hz": 30,
+   "keys": 183,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 7.04,
+   "worstKeyStepBone": "foot_l"
+  },
+  {
+   "clip": "Idle",
+   "family": "locomotion",
+   "duration": 4.0333,
+   "hz": 30,
+   "keys": 219,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 0.35,
+   "worstKeyStepBone": "shoulder_r"
+  },
+  {
+   "clip": "Sprint",
+   "family": "locomotion",
+   "duration": 0.6333,
+   "hz": 30,
+   "keys": 66,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 23.64,
+   "worstKeyStepBone": "upperleg_l"
+  },
+  {
+   "clip": "Walk",
+   "family": "locomotion",
+   "duration": 1.0667,
+   "hz": 60,
+   "keys": 75,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 12.7,
+   "worstKeyStepBone": "ball_r"
+  },
+  {
+   "clip": "Walk1",
+   "family": "locomotion",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.2,
+   "worstKeyStepBone": "index_03_r"
+  },
+  {
+   "clip": "Walk2",
+   "family": "locomotion",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.21,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "Air",
+   "family": "air",
+   "duration": 1.2333,
+   "hz": 30,
+   "keys": 38,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 0.44,
+   "worstKeyStepBone": "upperleg_l"
+  },
+  {
+   "clip": "AirDown",
+   "family": "air",
+   "duration": 1.2333,
+   "hz": 30,
+   "keys": 38,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 0.43,
+   "worstKeyStepBone": "upperleg_l"
+  },
+  {
+   "clip": "ChargeJump_Hold",
+   "family": "air",
+   "duration": 0.8333,
+   "hz": 30,
+   "keys": 27,
+   "bonesAnimated": 27,
+   "worstKeyStepDeg": 15.2,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "ChargeJump_Loop",
+   "family": "air",
+   "duration": 2.0333,
+   "hz": 30,
+   "keys": 63,
+   "bonesAnimated": 27,
+   "worstKeyStepDeg": 0.82,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "FallBL",
+   "family": "air",
+   "duration": 1.4667,
+   "hz": 30,
+   "keys": 45,
+   "bonesAnimated": 36,
+   "worstKeyStepDeg": 0.7,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "FallBR",
+   "family": "air",
+   "duration": 1.4667,
+   "hz": 30,
+   "keys": 45,
+   "bonesAnimated": 36,
+   "worstKeyStepDeg": 0.71,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "FallL",
+   "family": "air",
+   "duration": 1.4667,
+   "hz": 30,
+   "keys": 45,
+   "bonesAnimated": 36,
+   "worstKeyStepDeg": 0.7,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "FallR",
+   "family": "air",
+   "duration": 1.4667,
+   "hz": 30,
+   "keys": 45,
+   "bonesAnimated": 36,
+   "worstKeyStepDeg": 0.71,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "Fall_Back",
+   "family": "air",
+   "duration": 1.4667,
+   "hz": 30,
+   "keys": 45,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 0.7,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "Fall_Front",
+   "family": "air",
+   "duration": 1.0667,
+   "hz": 30,
+   "keys": 33,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 0.7,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "Fall_Start",
+   "family": "air",
+   "duration": 2.2667,
+   "hz": 30,
+   "keys": 69,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 14.97,
+   "worstKeyStepBone": "lowerleg_r"
+  },
+  {
+   "clip": "Jump_Charge",
+   "family": "air",
+   "duration": 1.1333,
+   "hz": 120,
+   "keys": 138,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 12.5,
+   "worstKeyStepBone": "lowerleg_r"
+  },
+  {
+   "clip": "Jump_High",
+   "family": "air",
+   "duration": 1.3667,
+   "hz": 60,
+   "keys": 83,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 18.35,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Jump_Low",
+   "family": "air",
+   "duration": 1.3667,
+   "hz": 60,
+   "keys": 83,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 17.31,
+   "worstKeyStepBone": "lowerleg_r"
+  },
+  {
+   "clip": "Land",
+   "family": "air",
+   "duration": 1,
+   "hz": 30,
+   "keys": 199,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 7.93,
+   "worstKeyStepBone": "lowerleg_r"
+  },
+  {
+   "clip": "LandAdd",
+   "family": "air",
+   "duration": 1.5417,
+   "hz": 60,
+   "keys": 136,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 24.86,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "LandImpact",
+   "family": "air",
+   "duration": 2.0667,
+   "hz": 240,
+   "keys": 497,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 12.88,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "Land_F",
+   "family": "air",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 0.21,
+   "worstKeyStepBone": "index_02_r"
+  },
+  {
+   "clip": "Glide",
+   "family": "glide",
+   "duration": 0.4,
+   "hz": 30,
+   "keys": 14,
+   "bonesAnimated": 36,
+   "worstKeyStepDeg": 0.21,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "GlideL",
+   "family": "glide",
+   "duration": 0.7333,
+   "hz": 30,
+   "keys": 24,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 1.71,
+   "worstKeyStepBone": "upperleg_l"
+  },
+  {
+   "clip": "GlideR",
+   "family": "glide",
+   "duration": 0.7333,
+   "hz": 30,
+   "keys": 24,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 4.73,
+   "worstKeyStepBone": "spine_01"
+  },
+  {
+   "clip": "GlideUp",
+   "family": "glide",
+   "duration": 2.1333,
+   "hz": 30,
+   "keys": 66,
+   "bonesAnimated": 27,
+   "worstKeyStepDeg": 18.96,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "GlideWindAdd",
+   "family": "glide",
+   "duration": 1.4,
+   "hz": 30,
+   "keys": 44,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 16.57,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Glide_New",
+   "family": "glide",
+   "duration": 0.4,
+   "hz": 30,
+   "keys": 14,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 0.2,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "Glide_New_fast",
+   "family": "glide",
+   "duration": 0.4,
+   "hz": 30,
+   "keys": 14,
+   "bonesAnimated": 36,
+   "worstKeyStepDeg": 0.2,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "Glide_New_slow",
+   "family": "glide",
+   "duration": 0.4,
+   "hz": 30,
+   "keys": 14,
+   "bonesAnimated": 36,
+   "worstKeyStepDeg": 3.21,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "Glide_R_A",
+   "family": "glide",
+   "duration": 0.4,
+   "hz": 30,
+   "keys": 14,
+   "bonesAnimated": 36,
+   "worstKeyStepDeg": 9.98,
+   "worstKeyStepBone": "hip"
+  },
+  {
+   "clip": "Glide_Speed",
+   "family": "glide",
+   "duration": 0.4,
+   "hz": 30,
+   "keys": 14,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 0.2,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "Glide_Start_Fall",
+   "family": "glide",
+   "duration": 2.2,
+   "hz": 60,
+   "keys": 134,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 12.72,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Glide_Start_FallBack",
+   "family": "glide",
+   "duration": 2.5333,
+   "hz": 60,
+   "keys": 154,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 20.35,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "Glide_Start_New",
+   "family": "glide",
+   "duration": 2.2,
+   "hz": 60,
+   "keys": 134,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 12.72,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Front_Zip",
+   "family": "swing",
+   "duration": 2,
+   "hz": 60,
+   "keys": 256,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 23.81,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Front_Zip_Fall",
+   "family": "swing",
+   "duration": 2.0667,
+   "hz": 60,
+   "keys": 301,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 18.75,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Front_Zip_FallBack",
+   "family": "swing",
+   "duration": 2.5,
+   "hz": 60,
+   "keys": 740,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 16.46,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "Swing1",
+   "family": "swing",
+   "duration": 1.8,
+   "hz": 30,
+   "keys": 480,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 6.99,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "Swing10",
+   "family": "swing",
+   "duration": 2.3,
+   "hz": 30,
+   "keys": 874,
+   "bonesAnimated": 33,
+   "worstKeyStepDeg": 15.46,
+   "worstKeyStepBone": "foot_l"
+  },
+  {
+   "clip": "Swing11",
+   "family": "swing",
+   "duration": 3.4667,
+   "hz": 30,
+   "keys": 105,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 23.98,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "Swing12",
+   "family": "swing",
+   "duration": 2.2333,
+   "hz": 120,
+   "keys": 270,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 13.47,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "Swing12_Fall",
+   "family": "swing",
+   "duration": 2.1333,
+   "hz": 240,
+   "keys": 514,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 13.94,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "Swing13",
+   "family": "swing",
+   "duration": 2.9667,
+   "hz": 60,
+   "keys": 181,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 14.91,
+   "worstKeyStepBone": "ring_02_l"
+  },
+  {
+   "clip": "Swing14",
+   "family": "swing",
+   "duration": 0.6,
+   "hz": 240,
+   "keys": 148,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 12.6,
+   "worstKeyStepBone": "ring_02_l"
+  },
+  {
+   "clip": "Swing16",
+   "family": "swing",
+   "duration": 0.5667,
+   "hz": 240,
+   "keys": 137,
+   "bonesAnimated": 36,
+   "worstKeyStepDeg": 12.6,
+   "worstKeyStepBone": "ring_02_l"
+  },
+  {
+   "clip": "Swing1_Fall",
+   "family": "swing",
+   "duration": 1.6333,
+   "hz": 30,
+   "keys": 510,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 6.63,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "Swing2",
+   "family": "swing",
+   "duration": 1.3,
+   "hz": 120,
+   "keys": 158,
+   "bonesAnimated": 29,
+   "worstKeyStepDeg": 14.7,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Swing2_Fall",
+   "family": "swing",
+   "duration": 1.2333,
+   "hz": 30,
+   "keys": 387,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 22.15,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Swing3",
+   "family": "swing",
+   "duration": 1.1667,
+   "hz": 120,
+   "keys": 141,
+   "bonesAnimated": 36,
+   "worstKeyStepDeg": 13.31,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "Swing4",
+   "family": "swing",
+   "duration": 2.3,
+   "hz": 30,
+   "keys": 75,
+   "bonesAnimated": 31,
+   "worstKeyStepDeg": 23.71,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "Swing4_Fall",
+   "family": "swing",
+   "duration": 2.2333,
+   "hz": 60,
+   "keys": 136,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 23.95,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "Swing5",
+   "family": "swing",
+   "duration": 2.3667,
+   "hz": 60,
+   "keys": 143,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 19.83,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "Swing5_Fall",
+   "family": "swing",
+   "duration": 2.2667,
+   "hz": 60,
+   "keys": 137,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 16.47,
+   "worstKeyStepBone": "upperleg_r"
+  },
+  {
+   "clip": "Swing6",
+   "family": "swing",
+   "duration": 2.8,
+   "hz": 60,
+   "keys": 170,
+   "bonesAnimated": 31,
+   "worstKeyStepDeg": 13.49,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Swing7",
+   "family": "swing",
+   "duration": 2.0667,
+   "hz": 60,
+   "keys": 125,
+   "bonesAnimated": 29,
+   "worstKeyStepDeg": 16.88,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "Swing8",
+   "family": "swing",
+   "duration": 4.2,
+   "hz": 60,
+   "keys": 254,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 20.08,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "Swing9",
+   "family": "swing",
+   "duration": 4.5333,
+   "hz": 30,
+   "keys": 456,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 21.31,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "SwingCutL",
+   "family": "swing",
+   "duration": 1.8333,
+   "hz": 30,
+   "keys": 239,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 20.2,
+   "worstKeyStepBone": "upperleg_l"
+  },
+  {
+   "clip": "SwingCutR",
+   "family": "swing",
+   "duration": 1.8333,
+   "hz": 30,
+   "keys": 233,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 13.36,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "SwingEnd1",
+   "family": "swing",
+   "duration": 1.6667,
+   "hz": 60,
+   "keys": 101,
+   "bonesAnimated": 23,
+   "worstKeyStepDeg": 18.09,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "SwingEnd10",
+   "family": "swing",
+   "duration": 2.5667,
+   "hz": 120,
+   "keys": 309,
+   "bonesAnimated": 23,
+   "worstKeyStepDeg": 12.56,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "SwingEnd2",
+   "family": "swing",
+   "duration": 1.7,
+   "hz": 60,
+   "keys": 104,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 19.58,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "SwingEnd3",
+   "family": "swing",
+   "duration": 3.4667,
+   "hz": 120,
+   "keys": 417,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 23.95,
+   "worstKeyStepBone": "foot_r"
+  },
+  {
+   "clip": "SwingEnd4",
+   "family": "swing",
+   "duration": 3.1,
+   "hz": 30,
+   "keys": 664,
+   "bonesAnimated": 23,
+   "worstKeyStepDeg": 2.79,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "SwingEnd5",
+   "family": "swing",
+   "duration": 2.0333,
+   "hz": 60,
+   "keys": 124,
+   "bonesAnimated": 23,
+   "worstKeyStepDeg": 19.69,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "SwingEnd6",
+   "family": "swing",
+   "duration": 1.5667,
+   "hz": 30,
+   "keys": 644,
+   "bonesAnimated": 33,
+   "worstKeyStepDeg": 19.98,
+   "worstKeyStepBone": "upperleg_r"
+  },
+  {
+   "clip": "SwingEnd7",
+   "family": "swing",
+   "duration": 4.0333,
+   "hz": 60,
+   "keys": 244,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 19.71,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "SwingEnd8",
+   "family": "swing",
+   "duration": 2.9,
+   "hz": 60,
+   "keys": 176,
+   "bonesAnimated": 25,
+   "worstKeyStepDeg": 22.5,
+   "worstKeyStepBone": "head"
+  },
+  {
+   "clip": "SwingEnd9",
+   "family": "swing",
+   "duration": 2.4333,
+   "hz": 60,
+   "keys": 148,
+   "bonesAnimated": 25,
+   "worstKeyStepDeg": 14.83,
+   "worstKeyStepBone": "shoulder_l"
+  },
+  {
+   "clip": "SwingEnd_S1",
+   "family": "swing",
+   "duration": 1.7333,
+   "hz": 60,
+   "keys": 106,
+   "bonesAnimated": 28,
+   "worstKeyStepDeg": 21.88,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "SwingFailBack",
+   "family": "swing",
+   "duration": 0.8333,
+   "hz": 60,
+   "keys": 52,
+   "bonesAnimated": 25,
+   "worstKeyStepDeg": 14.77,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "SwingFailDown",
+   "family": "swing",
+   "duration": 0.6333,
+   "hz": 60,
+   "keys": 39,
+   "bonesAnimated": 23,
+   "worstKeyStepDeg": 21.68,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "SwingFailMid",
+   "family": "swing",
+   "duration": 0.9667,
+   "hz": 60,
+   "keys": 59,
+   "bonesAnimated": 23,
+   "worstKeyStepDeg": 13.33,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "Swingfail",
+   "family": "swing",
+   "duration": 1.1333,
+   "hz": 60,
+   "keys": 70,
+   "bonesAnimated": 23,
+   "worstKeyStepDeg": 16.55,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "WebShootEnd",
+   "family": "swing",
+   "duration": 30.0667,
+   "hz": 30,
+   "keys": 1164,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 17.56,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "WebShoot_L",
+   "family": "swing",
+   "duration": 1.0667,
+   "hz": 30,
+   "keys": 57,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 14.16,
+   "worstKeyStepBone": "ring_02_r"
+  },
+  {
+   "clip": "WebShoot_Loop",
+   "family": "swing",
+   "duration": 2.7333,
+   "hz": 30,
+   "keys": 84,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 0.57,
+   "worstKeyStepBone": "spine_02"
+  },
+  {
+   "clip": "WebShoot_R",
+   "family": "swing",
+   "duration": 1.0667,
+   "hz": 30,
+   "keys": 57,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 14.16,
+   "worstKeyStepBone": "ring_02_r"
+  },
+  {
+   "clip": "WebShoot_Start",
+   "family": "swing",
+   "duration": 1.0667,
+   "hz": 30,
+   "keys": 47,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 11.97,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "ZipTank",
+   "family": "swing",
+   "duration": 2.3,
+   "hz": 30,
+   "keys": 73,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 23.26,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "ZipToPointTransition",
+   "family": "swing",
+   "duration": 0.9667,
+   "hz": 60,
+   "keys": 59,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 18.96,
+   "worstKeyStepBone": "foot_r"
+  },
+  {
+   "clip": "ZipUpF",
+   "family": "swing",
+   "duration": 2.1333,
+   "hz": 30,
+   "keys": 555,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 14.41,
+   "worstKeyStepBone": "upperarm_r"
+  },
+  {
+   "clip": "ZiptoP",
+   "family": "swing",
+   "duration": 1.0667,
+   "hz": 30,
+   "keys": 224,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 5.91,
+   "worstKeyStepBone": "index_01_l"
+  },
+  {
+   "clip": "WallCrash",
+   "family": "wall",
+   "duration": 0.5,
+   "hz": 30,
+   "keys": 86,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 3.57,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "WallCrashFall",
+   "family": "wall",
+   "duration": 0.9333,
+   "hz": 30,
+   "keys": 30,
+   "bonesAnimated": 36,
+   "worstKeyStepDeg": 21.83,
+   "worstKeyStepBone": "lowerleg_r"
+  },
+  {
+   "clip": "WallCrashFalling",
+   "family": "wall",
+   "duration": 0.2667,
+   "hz": 30,
+   "keys": 11,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 5.27,
+   "worstKeyStepBone": "spine_03"
+  },
+  {
+   "clip": "WallCrawl",
+   "family": "wall",
+   "duration": 1.3667,
+   "hz": 60,
+   "keys": 83,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 20.32,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "WallCrawlL",
+   "family": "wall",
+   "duration": 1.3667,
+   "hz": 60,
+   "keys": 83,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 20.32,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "WallCrawl_Idle",
+   "family": "wall",
+   "duration": 1.0333,
+   "hz": 30,
+   "keys": 33,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 0.62,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "WallRun_New",
+   "family": "wall",
+   "duration": 0.7,
+   "hz": 30,
+   "keys": 172,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 20.49,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "WallZapEnd",
+   "family": "wall",
+   "duration": 1.7,
+   "hz": 120,
+   "keys": 206,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 18.25,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "WallZip2",
+   "family": "wall",
+   "duration": 3.5333,
+   "hz": 30,
+   "keys": 108,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 22.71,
+   "worstKeyStepBone": "upperarm_r"
+  },
+  {
+   "clip": "Wall_Run",
+   "family": "wall",
+   "duration": 0.6,
+   "hz": 120,
+   "keys": 74,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 12.77,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "Wall_Run_Lf_InPlace",
+   "family": "wall",
+   "duration": 0.6667,
+   "hz": 60,
+   "keys": 41,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 18.52,
+   "worstKeyStepBone": "upperleg_r"
+  },
+  {
+   "clip": "Swim",
+   "family": "water",
+   "duration": 1.75,
+   "hz": 30,
+   "keys": 381,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 6.05,
+   "worstKeyStepBone": "foot_l"
+  },
+  {
+   "clip": "Swim_Idle",
+   "family": "water",
+   "duration": 1.5667,
+   "hz": 30,
+   "keys": 82,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 23.13,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Swim_L",
+   "family": "water",
+   "duration": 1.7917,
+   "hz": 30,
+   "keys": 308,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 9.51,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "WaterGlide",
+   "family": "water",
+   "duration": 1.4,
+   "hz": 30,
+   "keys": 44,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 16.57,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "WaterSurf",
+   "family": "water",
+   "duration": 2.3667,
+   "hz": 30,
+   "keys": 428,
+   "bonesAnimated": 28,
+   "worstKeyStepDeg": 3.68,
+   "worstKeyStepBone": "upperarm_r"
+  },
+  {
+   "clip": "Fly",
+   "family": "wind",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.22,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "Fly2",
+   "family": "wind",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.25,
+   "worstKeyStepBone": "index_03_r"
+  },
+  {
+   "clip": "WindAdd",
+   "family": "wind",
+   "duration": 1.4,
+   "hz": 30,
+   "keys": 44,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 16.57,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "BaseCombo_Enemy_Hit01",
+   "family": "combat",
+   "duration": 0.5,
+   "hz": 30,
+   "keys": 246,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 7.71,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "BaseCombo_Enemy_Hit02",
+   "family": "combat",
+   "duration": 0.7667,
+   "hz": 30,
+   "keys": 281,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 8.13,
+   "worstKeyStepBone": "upperarm_r"
+  },
+  {
+   "clip": "Baton_Attack_L",
+   "family": "combat",
+   "duration": 1.1833,
+   "hz": 30,
+   "keys": 582,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 22.06,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "Baton_Attack_R",
+   "family": "combat",
+   "duration": 1.0167,
+   "hz": 30,
+   "keys": 459,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 17.14,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "Baton_Idle",
+   "family": "combat",
+   "duration": 1.2,
+   "hz": 30,
+   "keys": 81,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 1.74,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "Baton_Walk_B",
+   "family": "combat",
+   "duration": 1.2333,
+   "hz": 30,
+   "keys": 98,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 12.3,
+   "worstKeyStepBone": "lowerleg_r"
+  },
+  {
+   "clip": "Baton_Walk_F",
+   "family": "combat",
+   "duration": 1.2333,
+   "hz": 30,
+   "keys": 123,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 10.64,
+   "worstKeyStepBone": "lowerleg_r"
+  },
+  {
+   "clip": "CombatIdle",
+   "family": "combat",
+   "duration": 1.05,
+   "hz": 30,
+   "keys": 73,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 1.68,
+   "worstKeyStepBone": "index_03_r"
+  },
+  {
+   "clip": "DashAttack_1",
+   "family": "combat",
+   "duration": 0.3167,
+   "hz": 30,
+   "keys": 218,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 14.22,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "DashAttack_1B",
+   "family": "combat",
+   "duration": 0.8,
+   "hz": 30,
+   "keys": 192,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 22.14,
+   "worstKeyStepBone": "head"
+  },
+  {
+   "clip": "DashAttack_2",
+   "family": "combat",
+   "duration": 0.4333,
+   "hz": 120,
+   "keys": 54,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 18.87,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "DashAttack_2B",
+   "family": "combat",
+   "duration": 0.9,
+   "hz": 240,
+   "keys": 220,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 15.31,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "DashAttack_3",
+   "family": "combat",
+   "duration": 0.25,
+   "hz": 30,
+   "keys": 168,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 12.89,
+   "worstKeyStepBone": "lowerleg_r"
+  },
+  {
+   "clip": "DashAttack_3B",
+   "family": "combat",
+   "duration": 0.55,
+   "hz": 60,
+   "keys": 367,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 11.05,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "HitDown",
+   "family": "combat",
+   "duration": 0.9,
+   "hz": 30,
+   "keys": 152,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 9.95,
+   "worstKeyStepBone": "head"
+  },
+  {
+   "clip": "Hit_Add",
+   "family": "combat",
+   "duration": 1.1833,
+   "hz": 120,
+   "keys": 143,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 19.44,
+   "worstKeyStepBone": "ball_l"
+  },
+  {
+   "clip": "Hit_B",
+   "family": "combat",
+   "duration": 1.1833,
+   "hz": 30,
+   "keys": 396,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 9.82,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "Hit_Car",
+   "family": "combat",
+   "duration": 0.95,
+   "hz": 30,
+   "keys": 574,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 6.82,
+   "worstKeyStepBone": "ring_02_l"
+  },
+  {
+   "clip": "Hit_Explosion",
+   "family": "combat",
+   "duration": 2.25,
+   "hz": 30,
+   "keys": 752,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 9.46,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "Hit_F",
+   "family": "combat",
+   "duration": 1.1833,
+   "hz": 30,
+   "keys": 365,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 5.15,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "Hit_L",
+   "family": "combat",
+   "duration": 1.1833,
+   "hz": 30,
+   "keys": 397,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 11.29,
+   "worstKeyStepBone": "foot_r"
+  },
+  {
+   "clip": "Hit_R",
+   "family": "combat",
+   "duration": 1.1833,
+   "hz": 30,
+   "keys": 508,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 10.35,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "NPC_PistolAim",
+   "family": "combat",
+   "duration": 0.4667,
+   "hz": 30,
+   "keys": 15,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.25,
+   "worstKeyStepBone": "ring_03_r"
+  },
+  {
+   "clip": "NPC_PistolAim-Down",
+   "family": "combat",
+   "duration": 0.4667,
+   "hz": 30,
+   "keys": 15,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.22,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "NPC_PistolAim-Up",
+   "family": "combat",
+   "duration": 0.4667,
+   "hz": 30,
+   "keys": 15,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.2,
+   "worstKeyStepBone": "index_03_r"
+  },
+  {
+   "clip": "Thug_Idle",
+   "family": "combat",
+   "duration": 2.9,
+   "hz": 60,
+   "keys": 245,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 13.69,
+   "worstKeyStepBone": "ring_02_l"
+  },
+  {
+   "clip": "Thug_Walk_Bwd",
+   "family": "combat",
+   "duration": 0.8667,
+   "hz": 30,
+   "keys": 27,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 20.01,
+   "worstKeyStepBone": "lowerleg_r"
+  },
+  {
+   "clip": "Thug_Walk_Fwd",
+   "family": "combat",
+   "duration": 0.8667,
+   "hz": 30,
+   "keys": 27,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 10.61,
+   "worstKeyStepBone": "foot_l"
+  },
+  {
+   "clip": "Thug_Walk_Lft",
+   "family": "combat",
+   "duration": 0.8667,
+   "hz": 30,
+   "keys": 27,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 19.71,
+   "worstKeyStepBone": "lowerleg_r"
+  },
+  {
+   "clip": "Thug_Walk_Rht",
+   "family": "combat",
+   "duration": 0.8667,
+   "hz": 30,
+   "keys": 27,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 19.71,
+   "worstKeyStepBone": "lowerleg_r"
+  },
+  {
+   "clip": "BeanBag",
+   "family": "emote",
+   "duration": 2.5417,
+   "hz": 30,
+   "keys": 138,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 0.24,
+   "worstKeyStepBone": "spine_03"
+  },
+  {
+   "clip": "Bed_Enter",
+   "family": "emote",
+   "duration": 6.2333,
+   "hz": 30,
+   "keys": 189,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 14.04,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "Bed_Exit",
+   "family": "emote",
+   "duration": 6.0667,
+   "hz": 60,
+   "keys": 365,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 15.12,
+   "worstKeyStepBone": "index_01_l"
+  },
+  {
+   "clip": "Bed_Loop",
+   "family": "emote",
+   "duration": 2.5667,
+   "hz": 30,
+   "keys": 78,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 0.48,
+   "worstKeyStepBone": "index_01_r"
+  },
+  {
+   "clip": "CarLift_1",
+   "family": "emote",
+   "duration": 0.9333,
+   "hz": 30,
+   "keys": 30,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 11.88,
+   "worstKeyStepBone": "lowerleg_r"
+  },
+  {
+   "clip": "CarLift_2",
+   "family": "emote",
+   "duration": 1.2,
+   "hz": 30,
+   "keys": 38,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 5.98,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "CarLift_3",
+   "family": "emote",
+   "duration": 5.0667,
+   "hz": 60,
+   "keys": 305,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 14.38,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Catapull",
+   "family": "emote",
+   "duration": 2.5333,
+   "hz": 30,
+   "keys": 78,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 17.87,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "Catapull_Hold",
+   "family": "emote",
+   "duration": 1.7,
+   "hz": 30,
+   "keys": 128,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 4.21,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "DancePose",
+   "family": "emote",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 0.22,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "FightPose",
+   "family": "emote",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.21,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "Fighting",
+   "family": "emote",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.2,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "FootStop_Loop",
+   "family": "emote",
+   "duration": 0.7333,
+   "hz": 30,
+   "keys": 24,
+   "bonesAnimated": 27,
+   "worstKeyStepDeg": 13.67,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "FootStop_Transition",
+   "family": "emote",
+   "duration": 1.0333,
+   "hz": 30,
+   "keys": 108,
+   "bonesAnimated": 27,
+   "worstKeyStepDeg": 19.26,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "HandsFront",
+   "family": "emote",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.21,
+   "worstKeyStepBone": "index_03_r"
+  },
+  {
+   "clip": "HoldingTrain_Idle",
+   "family": "emote",
+   "duration": 2.0667,
+   "hz": 30,
+   "keys": 63,
+   "bonesAnimated": 26,
+   "worstKeyStepDeg": 0.82,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "Lay2",
+   "family": "emote",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.23,
+   "worstKeyStepBone": "index_03_r"
+  },
+  {
+   "clip": "Laying",
+   "family": "emote",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 0.2,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "Lean",
+   "family": "emote",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.2,
+   "worstKeyStepBone": "index_03_r"
+  },
+  {
+   "clip": "PeirLive",
+   "family": "emote",
+   "duration": 41.9,
+   "hz": 30,
+   "keys": 1684,
+   "bonesAnimated": 34,
+   "worstKeyStepDeg": 17.85,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Pizza",
+   "family": "emote",
+   "duration": 14,
+   "hz": 30,
+   "keys": 3098,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 12.56,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "PizzaReceive",
+   "family": "emote",
+   "duration": 2.7,
+   "hz": 30,
+   "keys": 83,
+   "bonesAnimated": 36,
+   "worstKeyStepDeg": 0.23,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "PizzaReceiveF2",
+   "family": "emote",
+   "duration": 2.7,
+   "hz": 30,
+   "keys": 83,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 0.29,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "PizzaReceive_F1",
+   "family": "emote",
+   "duration": 2.7,
+   "hz": 30,
+   "keys": 83,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.24,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "PizzaStart",
+   "family": "emote",
+   "duration": 8.5,
+   "hz": 30,
+   "keys": 417,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 0.46,
+   "worstKeyStepBone": "index_01_l"
+  },
+  {
+   "clip": "Point",
+   "family": "emote",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.22,
+   "worstKeyStepBone": "index_03_r"
+  },
+  {
+   "clip": "PointLaunch",
+   "family": "emote",
+   "duration": 1.3667,
+   "hz": 60,
+   "keys": 83,
+   "bonesAnimated": 36,
+   "worstKeyStepDeg": 21.07,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "PushUpHold",
+   "family": "emote",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.22,
+   "worstKeyStepBone": "index_03_r"
+  },
+  {
+   "clip": "SelfiePose",
+   "family": "emote",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 0.21,
+   "worstKeyStepBone": "index_03_r"
+  },
+  {
+   "clip": "SitLoop",
+   "family": "emote",
+   "duration": 0.5667,
+   "hz": 30,
+   "keys": 18,
+   "bonesAnimated": 27,
+   "worstKeyStepDeg": 0.23,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "SuitUp_1",
+   "family": "emote",
+   "duration": 3.4,
+   "hz": 60,
+   "keys": 206,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 21.57,
+   "worstKeyStepBone": "foot_l"
+  },
+  {
+   "clip": "SuitUp_2",
+   "family": "emote",
+   "duration": 4.6,
+   "hz": 120,
+   "keys": 554,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 22.45,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "SuitUp_3",
+   "family": "emote",
+   "duration": 3.8,
+   "hz": 60,
+   "keys": 230,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 15.34,
+   "worstKeyStepBone": "hip"
+  },
+  {
+   "clip": "Zombie",
+   "family": "emote",
+   "duration": 39.0333,
+   "hz": 30,
+   "keys": 1407,
+   "bonesAnimated": 36,
+   "worstKeyStepDeg": 11.67,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "ZombieGetup2",
+   "family": "emote",
+   "duration": 38.9,
+   "hz": 60,
+   "keys": 4724,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 19.58,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "ZombieGrave1",
+   "family": "emote",
+   "duration": 28.7667,
+   "hz": 60,
+   "keys": 3374,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 14.43,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "Zombie_Attack_1",
+   "family": "emote",
+   "duration": 2.2,
+   "hz": 60,
+   "keys": 134,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 19.77,
+   "worstKeyStepBone": "upperarm_r"
+  },
+  {
+   "clip": "Zombie_Attack_2",
+   "family": "emote",
+   "duration": 1.9333,
+   "hz": 120,
+   "keys": 234,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 21.07,
+   "worstKeyStepBone": "ring_03_l"
+  },
+  {
+   "clip": "Zombie_Attack_3",
+   "family": "emote",
+   "duration": 2.3333,
+   "hz": 240,
+   "keys": 562,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 14.13,
+   "worstKeyStepBone": "upperarm_r"
+  },
+  {
+   "clip": "Zombie_Death1",
+   "family": "emote",
+   "duration": 1.4,
+   "hz": 240,
+   "keys": 338,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 14.19,
+   "worstKeyStepBone": "index_01_l"
+  },
+  {
+   "clip": "Zombie_Death2",
+   "family": "emote",
+   "duration": 1.3333,
+   "hz": 120,
+   "keys": 162,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 18.75,
+   "worstKeyStepBone": "head"
+  },
+  {
+   "clip": "Zombie_Death3",
+   "family": "emote",
+   "duration": 2.3667,
+   "hz": 120,
+   "keys": 285,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 17.12,
+   "worstKeyStepBone": "upperarm_r"
+  },
+  {
+   "clip": "Zombie_Hit_L",
+   "family": "emote",
+   "duration": 0.9667,
+   "hz": 120,
+   "keys": 117,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 24.83,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "Zombie_Hit_R",
+   "family": "emote",
+   "duration": 0.4667,
+   "hz": 120,
+   "keys": 57,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 15.56,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Zombie_Idle",
+   "family": "emote",
+   "duration": 6.0667,
+   "hz": 30,
+   "keys": 183,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 24.24,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "Zombie_Walk",
+   "family": "emote",
+   "duration": 1.3333,
+   "hz": 30,
+   "keys": 42,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 15.77,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "Zombie_Walk_2",
+   "family": "emote",
+   "duration": 1.4667,
+   "hz": 30,
+   "keys": 45,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 16.92,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "Armature_First",
+   "family": "cinematic",
+   "duration": 6.9333,
+   "hz": 120,
+   "keys": 834,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 13.11,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "Armature_HandPlacement",
+   "family": "cinematic",
+   "duration": 0.7,
+   "hz": 120,
+   "keys": 86,
+   "bonesAnimated": 33,
+   "worstKeyStepDeg": 13.06,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Armature_MenuPose_End",
+   "family": "cinematic",
+   "duration": 8.4333,
+   "hz": 30,
+   "keys": 481,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 22.16,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "Armature_MenuPose_Loop 1",
+   "family": "cinematic",
+   "duration": 3.3667,
+   "hz": 30,
+   "keys": 102,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 0.37,
+   "worstKeyStepBone": "thumb_01_r"
+  },
+  {
+   "clip": "Armature_OwnSuit",
+   "family": "cinematic",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 4,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 0.23,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "Armature_ZapShooters",
+   "family": "cinematic",
+   "duration": 0.8,
+   "hz": 30,
+   "keys": 26,
+   "bonesAnimated": 32,
+   "worstKeyStepDeg": 0.23,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "Armature|MenuPose1",
+   "family": "cinematic",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 36,
+   "worstKeyStepDeg": 0.24,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "Armature|Pose2",
+   "family": "cinematic",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 0.2,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "Armature|Pose3",
+   "family": "cinematic",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 0.22,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "Armature|Pose4",
+   "family": "cinematic",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 0.2,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "Seq3_B",
+   "family": "cinematic",
+   "duration": 40.5333,
+   "hz": 30,
+   "keys": 1521,
+   "bonesAnimated": 33,
+   "worstKeyStepDeg": 14.49,
+   "worstKeyStepBone": "index_01_l"
+  },
+  {
+   "clip": "Seq3_C_1",
+   "family": "cinematic",
+   "duration": 15.6667,
+   "hz": 30,
+   "keys": 471,
+   "bonesAnimated": 33,
+   "worstKeyStepDeg": 14.68,
+   "worstKeyStepBone": "index_01_l"
+  },
+  {
+   "clip": "Seq3_C_2",
+   "family": "cinematic",
+   "duration": 15.1667,
+   "hz": 30,
+   "keys": 512,
+   "bonesAnimated": 33,
+   "worstKeyStepDeg": 12.21,
+   "worstKeyStepBone": "ring_02_l"
+  },
+  {
+   "clip": "Seq3_D",
+   "family": "cinematic",
+   "duration": 31.2333,
+   "hz": 60,
+   "keys": 1978,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 23.72,
+   "worstKeyStepBone": "lowerleg_r"
+  },
+  {
+   "clip": "Seq4",
+   "family": "cinematic",
+   "duration": 15.5833,
+   "hz": 30,
+   "keys": 1033,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 19.11,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Seq5_Part2",
+   "family": "cinematic",
+   "duration": 3.2333,
+   "hz": 30,
+   "keys": 109,
+   "bonesAnimated": 27,
+   "worstKeyStepDeg": 6.77,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "Seq6_FightStart",
+   "family": "cinematic",
+   "duration": 9.5667,
+   "hz": 240,
+   "keys": 3140,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 25.25,
+   "worstKeyStepBone": "upperarm_r"
+  },
+  {
+   "clip": "Seq_2",
+   "family": "cinematic",
+   "duration": 19.5333,
+   "hz": 240,
+   "keys": 12455,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 22.68,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "Seq_2_Loop",
+   "family": "cinematic",
+   "duration": 0.7333,
+   "hz": 30,
+   "keys": 24,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.2,
+   "worstKeyStepBone": "index_03_r"
+  },
+  {
+   "clip": "Sequence6",
+   "family": "cinematic",
+   "duration": 18.4,
+   "hz": 60,
+   "keys": 3231,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 8.16,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "A_Spider_Fatality_KickTossUkick - Modified",
+   "family": "misc",
+   "duration": 2.5333,
+   "hz": 30,
+   "keys": 1492,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 7.66,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "AbsWorkout",
+   "family": "misc",
+   "duration": 7.1,
+   "hz": 30,
+   "keys": 1409,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 7.96,
+   "worstKeyStepBone": "thumb_02_l"
+  },
+  {
+   "clip": "AfterFootStop",
+   "family": "misc",
+   "duration": 5.2,
+   "hz": 120,
+   "keys": 788,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 13.61,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "Amature _Combo01",
+   "family": "misc",
+   "duration": 1.5667,
+   "hz": 120,
+   "keys": 189,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 15.19,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "Amature _Combo02",
+   "family": "misc",
+   "duration": 1.2333,
+   "hz": 60,
+   "keys": 76,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 20.2,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "Amature _Combo03",
+   "family": "misc",
+   "duration": 1.1333,
+   "hz": 60,
+   "keys": 70,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 20.07,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "CarQTE_Fail",
+   "family": "misc",
+   "duration": 0.6,
+   "hz": 60,
+   "keys": 100,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 23.25,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "CarQte_MC",
+   "family": "misc",
+   "duration": 2.6667,
+   "hz": 30,
+   "keys": 892,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 21.06,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Chapter2End",
+   "family": "misc",
+   "duration": 25.7,
+   "hz": 60,
+   "keys": 3741,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 20.39,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "CornerDive",
+   "family": "misc",
+   "duration": 2.7,
+   "hz": 60,
+   "keys": 164,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 20.86,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "CornerDive2",
+   "family": "misc",
+   "duration": 3.8,
+   "hz": 60,
+   "keys": 230,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 14.99,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "CornerJump",
+   "family": "misc",
+   "duration": 3.1,
+   "hz": 30,
+   "keys": 95,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 20.56,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "CornerSit",
+   "family": "misc",
+   "duration": 1.4333,
+   "hz": 30,
+   "keys": 187,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 2.68,
+   "worstKeyStepBone": "thumb_01_r"
+  },
+  {
+   "clip": "CornerSitHandUp",
+   "family": "misc",
+   "duration": 8.1667,
+   "hz": 30,
+   "keys": 288,
+   "bonesAnimated": 27,
+   "worstKeyStepDeg": 9.7,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "CornerSitLoop",
+   "family": "misc",
+   "duration": 2.0333,
+   "hz": 30,
+   "keys": 88,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.39,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "Crawl_Off",
+   "family": "misc",
+   "duration": 1.5667,
+   "hz": 120,
+   "keys": 190,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 14.29,
+   "worstKeyStepBone": "foot_r"
+  },
+  {
+   "clip": "Crawl_OffL",
+   "family": "misc",
+   "duration": 0.9333,
+   "hz": 120,
+   "keys": 114,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 12.63,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "Crawl_OffR",
+   "family": "misc",
+   "duration": 0.9333,
+   "hz": 120,
+   "keys": 114,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 12.63,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "Crawl_RollLand",
+   "family": "misc",
+   "duration": 1.1333,
+   "hz": 120,
+   "keys": 138,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 12.92,
+   "worstKeyStepBone": "foot_l"
+  },
+  {
+   "clip": "Crawl_Top",
+   "family": "misc",
+   "duration": 1.2667,
+   "hz": 60,
+   "keys": 78,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 12.6,
+   "worstKeyStepBone": "foot_l"
+  },
+  {
+   "clip": "Cutscene5_Start",
+   "family": "misc",
+   "duration": 10.6667,
+   "hz": 30,
+   "keys": 321,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 12.63,
+   "worstKeyStepBone": "foot_r"
+  },
+  {
+   "clip": "Death1",
+   "family": "misc",
+   "duration": 3.1,
+   "hz": 60,
+   "keys": 188,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 17.03,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "Death2",
+   "family": "misc",
+   "duration": 2.6667,
+   "hz": 60,
+   "keys": 161,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 17.7,
+   "worstKeyStepBone": "foot_l"
+  },
+  {
+   "clip": "Death3",
+   "family": "misc",
+   "duration": 2.8,
+   "hz": 30,
+   "keys": 430,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 10.52,
+   "worstKeyStepBone": "foot_l"
+  },
+  {
+   "clip": "Explosion",
+   "family": "misc",
+   "duration": 3.4,
+   "hz": 60,
+   "keys": 206,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 21.16,
+   "worstKeyStepBone": "upperarm_r"
+  },
+  {
+   "clip": "F",
+   "family": "misc",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 0.21,
+   "worstKeyStepBone": "index_02_r"
+  },
+  {
+   "clip": "FightEnd",
+   "family": "misc",
+   "duration": 29.967,
+   "hz": 60,
+   "keys": 3579,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 19.3,
+   "worstKeyStepBone": "foot_r"
+  },
+  {
+   "clip": "Finisher1",
+   "family": "misc",
+   "duration": 3.6,
+   "hz": 30,
+   "keys": 973,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 14.4,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "Finisher1_Hit",
+   "family": "misc",
+   "duration": 3.6,
+   "hz": 30,
+   "keys": 840,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 21.38,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "Finisher2",
+   "family": "misc",
+   "duration": 1.5667,
+   "hz": 30,
+   "keys": 854,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 10,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "Finisher3_Hit",
+   "family": "misc",
+   "duration": 3.3333,
+   "hz": 30,
+   "keys": 908,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 11.54,
+   "worstKeyStepBone": "head"
+  },
+  {
+   "clip": "FlipB",
+   "family": "misc",
+   "duration": 1.7,
+   "hz": 30,
+   "keys": 557,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 23.6,
+   "worstKeyStepBone": "hip"
+  },
+  {
+   "clip": "FlipF",
+   "family": "misc",
+   "duration": 1.7,
+   "hz": 30,
+   "keys": 626,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 10.29,
+   "worstKeyStepBone": "upperarm_r"
+  },
+  {
+   "clip": "FlipL",
+   "family": "misc",
+   "duration": 1.65,
+   "hz": 120,
+   "keys": 685,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 19.72,
+   "worstKeyStepBone": "ball_r"
+  },
+  {
+   "clip": "FlipR",
+   "family": "misc",
+   "duration": 1.65,
+   "hz": 30,
+   "keys": 754,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 15.27,
+   "worstKeyStepBone": "foot_r"
+  },
+  {
+   "clip": "FuserReturn",
+   "family": "misc",
+   "duration": 18.2333,
+   "hz": 60,
+   "keys": 9454,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 11.21,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "FuserSplash",
+   "family": "misc",
+   "duration": 5,
+   "hz": 30,
+   "keys": 1625,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 15.35,
+   "worstKeyStepBone": "foot_l"
+  },
+  {
+   "clip": "Gaming",
+   "family": "misc",
+   "duration": 20.8333,
+   "hz": 30,
+   "keys": 1046,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 3.59,
+   "worstKeyStepBone": "thumb_03_l"
+  },
+  {
+   "clip": "Getup",
+   "family": "misc",
+   "duration": 1.45,
+   "hz": 30,
+   "keys": 383,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 17.4,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "GranadeThrow",
+   "family": "misc",
+   "duration": 0.9,
+   "hz": 120,
+   "keys": 110,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 16.2,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "GroundPoint_Jump",
+   "family": "misc",
+   "duration": 1.3667,
+   "hz": 60,
+   "keys": 83,
+   "bonesAnimated": 36,
+   "worstKeyStepDeg": 21.07,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Head",
+   "family": "misc",
+   "duration": 0.1,
+   "hz": 30,
+   "keys": 5,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 0.24,
+   "worstKeyStepBone": "thumb_03_r"
+  },
+  {
+   "clip": "HeavyLand_A",
+   "family": "misc",
+   "duration": 1.5417,
+   "hz": 60,
+   "keys": 137,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 24.86,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "HeroLand",
+   "family": "misc",
+   "duration": 1.6,
+   "hz": 120,
+   "keys": 194,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 24.36,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "InjuredWalk",
+   "family": "misc",
+   "duration": 3.5667,
+   "hz": 30,
+   "keys": 108,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 15.88,
+   "worstKeyStepBone": "foot_r"
+  },
+  {
+   "clip": "Jmp_Base_A_Kee",
+   "family": "misc",
+   "duration": 0.8,
+   "hz": 60,
+   "keys": 50,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 14.22,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "L",
+   "family": "misc",
+   "duration": 0.1,
+   "hz": 120,
+   "keys": 16,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 13.09,
+   "worstKeyStepBone": "head"
+  },
+  {
+   "clip": "Metro",
+   "family": "misc",
+   "duration": 8.4333,
+   "hz": 30,
+   "keys": 1572,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 17.88,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "MoonWalk",
+   "family": "misc",
+   "duration": 1.1,
+   "hz": 30,
+   "keys": 257,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 8.21,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "NPC_GetUp",
+   "family": "misc",
+   "duration": 16.4,
+   "hz": 120,
+   "keys": 1977,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 19.11,
+   "worstKeyStepBone": "ball_l"
+  },
+  {
+   "clip": "NPC_Stuck",
+   "family": "misc",
+   "duration": 1.0667,
+   "hz": 30,
+   "keys": 33,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 0.21,
+   "worstKeyStepBone": "index_03_r"
+  },
+  {
+   "clip": "PauseFlip",
+   "family": "misc",
+   "duration": 0.3333,
+   "hz": 30,
+   "keys": 212,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 18.42,
+   "worstKeyStepBone": "upperleg_l"
+  },
+  {
+   "clip": "Pistol_Grenade_Throw_Single",
+   "family": "misc",
+   "duration": 1.8667,
+   "hz": 60,
+   "keys": 115,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 20.13,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "Pistol_ShootPowerful",
+   "family": "misc",
+   "duration": 0.8667,
+   "hz": 120,
+   "keys": 105,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 14.05,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "PlayerDeath",
+   "family": "misc",
+   "duration": 2.8,
+   "hz": 30,
+   "keys": 430,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 10.52,
+   "worstKeyStepBone": "foot_l"
+  },
+  {
+   "clip": "Pull_Charge",
+   "family": "misc",
+   "duration": 2.1,
+   "hz": 30,
+   "keys": 65,
+   "bonesAnimated": 27,
+   "worstKeyStepDeg": 24.28,
+   "worstKeyStepBone": "head"
+  },
+  {
+   "clip": "Pulls",
+   "family": "misc",
+   "duration": 2.95,
+   "hz": 30,
+   "keys": 392,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 1.4,
+   "worstKeyStepBone": "upperleg_l"
+  },
+  {
+   "clip": "R",
+   "family": "misc",
+   "duration": 0.1,
+   "hz": 120,
+   "keys": 16,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 13.09,
+   "worstKeyStepBone": "head"
+  },
+  {
+   "clip": "RollLand",
+   "family": "misc",
+   "duration": 1.2667,
+   "hz": 120,
+   "keys": 153,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 16.86,
+   "worstKeyStepBone": "ball_r"
+  },
+  {
+   "clip": "Roll_Land_Back",
+   "family": "misc",
+   "duration": 0.7333,
+   "hz": 30,
+   "keys": 355,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 6.13,
+   "worstKeyStepBone": "ball_r"
+  },
+  {
+   "clip": "Roll_Land_Back_Turn",
+   "family": "misc",
+   "duration": 0.9667,
+   "hz": 30,
+   "keys": 30,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 16.05,
+   "worstKeyStepBone": "lowerleg_r"
+  },
+  {
+   "clip": "RysenDawn_NPC",
+   "family": "misc",
+   "duration": 31.2333,
+   "hz": 120,
+   "keys": 4279,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 20.45,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "ShoulderWorkout",
+   "family": "misc",
+   "duration": 4.8,
+   "hz": 240,
+   "keys": 1154,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 16.96,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "SlideDown",
+   "family": "misc",
+   "duration": 2.9,
+   "hz": 30,
+   "keys": 193,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 3.35,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "Sniff",
+   "family": "misc",
+   "duration": 6.4,
+   "hz": 30,
+   "keys": 194,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 15.13,
+   "worstKeyStepBone": "head"
+  },
+  {
+   "clip": "Stand",
+   "family": "misc",
+   "duration": 1.1833,
+   "hz": 30,
+   "keys": 381,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 10.21,
+   "worstKeyStepBone": "ball_l"
+  },
+  {
+   "clip": "StartMC",
+   "family": "misc",
+   "duration": 8.3667,
+   "hz": 120,
+   "keys": 1635,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 15.2,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "SyringeIn",
+   "family": "misc",
+   "duration": 17.6,
+   "hz": 30,
+   "keys": 1711,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 14.78,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "SyringeOut",
+   "family": "misc",
+   "duration": 12.1,
+   "hz": 30,
+   "keys": 786,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 11.03,
+   "worstKeyStepBone": "lowerarm_r"
+  },
+  {
+   "clip": "Top - Modified",
+   "family": "misc",
+   "duration": 1.1667,
+   "hz": 30,
+   "keys": 233,
+   "bonesAnimated": 35,
+   "worstKeyStepDeg": 21.34,
+   "worstKeyStepBone": "upperleg_l"
+  },
+  {
+   "clip": "TrainBreakout_E",
+   "family": "misc",
+   "duration": 15.6,
+   "hz": 60,
+   "keys": 938,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 17.75,
+   "worstKeyStepBone": "upperarm_r"
+  },
+  {
+   "clip": "TrainJump",
+   "family": "misc",
+   "duration": 3.1333,
+   "hz": 120,
+   "keys": 529,
+   "bonesAnimated": 27,
+   "worstKeyStepDeg": 18.54,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "Vault",
+   "family": "misc",
+   "duration": 1.8667,
+   "hz": 60,
+   "keys": 113,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 22.01,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "Vault2",
+   "family": "misc",
+   "duration": 0.8667,
+   "hz": 120,
+   "keys": 105,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 20.06,
+   "worstKeyStepBone": "hand_l"
+  },
+  {
+   "clip": "WakeUpStart",
+   "family": "misc",
+   "duration": 4.9667,
+   "hz": 60,
+   "keys": 299,
+   "bonesAnimated": 38,
+   "worstKeyStepDeg": 22.99,
+   "worstKeyStepBone": "upperarm_l"
+  },
+  {
+   "clip": "_Seq4_B",
+   "family": "misc",
+   "duration": 8.0667,
+   "hz": 240,
+   "keys": 2849,
+   "bonesAnimated": 39,
+   "worstKeyStepDeg": 17.61,
+   "worstKeyStepBone": "hand_r"
+  },
+  {
+   "clip": "drown",
+   "family": "misc",
+   "duration": 5.4,
+   "hz": 30,
+   "keys": 164,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 12.25,
+   "worstKeyStepBone": "foot_l"
+  },
+  {
+   "clip": "hulk_BaseCombo_Enemy_1",
+   "family": "misc",
+   "duration": 0.5333,
+   "hz": 120,
+   "keys": 65,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 14.5,
+   "worstKeyStepBone": "lowerarm_l"
+  },
+  {
+   "clip": "hulk_BaseCombo_Enemy_2",
+   "family": "misc",
+   "duration": 0.7333,
+   "hz": 120,
+   "keys": 90,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 21.54,
+   "worstKeyStepBone": "index_03_r"
+  },
+  {
+   "clip": "hulk_Fatality01_Strong_F2_Enemy",
+   "family": "misc",
+   "duration": 1.2333,
+   "hz": 120,
+   "keys": 150,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 21.81,
+   "worstKeyStepBone": "index_03_r"
+  },
+  {
+   "clip": "miles1_Armature_miles1_Armature",
+   "family": "misc",
+   "duration": 0.9333,
+   "hz": 240,
+   "keys": 226,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 13.54,
+   "worstKeyStepBone": "lowerleg_r"
+  },
+  {
+   "clip": "miles1_Armature_miles1_Armature.001",
+   "family": "misc",
+   "duration": 1,
+   "hz": 120,
+   "keys": 122,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 17.38,
+   "worstKeyStepBone": "lowerleg_r"
+  },
+  {
+   "clip": "miles1_Armature_miles1_Armature.002",
+   "family": "misc",
+   "duration": 1.1333,
+   "hz": 120,
+   "keys": 138,
+   "bonesAnimated": 37,
+   "worstKeyStepDeg": 14.95,
+   "worstKeyStepBone": "lowerleg_l"
+  },
+  {
+   "clip": "versus_01_1",
+   "family": "misc",
+   "duration": 1.8667,
+   "hz": 120,
+   "keys": 225,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 23.53,
+   "worstKeyStepBone": "upperleg_r"
+  },
+  {
+   "clip": "versus_01_2",
+   "family": "misc",
+   "duration": 1.8667,
+   "hz": 120,
+   "keys": 225,
+   "bonesAnimated": 40,
+   "worstKeyStepDeg": 20.33,
+   "worstKeyStepBone": "head"
+  }
+ ],
+ "determinism": [
+  {
+   "clip": "Idle",
+   "stable": true
+  },
+  {
+   "clip": "Swing6",
+   "stable": true
+  },
+  {
+   "clip": "CombatRun",
+   "stable": true
+  }
+ ],
+ "harness": {
+  "clips": [
+   "Idle",
+   "Walk",
+   "Jump_High",
+   "Fall_Back",
+   "Swing6",
+   "CombatRun",
+   "Air",
+   "Glide",
+   "Front_Zip",
+   "WallCrash",
+   "Swim",
+   "Fly",
+   "BaseCombo_Enemy_Hit01",
+   "BeanBag",
+   "Armature_First",
+   "A_Spider_Fatality_KickTossUkick - Modified"
+  ],
+  "failures": [],
+  "exceptions": [
+   {
+    "clip": "BaseCombo_Enemy_Hit01",
+    "check": "worstWorldAngleGridDeg",
+    "failure": "worstWorldAngleGridDeg=0.264438 > tol 0.25",
+    "reason": "float32 storage accumulation on the depth-9+ right-hand finger chain (index_02_r/index_03_r/thumb_03_r dominate); rate-invariant across three bakes; 0.264° vs the 0.25° tolerance derived on the reference chains"
+   }
+  ],
+  "results": {
+   "Idle": {
+    "clip": "Idle",
+    "duration": 4.0333,
+    "gridSamples": 219,
+    "variant": "correct",
+    "checks": {
+     "bindPoseDeviation": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstWorldAngleGridDeg": {
+      "value": 0.137735,
+      "tolerance": 0.25
+     },
+     "worstWorldAngleGridAt": {
+      "value": "index_02_r@1.200",
+      "tolerance": "attribution"
+     },
+     "perBoneWorstDeg": {
+      "value": "index_02_r:0.14 thumb_03_r:0.14 index_03_r:0.13 lowerarm_r:0.12 index_01_r:0.12 thumb_02_r:0.11 ring_02_r:0.11 hand_r:0.11",
+      "tolerance": "attribution"
+     },
+     "worstWorldAngleIrrDeg": {
+      "value": 0.131269,
+      "tolerance": 2
+     },
+     "worstWorldAngleIrrAt": {
+      "value": "thumb_03_r@0.457",
+      "tolerance": "attribution"
+     },
+     "worstJointPosGrid": {
+      "value": 0.000031,
+      "tolerance": 0.0001
+     },
+     "worstJointPosGridAt": {
+      "value": "ring_03_l@2.933",
+      "tolerance": "attribution"
+     },
+     "worstJointPosIrr": {
+      "value": 0.000486,
+      "tolerance": 0.02
+     },
+     "worstSegmentLengthDrift": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstHipsPathDrift": {
+      "value": 0.000036,
+      "tolerance": 0.0005
+     },
+     "meshBindKnownAnswer": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshBindDeviation": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshDeformationGridMax": {
+      "value": 0.000015,
+      "tolerance": 0.005
+     },
+     "meshDeformationIrrMax": {
+      "value": 0.000978,
+      "tolerance": 0.02
+     },
+     "worstFootContactDrift": {
+      "value": 0.000023,
+      "tolerance": 0.02
+     },
+     "worstKeyStepDeg": {
+      "value": 0.348,
+      "bone": "shoulder_r",
+      "note": "informational — flags broken interpolation (>40°/frame)"
+     }
+    },
+    "failures": []
+   },
+   "Walk": {
+    "clip": "Walk",
+    "duration": 1.0667,
+    "gridSamples": 75,
+    "variant": "correct",
+    "checks": {
+     "bindPoseDeviation": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstWorldAngleGridDeg": {
+      "value": 0.186518,
+      "tolerance": 0.25
+     },
+     "worstWorldAngleGridAt": {
+      "value": "index_02_r@1.067",
+      "tolerance": "attribution"
+     },
+     "perBoneWorstDeg": {
+      "value": "index_02_r:0.19 thumb_03_r:0.16 ring_01_r:0.15 index_01_r:0.15 lowerarm_r:0.14 index_03_r:0.14 ring_02_r:0.14 thumb_02_r:0.14",
+      "tolerance": "attribution"
+     },
+     "worstWorldAngleIrrDeg": {
+      "value": 0.157661,
+      "tolerance": 2
+     },
+     "worstWorldAngleIrrAt": {
+      "value": "index_02_r@0.446",
+      "tolerance": "attribution"
+     },
+     "worstJointPosGrid": {
+      "value": 0.000031,
+      "tolerance": 0.0001
+     },
+     "worstJointPosGridAt": {
+      "value": "ball_l@0.800",
+      "tolerance": "attribution"
+     },
+     "worstJointPosIrr": {
+      "value": 0.000042,
+      "tolerance": 0.02
+     },
+     "worstSegmentLengthDrift": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstHipsPathDrift": {
+      "value": 0.000032,
+      "tolerance": 0.0005
+     },
+     "meshBindKnownAnswer": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshBindDeviation": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshDeformationGridMax": {
+      "value": 0.000015,
+      "tolerance": 0.005
+     },
+     "meshDeformationIrrMax": {
+      "value": 0.000522,
+      "tolerance": 0.02
+     },
+     "worstFootContactDrift": {
+      "value": 0.000007,
+      "tolerance": 0.02
+     },
+     "worstKeyStepDeg": {
+      "value": 12.6993,
+      "bone": "ball_r",
+      "note": "informational — flags broken interpolation (>40°/frame)"
+     }
+    },
+    "failures": []
+   },
+   "Jump_High": {
+    "clip": "Jump_High",
+    "duration": 1.3667,
+    "gridSamples": 83,
+    "variant": "correct",
+    "checks": {
+     "bindPoseDeviation": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstWorldAngleGridDeg": {
+      "value": 0.159372,
+      "tolerance": 0.25
+     },
+     "worstWorldAngleGridAt": {
+      "value": "thumb_03_r@0.000",
+      "tolerance": "attribution"
+     },
+     "perBoneWorstDeg": {
+      "value": "thumb_03_r:0.16 index_02_r:0.16 index_01_r:0.15 lowerarm_r:0.15 index_03_r:0.15 thumb_02_r:0.15 ring_02_r:0.15 ring_01_r:0.15",
+      "tolerance": "attribution"
+     },
+     "worstWorldAngleIrrDeg": {
+      "value": 0.161998,
+      "tolerance": 2
+     },
+     "worstWorldAngleIrrAt": {
+      "value": "thumb_03_r@0.051",
+      "tolerance": "attribution"
+     },
+     "worstJointPosGrid": {
+      "value": 0.000032,
+      "tolerance": 0.0001
+     },
+     "worstJointPosGridAt": {
+      "value": "index_03_r@0.000",
+      "tolerance": "attribution"
+     },
+     "worstJointPosIrr": {
+      "value": 0.000165,
+      "tolerance": 0.02
+     },
+     "worstSegmentLengthDrift": {
+      "value": 0.000001,
+      "tolerance": 0.00001
+     },
+     "worstHipsPathDrift": {
+      "value": 0.00003,
+      "tolerance": 0.0005
+     },
+     "meshBindKnownAnswer": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshBindDeviation": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshDeformationGridMax": {
+      "value": 0.000015,
+      "tolerance": 0.005
+     },
+     "meshDeformationIrrMax": {
+      "value": 0.000751,
+      "tolerance": 0.02
+     },
+     "worstFootContactDrift": {
+      "value": 0.000002,
+      "tolerance": 0.02
+     },
+     "worstKeyStepDeg": {
+      "value": 18.3504,
+      "bone": "lowerarm_l",
+      "note": "informational — flags broken interpolation (>40°/frame)"
+     }
+    },
+    "failures": []
+   },
+   "Fall_Back": {
+    "clip": "Fall_Back",
+    "duration": 1.4667,
+    "gridSamples": 45,
+    "variant": "correct",
+    "checks": {
+     "bindPoseDeviation": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstWorldAngleGridDeg": {
+      "value": 0.17263,
+      "tolerance": 0.25
+     },
+     "worstWorldAngleGridAt": {
+      "value": "thumb_03_r@0.733",
+      "tolerance": "attribution"
+     },
+     "perBoneWorstDeg": {
+      "value": "thumb_03_r:0.17 thumb_01_r:0.17 thumb_02_r:0.16 index_03_r:0.15 index_02_r:0.15 hand_r:0.15 lowerarm_r:0.14 index_01_r:0.13",
+      "tolerance": "attribution"
+     },
+     "worstWorldAngleIrrDeg": {
+      "value": 0.166126,
+      "tolerance": 2
+     },
+     "worstWorldAngleIrrAt": {
+      "value": "thumb_03_r@0.736",
+      "tolerance": "attribution"
+     },
+     "worstJointPosGrid": {
+      "value": 0.000031,
+      "tolerance": 0.0001
+     },
+     "worstJointPosGridAt": {
+      "value": "index_03_l@0.467",
+      "tolerance": "attribution"
+     },
+     "worstJointPosIrr": {
+      "value": 0.000031,
+      "tolerance": 0.02
+     },
+     "worstSegmentLengthDrift": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstHipsPathDrift": {
+      "value": 0.000031,
+      "tolerance": 0.0005
+     },
+     "meshBindKnownAnswer": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshBindDeviation": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshDeformationGridMax": {
+      "value": 0.000015,
+      "tolerance": 0.005
+     },
+     "meshDeformationIrrMax": {
+      "value": 0.000015,
+      "tolerance": 0.02
+     },
+     "worstFootContactDrift": {
+      "value": 0.000001,
+      "tolerance": 0.02
+     },
+     "worstKeyStepDeg": {
+      "value": 0.704,
+      "bone": "hand_r",
+      "note": "informational — flags broken interpolation (>40°/frame)"
+     }
+    },
+    "failures": []
+   },
+   "Swing6": {
+    "clip": "Swing6",
+    "duration": 2.8,
+    "gridSamples": 170,
+    "variant": "correct",
+    "checks": {
+     "bindPoseDeviation": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstWorldAngleGridDeg": {
+      "value": 0.17184,
+      "tolerance": 0.25
+     },
+     "worstWorldAngleGridAt": {
+      "value": "thumb_03_r@2.167",
+      "tolerance": "attribution"
+     },
+     "perBoneWorstDeg": {
+      "value": "thumb_03_r:0.17 index_02_r:0.16 index_03_r:0.15 lowerarm_r:0.15 thumb_02_r:0.14 thumb_01_r:0.14 index_01_r:0.14 hand_r:0.14",
+      "tolerance": "attribution"
+     },
+     "worstWorldAngleIrrDeg": {
+      "value": 0.162157,
+      "tolerance": 2
+     },
+     "worstWorldAngleIrrAt": {
+      "value": "thumb_03_r@1.896",
+      "tolerance": "attribution"
+     },
+     "worstJointPosGrid": {
+      "value": 0.000032,
+      "tolerance": 0.0001
+     },
+     "worstJointPosGridAt": {
+      "value": "ring_03_r@2.800",
+      "tolerance": "attribution"
+     },
+     "worstJointPosIrr": {
+      "value": 0.000169,
+      "tolerance": 0.02
+     },
+     "worstSegmentLengthDrift": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstHipsPathDrift": {
+      "value": 0.000032,
+      "tolerance": 0.0005
+     },
+     "meshBindKnownAnswer": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshBindDeviation": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshDeformationGridMax": {
+      "value": 0.000015,
+      "tolerance": 0.005
+     },
+     "meshDeformationIrrMax": {
+      "value": 0.001027,
+      "tolerance": 0.02
+     },
+     "worstFootContactDrift": {
+      "value": 0.000002,
+      "tolerance": 0.02
+     },
+     "worstKeyStepDeg": {
+      "value": 13.4907,
+      "bone": "lowerarm_l",
+      "note": "informational — flags broken interpolation (>40°/frame)"
+     }
+    },
+    "failures": []
+   },
+   "CombatRun": {
+    "clip": "CombatRun",
+    "duration": 0.7667,
+    "gridSamples": 120,
+    "variant": "correct",
+    "checks": {
+     "bindPoseDeviation": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstWorldAngleGridDeg": {
+      "value": 0.238075,
+      "tolerance": 0.25
+     },
+     "worstWorldAngleGridAt": {
+      "value": "index_03_r@0.302",
+      "tolerance": "attribution"
+     },
+     "perBoneWorstDeg": {
+      "value": "index_03_r:0.24 index_02_r:0.22 ring_03_r:0.20 index_01_r:0.20 thumb_03_r:0.19 lowerarm_r:0.19 thumb_01_r:0.19 ring_02_r:0.19",
+      "tolerance": "attribution"
+     },
+     "worstWorldAngleIrrDeg": {
+      "value": 0.206993,
+      "tolerance": 2
+     },
+     "worstWorldAngleIrrAt": {
+      "value": "index_03_r@0.028",
+      "tolerance": "attribution"
+     },
+     "worstJointPosGrid": {
+      "value": 0.000031,
+      "tolerance": 0.0001
+     },
+     "worstJointPosGridAt": {
+      "value": "ball_l@0.533",
+      "tolerance": "attribution"
+     },
+     "worstJointPosIrr": {
+      "value": 0.000232,
+      "tolerance": 0.02
+     },
+     "worstSegmentLengthDrift": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstHipsPathDrift": {
+      "value": 0.000052,
+      "tolerance": 0.0005
+     },
+     "meshBindKnownAnswer": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshBindDeviation": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshDeformationGridMax": {
+      "value": 0.000015,
+      "tolerance": 0.005
+     },
+     "meshDeformationIrrMax": {
+      "value": 0.000748,
+      "tolerance": 0.02
+     },
+     "worstFootContactDrift": {
+      "value": 0.000042,
+      "tolerance": 0.02
+     },
+     "worstKeyStepDeg": {
+      "value": 21.5922,
+      "bone": "lowerleg_l",
+      "note": "informational — flags broken interpolation (>40°/frame)"
+     }
+    },
+    "failures": []
+   },
+   "Air": {
+    "clip": "Air",
+    "duration": 1.2333,
+    "gridSamples": 38,
+    "variant": "correct",
+    "checks": {
+     "bindPoseDeviation": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstWorldAngleGridDeg": {
+      "value": 0.146425,
+      "tolerance": 0.25
+     },
+     "worstWorldAngleGridAt": {
+      "value": "thumb_03_r@0.000",
+      "tolerance": "attribution"
+     },
+     "perBoneWorstDeg": {
+      "value": "thumb_03_r:0.15 index_02_r:0.14 lowerarm_r:0.13 index_03_r:0.13 thumb_02_r:0.12 index_01_r:0.12 thumb_01_r:0.12 ring_02_r:0.11",
+      "tolerance": "attribution"
+     },
+     "worstWorldAngleIrrDeg": {
+      "value": 0.14653,
+      "tolerance": 2
+     },
+     "worstWorldAngleIrrAt": {
+      "value": "thumb_03_r@0.835",
+      "tolerance": "attribution"
+     },
+     "worstJointPosGrid": {
+      "value": 0.000031,
+      "tolerance": 0.0001
+     },
+     "worstJointPosGridAt": {
+      "value": "lowerleg_l@0.633",
+      "tolerance": "attribution"
+     },
+     "worstJointPosIrr": {
+      "value": 0.000232,
+      "tolerance": 0.02
+     },
+     "worstSegmentLengthDrift": {
+      "value": 0.000001,
+      "tolerance": 0.00001
+     },
+     "worstHipsPathDrift": {
+      "value": 0.000031,
+      "tolerance": 0.0005
+     },
+     "meshBindKnownAnswer": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshBindDeviation": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshDeformationGridMax": {
+      "value": 0.000015,
+      "tolerance": 0.005
+     },
+     "meshDeformationIrrMax": {
+      "value": 0.000305,
+      "tolerance": 0.02
+     },
+     "worstFootContactDrift": {
+      "value": 0.000034,
+      "tolerance": 0.02
+     },
+     "worstKeyStepDeg": {
+      "value": 0.4442,
+      "bone": "upperleg_l",
+      "note": "informational — flags broken interpolation (>40°/frame)"
+     }
+    },
+    "failures": []
+   },
+   "Glide": {
+    "clip": "Glide",
+    "duration": 0.4,
+    "gridSamples": 14,
+    "variant": "correct",
+    "checks": {
+     "bindPoseDeviation": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstWorldAngleGridDeg": {
+      "value": 0.145529,
+      "tolerance": 0.25
+     },
+     "worstWorldAngleGridAt": {
+      "value": "thumb_03_r@0.000",
+      "tolerance": "attribution"
+     },
+     "perBoneWorstDeg": {
+      "value": "thumb_03_r:0.15 index_02_r:0.13 index_03_r:0.13 lowerarm_r:0.13 thumb_02_r:0.12 thumb_01_r:0.12 index_01_r:0.12 hand_r:0.11",
+      "tolerance": "attribution"
+     },
+     "worstWorldAngleIrrDeg": {
+      "value": 0.144388,
+      "tolerance": 2
+     },
+     "worstWorldAngleIrrAt": {
+      "value": "thumb_03_r@0.167",
+      "tolerance": "attribution"
+     },
+     "worstJointPosGrid": {
+      "value": 0.000031,
+      "tolerance": 0.0001
+     },
+     "worstJointPosGridAt": {
+      "value": "index_03_r@0.333",
+      "tolerance": "attribution"
+     },
+     "worstJointPosIrr": {
+      "value": 0.000031,
+      "tolerance": 0.02
+     },
+     "worstSegmentLengthDrift": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstHipsPathDrift": {
+      "value": 0.000031,
+      "tolerance": 0.0005
+     },
+     "meshBindKnownAnswer": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshBindDeviation": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshDeformationGridMax": {
+      "value": 0.000015,
+      "tolerance": 0.005
+     },
+     "meshDeformationIrrMax": {
+      "value": 0.000015,
+      "tolerance": 0.02
+     },
+     "worstFootContactDrift": {
+      "value": 0.000001,
+      "tolerance": 0.02
+     },
+     "worstKeyStepDeg": {
+      "value": 0.207,
+      "bone": "thumb_03_r",
+      "note": "informational — flags broken interpolation (>40°/frame)"
+     }
+    },
+    "failures": []
+   },
+   "Front_Zip": {
+    "clip": "Front_Zip",
+    "duration": 2,
+    "gridSamples": 256,
+    "variant": "correct",
+    "checks": {
+     "bindPoseDeviation": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstWorldAngleGridDeg": {
+      "value": 0.175164,
+      "tolerance": 0.25
+     },
+     "worstWorldAngleGridAt": {
+      "value": "thumb_03_r@0.000",
+      "tolerance": "attribution"
+     },
+     "perBoneWorstDeg": {
+      "value": "thumb_03_r:0.18 thumb_02_r:0.16 index_02_r:0.16 thumb_01_r:0.16 index_03_r:0.15 index_01_r:0.14 ring_02_r:0.14 hand_r:0.14",
+      "tolerance": "attribution"
+     },
+     "worstWorldAngleIrrDeg": {
+      "value": 0.159609,
+      "tolerance": 2
+     },
+     "worstWorldAngleIrrAt": {
+      "value": "thumb_03_r@0.226",
+      "tolerance": "attribution"
+     },
+     "worstJointPosGrid": {
+      "value": 0.000031,
+      "tolerance": 0.0001
+     },
+     "worstJointPosGridAt": {
+      "value": "ball_l@0.000",
+      "tolerance": "attribution"
+     },
+     "worstJointPosIrr": {
+      "value": 0.000162,
+      "tolerance": 0.02
+     },
+     "worstSegmentLengthDrift": {
+      "value": 0.000001,
+      "tolerance": 0.00001
+     },
+     "worstHipsPathDrift": {
+      "value": 0.00007,
+      "tolerance": 0.0005
+     },
+     "meshBindKnownAnswer": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshBindDeviation": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshDeformationGridMax": {
+      "value": 0.000015,
+      "tolerance": 0.005
+     },
+     "meshDeformationIrrMax": {
+      "value": 0.000233,
+      "tolerance": 0.02
+     },
+     "worstFootContactDrift": {
+      "value": 0.000045,
+      "tolerance": 0.02
+     },
+     "worstKeyStepDeg": {
+      "value": 23.8078,
+      "bone": "lowerarm_l",
+      "note": "informational — flags broken interpolation (>40°/frame)"
+     }
+    },
+    "failures": []
+   },
+   "WallCrash": {
+    "clip": "WallCrash",
+    "duration": 0.5,
+    "gridSamples": 86,
+    "variant": "correct",
+    "checks": {
+     "bindPoseDeviation": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstWorldAngleGridDeg": {
+      "value": 0.188632,
+      "tolerance": 0.25
+     },
+     "worstWorldAngleGridAt": {
+      "value": "index_02_r@0.233",
+      "tolerance": "attribution"
+     },
+     "perBoneWorstDeg": {
+      "value": "index_02_r:0.19 lowerarm_r:0.19 index_03_r:0.19 index_01_r:0.18 hand_r:0.17 ring_02_r:0.16 thumb_03_r:0.16 ring_03_r:0.16",
+      "tolerance": "attribution"
+     },
+     "worstWorldAngleIrrDeg": {
+      "value": 0.164859,
+      "tolerance": 2
+     },
+     "worstWorldAngleIrrAt": {
+      "value": "index_02_r@0.209",
+      "tolerance": "attribution"
+     },
+     "worstJointPosGrid": {
+      "value": 0.000031,
+      "tolerance": 0.0001
+     },
+     "worstJointPosGridAt": {
+      "value": "ball_l@0.000",
+      "tolerance": "attribution"
+     },
+     "worstJointPosIrr": {
+      "value": 0.001023,
+      "tolerance": 0.02
+     },
+     "worstSegmentLengthDrift": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstHipsPathDrift": {
+      "value": 0.000121,
+      "tolerance": 0.0005
+     },
+     "meshBindKnownAnswer": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshBindDeviation": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshDeformationGridMax": {
+      "value": 0.000015,
+      "tolerance": 0.005
+     },
+     "meshDeformationIrrMax": {
+      "value": 0.001221,
+      "tolerance": 0.02
+     },
+     "worstFootContactDrift": {
+      "value": 0.000018,
+      "tolerance": 0.02
+     },
+     "worstKeyStepDeg": {
+      "value": 3.575,
+      "bone": "lowerleg_l",
+      "note": "informational — flags broken interpolation (>40°/frame)"
+     }
+    },
+    "failures": []
+   },
+   "Swim": {
+    "clip": "Swim",
+    "duration": 1.75,
+    "gridSamples": 381,
+    "variant": "correct",
+    "checks": {
+     "bindPoseDeviation": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstWorldAngleGridDeg": {
+      "value": 0.174875,
+      "tolerance": 0.25
+     },
+     "worstWorldAngleGridAt": {
+      "value": "thumb_03_r@1.373",
+      "tolerance": "attribution"
+     },
+     "perBoneWorstDeg": {
+      "value": "thumb_03_r:0.17 lowerarm_r:0.17 index_02_r:0.16 thumb_01_r:0.16 thumb_02_r:0.16 index_03_r:0.16 ring_02_r:0.15 ring_03_r:0.14",
+      "tolerance": "attribution"
+     },
+     "worstWorldAngleIrrDeg": {
+      "value": 0.161955,
+      "tolerance": 2
+     },
+     "worstWorldAngleIrrAt": {
+      "value": "index_02_r@1.185",
+      "tolerance": "attribution"
+     },
+     "worstJointPosGrid": {
+      "value": 0.000031,
+      "tolerance": 0.0001
+     },
+     "worstJointPosGridAt": {
+      "value": "upperleg_l@0.000",
+      "tolerance": "attribution"
+     },
+     "worstJointPosIrr": {
+      "value": 0.000061,
+      "tolerance": 0.02
+     },
+     "worstSegmentLengthDrift": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstHipsPathDrift": {
+      "value": 0.00006,
+      "tolerance": 0.0005
+     },
+     "meshBindKnownAnswer": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshBindDeviation": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshDeformationGridMax": {
+      "value": 0.000015,
+      "tolerance": 0.005
+     },
+     "meshDeformationIrrMax": {
+      "value": 0.000183,
+      "tolerance": 0.02
+     },
+     "worstFootContactDrift": {
+      "value": 0.00004,
+      "tolerance": 0.02
+     },
+     "worstKeyStepDeg": {
+      "value": 6.0537,
+      "bone": "foot_l",
+      "note": "informational — flags broken interpolation (>40°/frame)"
+     }
+    },
+    "failures": []
+   },
+   "Fly": {
+    "clip": "Fly",
+    "duration": 0.1,
+    "gridSamples": 5,
+    "variant": "correct",
+    "checks": {
+     "bindPoseDeviation": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstWorldAngleGridDeg": {
+      "value": 0.129612,
+      "tolerance": 0.25
+     },
+     "worstWorldAngleGridAt": {
+      "value": "foot_l@0.000",
+      "tolerance": "attribution"
+     },
+     "perBoneWorstDeg": {
+      "value": "foot_l:0.13 thumb_03_r:0.13 index_02_r:0.11 ring_03_r:0.11 index_03_r:0.10 lowerarm_r:0.10 thumb_01_r:0.10 thumb_02_r:0.10",
+      "tolerance": "attribution"
+     },
+     "worstWorldAngleIrrDeg": {
+      "value": 0.127614,
+      "tolerance": 2
+     },
+     "worstWorldAngleIrrAt": {
+      "value": "foot_l@0.068",
+      "tolerance": "attribution"
+     },
+     "worstJointPosGrid": {
+      "value": 0.000031,
+      "tolerance": 0.0001
+     },
+     "worstJointPosGridAt": {
+      "value": "ball_l@0.033",
+      "tolerance": "attribution"
+     },
+     "worstJointPosIrr": {
+      "value": 0.000031,
+      "tolerance": 0.02
+     },
+     "worstSegmentLengthDrift": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstHipsPathDrift": {
+      "value": 0.000031,
+      "tolerance": 0.0005
+     },
+     "meshBindKnownAnswer": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshBindDeviation": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshDeformationGridMax": {
+      "value": 0.000015,
+      "tolerance": 0.005
+     },
+     "meshDeformationIrrMax": {
+      "value": 0.000015,
+      "tolerance": 0.02
+     },
+     "worstFootContactDrift": {
+      "value": 0.000002,
+      "tolerance": 0.02
+     },
+     "worstKeyStepDeg": {
+      "value": 0.2175,
+      "bone": "thumb_03_r",
+      "note": "informational — flags broken interpolation (>40°/frame)"
+     }
+    },
+    "failures": []
+   },
+   "BaseCombo_Enemy_Hit01": {
+    "clip": "BaseCombo_Enemy_Hit01",
+    "duration": 0.5,
+    "gridSamples": 246,
+    "variant": "correct",
+    "checks": {
+     "bindPoseDeviation": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstWorldAngleGridDeg": {
+      "value": 0.264438,
+      "tolerance": 0.25
+     },
+     "worstWorldAngleGridAt": {
+      "value": "index_02_r@0.000",
+      "tolerance": "attribution"
+     },
+     "perBoneWorstDeg": {
+      "value": "index_02_r:0.26 index_03_r:0.24 thumb_03_r:0.22 ring_02_r:0.21 ring_03_r:0.19 index_01_r:0.18 lowerarm_r:0.18 thumb_01_r:0.18",
+      "tolerance": "attribution"
+     },
+     "worstWorldAngleIrrDeg": {
+      "value": 0.20909,
+      "tolerance": 2
+     },
+     "worstWorldAngleIrrAt": {
+      "value": "index_03_r@0.019",
+      "tolerance": "attribution"
+     },
+     "worstJointPosGrid": {
+      "value": 0.000031,
+      "tolerance": 0.0001
+     },
+     "worstJointPosGridAt": {
+      "value": "ball_l@0.000",
+      "tolerance": "attribution"
+     },
+     "worstJointPosIrr": {
+      "value": 0.00035,
+      "tolerance": 0.02
+     },
+     "worstSegmentLengthDrift": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstHipsPathDrift": {
+      "value": 0.000065,
+      "tolerance": 0.0005
+     },
+     "meshBindKnownAnswer": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshBindDeviation": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshDeformationGridMax": {
+      "value": 0.000015,
+      "tolerance": 0.005
+     },
+     "meshDeformationIrrMax": {
+      "value": 0.001268,
+      "tolerance": 0.02
+     },
+     "worstFootContactDrift": {
+      "value": 0.000049,
+      "tolerance": 0.02
+     },
+     "worstKeyStepDeg": {
+      "value": 7.7132,
+      "bone": "lowerleg_l",
+      "note": "informational — flags broken interpolation (>40°/frame)"
+     }
+    },
+    "failures": [
+     "worstWorldAngleGridDeg=0.264438 > tol 0.25"
+    ]
+   },
+   "BeanBag": {
+    "clip": "BeanBag",
+    "duration": 2.5417,
+    "gridSamples": 138,
+    "variant": "correct",
+    "checks": {
+     "bindPoseDeviation": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstWorldAngleGridDeg": {
+      "value": 0.17019,
+      "tolerance": 0.25
+     },
+     "worstWorldAngleGridAt": {
+      "value": "index_03_r@0.000",
+      "tolerance": "attribution"
+     },
+     "perBoneWorstDeg": {
+      "value": "index_03_r:0.17 index_02_r:0.16 thumb_03_r:0.15 ring_02_r:0.15 lowerarm_r:0.13 index_01_r:0.13 hand_r:0.13 thumb_02_r:0.13",
+      "tolerance": "attribution"
+     },
+     "worstWorldAngleIrrDeg": {
+      "value": 0.151696,
+      "tolerance": 2
+     },
+     "worstWorldAngleIrrAt": {
+      "value": "index_03_r@0.288",
+      "tolerance": "attribution"
+     },
+     "worstJointPosGrid": {
+      "value": 0.000031,
+      "tolerance": 0.0001
+     },
+     "worstJointPosGridAt": {
+      "value": "ring_03_l@2.542",
+      "tolerance": "attribution"
+     },
+     "worstJointPosIrr": {
+      "value": 0.000499,
+      "tolerance": 0.02
+     },
+     "worstSegmentLengthDrift": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstHipsPathDrift": {
+      "value": 0.000032,
+      "tolerance": 0.0005
+     },
+     "meshBindKnownAnswer": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshBindDeviation": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshDeformationGridMax": {
+      "value": 0.000015,
+      "tolerance": 0.005
+     },
+     "meshDeformationIrrMax": {
+      "value": 0.001717,
+      "tolerance": 0.02
+     },
+     "worstFootContactDrift": {
+      "value": 0.000326,
+      "tolerance": 0.02
+     },
+     "worstKeyStepDeg": {
+      "value": 0.2428,
+      "bone": "spine_03",
+      "note": "informational — flags broken interpolation (>40°/frame)"
+     }
+    },
+    "failures": []
+   },
+   "Armature_First": {
+    "clip": "Armature_First",
+    "duration": 6.9333,
+    "gridSamples": 834,
+    "variant": "correct",
+    "checks": {
+     "bindPoseDeviation": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstWorldAngleGridDeg": {
+      "value": 0.2242,
+      "tolerance": 0.25
+     },
+     "worstWorldAngleGridAt": {
+      "value": "thumb_03_r@0.000",
+      "tolerance": "attribution"
+     },
+     "perBoneWorstDeg": {
+      "value": "index_02_r:0.28 ring_02_r:0.27 index_03_r:0.25 thumb_03_r:0.22 ring_03_r:0.22 index_01_r:0.21 thumb_02_r:0.21 thumb_01_r:0.20",
+      "tolerance": "attribution"
+     },
+     "worstWorldAngleIrrDeg": {
+      "value": 0.284456,
+      "tolerance": 2
+     },
+     "worstWorldAngleIrrAt": {
+      "value": "index_02_r@2.900",
+      "tolerance": "attribution"
+     },
+     "worstJointPosGrid": {
+      "value": 0.000031,
+      "tolerance": 0.0001
+     },
+     "worstJointPosGridAt": {
+      "value": "ball_r@6.933",
+      "tolerance": "attribution"
+     },
+     "worstJointPosIrr": {
+      "value": 0.000782,
+      "tolerance": 0.02
+     },
+     "worstSegmentLengthDrift": {
+      "value": 0.000001,
+      "tolerance": 0.00001
+     },
+     "worstHipsPathDrift": {
+      "value": 0.00003,
+      "tolerance": 0.0005
+     },
+     "meshBindKnownAnswer": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshBindDeviation": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshDeformationGridMax": {
+      "value": 0.000015,
+      "tolerance": 0.005
+     },
+     "meshDeformationIrrMax": {
+      "value": 0.001572,
+      "tolerance": 0.02
+     },
+     "worstFootContactDrift": {
+      "value": 0.000283,
+      "tolerance": 0.02
+     },
+     "worstKeyStepDeg": {
+      "value": 13.1144,
+      "bone": "upperarm_l",
+      "note": "informational — flags broken interpolation (>40°/frame)"
+     }
+    },
+    "failures": []
+   },
+   "A_Spider_Fatality_KickTossUkick - Modified": {
+    "clip": "A_Spider_Fatality_KickTossUkick - Modified",
+    "duration": 2.5333,
+    "gridSamples": 1492,
+    "variant": "correct",
+    "checks": {
+     "bindPoseDeviation": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstWorldAngleGridDeg": {
+      "value": 0.169247,
+      "tolerance": 0.25
+     },
+     "worstWorldAngleGridAt": {
+      "value": "thumb_03_r@0.688",
+      "tolerance": "attribution"
+     },
+     "perBoneWorstDeg": {
+      "value": "thumb_03_r:0.17 index_03_r:0.17 index_02_r:0.16 thumb_01_r:0.16 ring_03_r:0.15 lowerarm_r:0.15 thumb_02_r:0.15 ring_02_r:0.15",
+      "tolerance": "attribution"
+     },
+     "worstWorldAngleIrrDeg": {
+      "value": 0.16033,
+      "tolerance": 2
+     },
+     "worstWorldAngleIrrAt": {
+      "value": "thumb_03_r@0.287",
+      "tolerance": "attribution"
+     },
+     "worstJointPosGrid": {
+      "value": 0.000031,
+      "tolerance": 0.0001
+     },
+     "worstJointPosGridAt": {
+      "value": "index_02_r@0.000",
+      "tolerance": "attribution"
+     },
+     "worstJointPosIrr": {
+      "value": 0.001353,
+      "tolerance": 0.02
+     },
+     "worstSegmentLengthDrift": {
+      "value": 0,
+      "tolerance": 0.00001
+     },
+     "worstHipsPathDrift": {
+      "value": 0.000084,
+      "tolerance": 0.0005
+     },
+     "meshBindKnownAnswer": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshBindDeviation": {
+      "value": 0.000008,
+      "tolerance": 0.0001
+     },
+     "meshDeformationGridMax": {
+      "value": 0.000015,
+      "tolerance": 0.005
+     },
+     "meshDeformationIrrMax": {
+      "value": 0.002474,
+      "tolerance": 0.02
+     },
+     "worstFootContactDrift": {
+      "value": 0.000046,
+      "tolerance": 0.02
+     },
+     "worstKeyStepDeg": {
+      "value": 7.66,
+      "bone": "lowerleg_l",
+      "note": "informational — flags broken interpolation (>40°/frame)"
+     }
+    },
+    "failures": []
+   }
+  }
+ },
+ "problems": []
+}

@@ -221,12 +221,56 @@ function sourceWorldDeltas(ch, t, worldRest) {
 function bakeClipAtRate(ch, dur, variant, hz) {
   if (!(dur > 0)) throw Error('Empty clip');
   const n = Math.max(2, Math.round(dur * hz));
-  const times = new Float32Array(n + 1);
-  for (let i = 0; i <= n; i++) times[i] = i * dur / n;
+  // fv-51: the grid carries the authored rig-path keys too. The FuserRig
+  // translation is CUBICSPLINE in the source; a uniform resample alone
+  // straddles its bends (measured: WallCrash's impact drifted 8.3 mm off the
+  // authored path between 30 Hz keys, Swim 1.7 mm — the fv-51 harness run).
+  // Authored keys are pinned exactly; between keys the LINEAR bank stays
+  // inside the fv-48 harness's irregular-time band. Sorted, deduped.
+  const rigGrid = ch['FuserRig']?.translation?.times;
+  let times;
+  if (rigGrid?.length) {
+    const all = [];
+    for (let i = 0; i <= n; i++) all.push(i * dur / n);
+    for (const t of rigGrid) all.push(Math.min(dur, Math.max(0, t)));
+    all.sort((a, b) => a - b);
+    const merged = [];
+    for (const t of all) if (!merged.length || t - merged[merged.length - 1] > 1e-6) merged.push(t);
+    times = Float32Array.from(merged);
+  } else {
+    times = new Float32Array(n + 1);
+    for (let i = 0; i <= n; i++) times[i] = i * dur / n;
+  }
+  // fv-51 chord refinement: subdivide any interval where the rig path's
+  // curvature makes the LINEAR bank chord deviate from the authored curve —
+  // exactly the deviation the fv-48 harness's hips-path check scores. The
+  // refinement threshold (0.1 mm) sits well inside the harness's 0.5 mm band;
+  // five passes bound the worst interval to ~1 ms.
+  const rigTrackRef = ch['FuserRig']?.translation;
+  if (rigTrackRef) {
+    for (let pass = 0; pass < 5; pass++) {
+      const out = [];
+      let added = false;
+      const cur = new T3.Vector3(), a = new T3.Vector3(), b = new T3.Vector3();
+      for (let i = 0; i < times.length; i++) {
+        out.push(times[i]);
+        if (i + 1 === times.length) break;
+        const t1 = times[i], t2 = times[i + 1];
+        const mid = (t1 + t2) / 2;
+        evalVec3(rigTrackRef.times, rigTrackRef.values, rigTrackRef.interp, mid, cur);
+        evalVec3(rigTrackRef.times, rigTrackRef.values, rigTrackRef.interp, t1, a);
+        evalVec3(rigTrackRef.times, rigTrackRef.values, rigTrackRef.interp, t2, b);
+        a.lerp(b, 0.5);
+        if (cur.distanceTo(a) > 1e-4) { out.push(mid); added = true; }
+      }
+      if (!added) break;
+      times = Float32Array.from(out);
+    }
+  }
   const worldRest = composeWorlds(restOf, fuserOrder, new Map());
-  const rots = {}, hipPos = new Float32Array((n + 1) * 3);
+  const rots = {}, hipPos = new Float32Array(times.length * 3);
   const hipRest = layout.restWorld['hip'].clone();
-  for (let i = 0; i <= n; i++) {
+  for (let i = 0; i < times.length; i++) {
     const { world, q } = sourceWorldDeltas(ch, times[i], worldRest);
     // hips path: FuserRig translation track, referenced to the node's REST
     // translation — NOT to the track's first key. The track's Y is absolute
@@ -256,7 +300,7 @@ function bakeClipAtRate(ch, dur, variant, hz) {
         const local = variant === 'correct'
           ? pw.clone().invert().multiply(q[src])
           : q[src].clone();
-        (rots[bn] ??= new Float32Array((n + 1) * 4));
+        (rots[bn] ??= new Float32Array(times.length * 4));
         if (!Number.isFinite(local.x + local.y + local.z + local.w)) throw Error(`non-finite local at ${bn} t=${times[i]}`);
         local.toArray(rots[bn], i * 4);
       } else {
@@ -291,7 +335,11 @@ function bakeClipAtRate(ch, dur, variant, hz) {
 const MAX_KEY_STEP = 25; // degrees between consecutive banked keys
 export function bakeClip(ch, dur, variant = 'correct') {
   let baked = bakeClipAtRate(ch, dur, variant, BAKE_HZ);
-  for (let mult = 2; mult <= 4; mult *= 2) {
+  // fv-51: the cap is 8× the foundation rate (240 Hz) — the fv-50 §6
+  // convergence proof measured the mid-key deltas halving per doubling (O(h)),
+  // and the full-library bake needs the headroom (Swim measured 2.35°
+  // irregular / BaseCombo_Enemy_Hit01 0.264° grid at the 120 Hz cap).
+  for (let mult = 2; mult <= 8; mult *= 2) {
     const step = maxKeyStepDeg(baked);
     if (step <= MAX_KEY_STEP) break;
     baked = bakeClipAtRate(ch, dur, variant, BAKE_HZ * mult);
