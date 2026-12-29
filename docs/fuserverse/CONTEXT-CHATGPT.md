@@ -274,3 +274,25 @@ What the game actually loads and plays now, all committed on
   a per-figure bank/clip path through the retarget) and the in-game browser
   legs (fv-09's rendered leg, the RootT→motor consumption gate, deployment).
   The mixer still strips RootT XZ travel — that owner gate is untouched.
+
+## 11. Session #2 facts (2026-12-30, fv-53 + fv-08)
+
+- **The travel gate, delivered half-way on purpose**: the fuser layer now has
+  `consumeTravel(fn)` — the authored hip-path delta per frame, with the
+  measured class attached, from the bank-faithful track; the mixer's XZ strip
+  is untouched (differential-proven). Two data findings matter for the motor
+  wiring: Walk (and every cycle-local loop) carries net-zero per-loop travel —
+  the movement code owns forward travel at the pace; the constant-RootT family
+  produces EXACTLY zero deltas (structurally silent). The play.js/motor wiring
+  is one call but stays unwritten until the packed game boots (fv-22): a
+  contract file cannot be changed blind.
+- **The roster runtime is real**: a real Spider-Man Unlimited figure (Agent
+  Venom) plays the authentic state machine in Chromium through the whole
+  pipeline — v35 texture repair, the viewer's retarget engine per clip, the
+  foundation's crossfades and pace, 467 travel payloads — zero page errors.
+  What remains for the roster in the game is the wardrobe/person hook
+  (foundation UI) and the in-game boot (fv-22).
+- **Known environment quirk**: `test/free.test.mjs`'s heap-release assertion
+  fails in THIS recycled sandbox identically on clean `main` — allocator
+  behavior, not a regression (fails the same with the session's changes
+  stashed). It passed in the previous sandbox at 1453/1453.
