@@ -85,16 +85,29 @@ export function createFuserLayer({ asset, bones, look }) {
         loaderArgs.census = census
       }
       runtime.loader = new FuserClipLoader(loaderArgs)
-      // the bank's own hip rest — the rebase anchor for the body height
-      const bank = await runtime.loader._bankFor(cfg.bank)
+      // the bank's own hip rest — the rebase anchor for the body height. With
+      // a per-family bank map (fv-51) the anchor comes from the first family
+      // file (locomotion): every family bank carries the SAME skeleton, so
+      // the hip's rest local is identical in all of them.
+      const firstBankPath = typeof cfg.bank === 'string'
+        ? cfg.bank
+        : cfg.bank?.bankBase
+          ? cfg.bank.bankBase + 'locomotion.glb'
+          : cfg.bank?.locomotion ?? Object.values(cfg.bank ?? {})[0]
+      const bank = await runtime.loader._bankFor(firstBankPath)
       runtime.hipRestBank = bank.nodeRests?.hip ?? null
       runtime.ready = true
-      event('ready', { bank: cfg.bank, clips: bank.banks.size })
+      event('ready', {
+        bank: typeof cfg.bank === 'string' ? cfg.bank : `per-family map (${Object.keys(cfg.bank ?? {}).length} families)`,
+        clips: bank.banks.size,
+      })
+      return true
     } catch (e) {
       runtime.failed = true
       runtime.error = e.message
       event('load-error', { error: e.message })
       // explicit: the layer stays down; the player keeps playing procedurally
+      return false
     }
   })()
 

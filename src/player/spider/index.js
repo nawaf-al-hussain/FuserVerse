@@ -23,6 +23,7 @@ import {depth} from '../layers.js'
 import {aerial} from '../../render/aerial.js'
 import {normalizeBind} from '../bind-normalize.mjs'
 import {createFuserLayer} from './fuser-layer.js'
+import {fuserAutoLook} from './fuser-look.js'
 
 const u=value=>({value})
 const V=()=>new T.Vector3()
@@ -268,14 +269,17 @@ export function makeSpiderPlayer(asset,shared={},look={}){
   let spray
   // The FuserVerse layer (P1-02/03): authentic clips through the fuser loader
   // and state mapping, blended over this procedural pose by the same
-  // convention the asm2 bank established. It exists only when look.fuser
-  // configures a bank — without it the player is byte-for-byte the previous
-  // machine, and the procedural fallback stays the ground truth underneath.
-  const fuser=look?.fuser?createFuserLayer({asset,bones,look}):null
+  // convention the asm2 bank established. It exists only when a bank is
+  // configured — an explicit look.fuser wins; else the ?fuser query flag
+  // supplies the production bank (fv-52, default-off: without either the
+  // player is byte-for-byte the previous machine, and the procedural
+  // fallback stays the ground truth underneath).
+  const fuserConfig=look?.fuser??fuserAutoLook()
+  const fuser=fuserConfig?createFuserLayer({asset,bones,look:{fuser:fuserConfig}}):null
   const player={root,update,wear,feet,eyes,wrists,action:null,limits:null,
     wallContacts:wallContacts(table),cadence,pace:hold.pace,
     get outfit(){return null},
-    fuser:fuser?{probe:fuser.probe,dispose:()=>fuser.dispose(),playOnce:(n,f)=>fuser.playOnce(n,f),whenReady:fuser.init.then(()=>true,()=>false)}:null,
+    fuser:fuser?{probe:fuser.probe,dispose:()=>fuser.dispose(),playOnce:(n,f)=>fuser.playOnce(n,f),whenReady:fuser.init.then((ready)=>ready===true,()=>false)}:null,
     toggleDance:groove.toggle,playDance:groove.play,
     get danceName(){return groove.current},
     get dancing(){return groove.active},get travel(){return groove.travel},

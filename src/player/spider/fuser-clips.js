@@ -75,14 +75,16 @@ export function familyOf(clip, censusEntry) {
 }
 
 export class FuserClipLoader {
-  // sources: { bankPath } (native Node path), { rawPath } (QA path) or
-  // { bankReader } (async bankPath → parsed bank — the browser path).
-  // catalog/census are the prefetched catalog objects (the browser passes
-  // them); on Node, FuserClipLoader.fromDisk(...) reads the committed
+  // sources: { bankPath } (native Node path — a single bank GLB path OR a
+  // { family → bankPath } map, the fv-51 per-family bank set), { rawPath }
+  // (QA path) or { bankReader } (async bankPath → parsed bank — the browser
+  // path). catalog/census are the prefetched catalog objects (the browser
+  // passes them); on Node, FuserClipLoader.fromDisk(...) reads the committed
   // artifact paths for you. The index and cross-checks run either way.
   constructor({ bankPath = null, rawPath = null, catalog = null, census = null, io = null, bankReader = null } = {}) {
     if (!bankPath && !rawPath && !bankReader) throw new FuserClipError('loader needs a bankPath (native), rawPath (QA source) or bankReader (browser bank source)');
     if (!catalog || !census) throw new FuserClipError('loader needs prefetched catalog+census objects — use FuserClipLoader.fromDisk(...) on Node');
+    if (bankPath && typeof bankPath !== 'string' && typeof bankPath !== 'object') throw new FuserClipError('bankPath must be a path string or a { family → path } map');
     this.bankPath = bankPath;
     this.rawPath = rawPath;
     this.bankReader = bankReader;
@@ -90,6 +92,20 @@ export class FuserClipLoader {
     this.catalog = catalog;
     this.census = census;
     this._index();
+  }
+
+  // the bank path a family loads from: a single-bank config serves every
+  // family from the one file; a { bankBase } config names the per-family
+  // convention bankBase + family + '.glb' (the fv-51 bank set — deployable
+  // per-file, fetched per need); an explicit { family → path } map pins each
+  // family's file.
+  bankFor(family) {
+    if (!this.bankPath) throw new FuserClipError('no bankPath configured');
+    if (typeof this.bankPath === 'string') return this.bankPath;
+    if (typeof this.bankPath.bankBase === 'string') return this.bankPath.bankBase + family + '.glb';
+    const p = this.bankPath[family];
+    if (!p) throw new FuserClipError(`no bank file configured for family "${family}"`);
+    return p;
   }
 
   // the Node-side constructor: read the committed artifacts from disk
@@ -196,17 +212,20 @@ export class FuserClipLoader {
 
   // THREE.AnimationClip for one catalog clip on the NATIVE layout rig —
   // from the bank (tracks already retargeted, identity at rest + hip path).
+  // The bank file is the clip's FAMILY's file (bankFor): a single-bank
+  // config serves every family from one file, the fv-51 map config routes.
   async clip(name) {
     const elig = this.eligibility(name);
     if (!elig.eligible) throw new FuserClipError(`clip "${name}" is not player-eligible: ${elig.reason}`);
     if (this._clips.has(name)) return this._clips.get(name);
-    if (!this.bankPath && !this.bankReader) throw new FuserClipError('no bankPath/bankReader configured — the native-rig path requires a retarget bank');
-    const bank = await this._bankFor(this.bankPath ?? 'reader');
+    const family = this.byName.get(name)?.family;
+    const bankPath = this.bankReader && !this.bankPath ? 'reader' : this.bankFor(family);
+    const bank = await this._bankFor(bankPath);
     const key = this._bankClipName(name);
     const entry = bank.banks.get(key);
     if (!entry) {
       const avail = [...bank.banks.keys()].slice(0, 8).map((k) => k.replace(/^fv-/, '')).join(', ');
-      throw new FuserClipError(`bank "${this.bankPath}" has no clip "${name}" (available: ${avail}${bank.banks.size > 8 ? ' …' : ''})`);
+      throw new FuserClipError(`bank "${bankPath}" has no clip "${name}" (available: ${avail}${bank.banks.size > 8 ? ' …' : ''})`);
     }
     // missing-track detection: every channel node must be a known layout bone;
     // the clip must animate the hip (position) — the bank convention.
@@ -235,10 +254,11 @@ export class FuserClipLoader {
     const names = this.family(name);
     const out = new Map();
     const missing = [];
+    const bankPath = this.bankPath ? this.bankFor(name) : 'reader';
     for (const n of names) {
       if (!this.eligibility(n).eligible) continue;
       if (this.bankPath || this.bankReader) {
-        const bank = await this._bankFor(this.bankPath ?? 'reader');
+        const bank = await this._bankFor(bankPath);
         if (!bank.banks.has(this._bankClipName(n))) { missing.push(n); continue; }
       }
       out.set(n, await this.clip(n));
