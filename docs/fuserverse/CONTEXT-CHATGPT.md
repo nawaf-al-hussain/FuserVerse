@@ -239,3 +239,38 @@ re-enter chat.
 - **Foundation**: the Swingverse codebase this repo starts from.
 - **FuserVerse layer**: the fusion work on top (assets/, viewer/, spider
   extensions, docs/fuserverse/).
+
+## 10. Runtime stack facts (2026-12-30 session, fv-51/52 + fv-05/06/07)
+
+What the game actually loads and plays now, all committed on
+`task/runtime-assets` (merged to `main` at close-out):
+
+- **The production bank set** (`assets/banks/<family>.glb`, fv-51): 289/289
+  player-eligible clips baked onto the game's own rig layout — hip rotation
+  included (the fv-50 fixture writer dropped it), hip position
+  rest-referenced, authored rig-path keys pinned in the bake grid plus
+  chord refinement to 0.1 mm, adaptive cap 240 Hz. Per-family so a runtime
+  fetches only what a state needs (fv-49's winning strategy) and each file
+  stays servable — except `misc.glb` (45 MB) and `cinematic.glb` (20 MB),
+  which need the foundation's block-splitting at deploy (fv-21). The bake
+  lives in `scripts/fv51_bank_pack.mjs` (deterministic; re-runnable from
+  committed sources only); the fv-48 harness re-certified green on the six
+  reference clips with improved tolerances.
+- **The activation switch** (`?fuser`, fv-52): no flag — the player is
+  byte-for-byte the previous machine; `?fuser` — the bank set loads per
+  family through the same fuser layer the fixture proved. Explicit
+  `look.fuser` always wins. `whenReady` now reports truthfully (the fv-50
+  init swallowed its own errors — found by the new test, fixed).
+- **The SMU roster runtime** (fv-05/06/07): the viewer's v31 retarget engine
+  verbatim in `src/player/spider/smu-retarget.js` (drift tripwire vs the
+  viewer source in the test), the offline rest-pose precompute
+  (`assets/verify/smu_restposes.json` — 100/100 rigs, full core role set on
+  every rig), the v35 texture repair (`smu-textures.js`), and the rig cache
+  (`smu-cache.js`: LRU-unpinned eviction, caller-measured byte costs,
+  pin protection, explicit freed counts). The node leg of the 100-rig smoke
+  is green: mean 40.5 tracks bound per rig, weakest 31 (Spider-Gwen — the
+  viewer's own number).
+- **What this unblocks next**: fv-08 (roster UI — the selection point passes
+  a per-figure bank/clip path through the retarget) and the in-game browser
+  legs (fv-09's rendered leg, the RootT→motor consumption gate, deployment).
+  The mixer still strips RootT XZ travel — that owner gate is untouched.
