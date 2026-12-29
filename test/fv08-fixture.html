@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- fv-08 — the roster fixture: the REAL pipeline in a real browser.
+     The real Agent Venom package (DAE + textures through the v35 resolver),
+     the real canonical GLB, the precomputed source rest, the viewer-proven
+     retarget engine, the state machine on the foreign rig. Self-drives the
+     scenario and records window.__fv08_evidence; the driver asserts it. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>fv-08 roster fixture</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/node_modules/three/build/three.module.js",
+    "three/addons/": "/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body style="margin:0;background:#101827">
+<div id="stage"></div>
+<div id="log">booting…</div>
+<script type="module">
+import * as T from 'three'
+import { loadRoster, loadModel } from '/src/player/spider/smu-roster.js'
+import { CanonicalClipSource } from '/src/player/spider/smu-clips.js'
+import { createSmuPlayer } from '/src/player/spider/smu-player.js'
+import { hydrateRest } from '/src/player/spider/smu-retarget.js'
+
+const log = (line) => { const el = document.getElementById('log'); el.textContent += '\n' + line }
+const evidence = window.__fv08_evidence = {
+  phases: [],
+  clipsPlayed: new Set(),
+  travelPayloads: 0,
+  lastTravel: null,
+  oneShotComplete: false,
+  texStats: null,
+  forearmMoved: 0,
+  renderOk: false,
+  errors: [],
+}
+window.addEventListener('error', (e) => evidence.errors.push(String(e.message ?? e)))
+
+// render setup: the real figure under a light, a camera to see it
+const renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+renderer.setSize(560, 480)
+document.getElementById('stage').appendChild(renderer.domElement)
+const scene = new T.Scene()
+scene.background = new T.Color(0x101827)
+const camera = new T.PerspectiveCamera(40, 560 / 480, 0.1, 100)
+const key = new T.DirectionalLight(0xffffff, 2.2); key.position.set(2, 4, 3)
+scene.add(key, new T.AmbientLight(0xffffff, 0.7))
+
+const log2 = (s) => log(s)
+try {
+  log2('loading roster…')
+  const roster = await loadRoster('/assets/smu.json')
+  const entry = roster.models.find((m) => /Agent Venom/i.test(m.name))
+  log2('loading figure: ' + entry.name + ' (' + entry.dae + ')')
+  const figure = await loadModel(entry)
+  evidence.texStats = figure.texStats
+  log2(`figure ok — ${figure.texStats.fixed} tex ok, ${figure.texStats.broken} repaired · rest ${figure.rest.size} nodes · height ${figure.height.toFixed(2)}`)
+
+  // the figure into the render scene, framed like the viewer (1.7u box)
+  const bb = new T.Box3().setFromObject(figure.scene)
+  const size = bb.getSize(new T.Vector3()), center = bb.getCenter(new T.Vector3())
+  const sc = 1.7 / Math.max(size.x, size.y, size.z, 1e-9)
+  const holder = new T.Group()
+  figure.scene.scale.multiplyScalar(sc)
+  figure.scene.position.set(-center.x * sc, -bb.min.y * sc, -center.z * sc)
+  holder.add(figure.scene)
+  scene.add(holder)
+  camera.position.set(0, 1.15, 3.2); camera.lookAt(0, 0.85, 0)
+
+  log2('canonical clips…')
+  const source = await CanonicalClipSource.fromUrl()
+  log2(`canonical: ${source.size} clips`)
+  const pre = await (await fetch('/assets/verify/smu_restposes.json')).json()
+  const srcInfo = { rest: hydrateRest(pre.source.rest), height: pre.source.height }
+  const preModel = pre.models.find((m) => m.name === entry.name)
+
+  const player = createSmuPlayer({
+    scene: figure.scene, rest: figure.rest, height: figure.height,
+    label: entry.name, srcInfo, clipSource: source,
+  })
+  window.__fv08_player = player
+  player.consumeTravel((p) => { evidence.travelPayloads++; evidence.lastTravel = p })
+  // roles are xNorm'd names; the scene keeps the package's original casing
+  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
+  let forearm = null
+  figure.scene.traverse((o) => { if (!forearm && o.name && norm(o.name) === (preModel?.roles?.['l_forearm'] ?? 'clown001larm2')) forearm = o })
+  if (!forearm) throw new Error('no forearm node for the motion proof')
+  const restQ = forearm.quaternion.clone()
+
+  const dt = 1 / 60
+  let t = 0
+  const ground = (v) => ({ mode: 'ground', velocity: new T.Vector3(0, 0, v), move: null, moveAge: 0, age: 0 })
+  const air = () => ({ mode: 'air', velocity: new T.Vector3(0, -2, 0), move: null, moveAge: 0, age: 0 })
+  const phase = async (frames, speed, action, name) => {
+    for (let i = 0; i < frames; i++) {
+      t += dt
+      player.update(t, dt, speed, false, action)
+      if (player.probe.clip) evidence.clipsPlayed.add(player.probe.clip)
+      await new Promise((r) => setTimeout(r, 0))
+    }
+    renderer.render(scene, camera)
+    evidence.phases.push({ phase: name, state: player.probe.state, clip: player.probe.clip, weight: player.probe.weight })
+    log2(`${name}: state=${player.probe.state} clip=${player.probe.clip} w=${player.probe.weight}`)
+  }
+  await phase(70, 0, ground(0), 'idle')
+  await phase(120, 2, ground(2), 'walk')
+  await phase(120, 6, ground(6), 'run')
+  await phase(120, 0, air(), 'fall')
+
+  const played = await player.playOnce('CombatRun')
+  if (played) evidence.clipsPlayed.add('CombatRun')
+  log2('CombatRun one-shot: ' + played)
+  for (let i = 0; i < 240; i++) {
+    t += dt
+    player.update(t, dt, 0, false, null)
+    if (player.probe.events.some((e) => e.kind === 'one-shot-complete')) { evidence.oneShotComplete = true; break }
+    await new Promise((r) => setTimeout(r, 0))
+  }
+  evidence.renderOk = !!renderer.getContext()
+  evidence.phases.push({ phase: 'one-shot', clip: 'CombatRun', complete: evidence.oneShotComplete })
+  renderer.render(scene, camera)
+  evidence.forearmMoved = restQ.angleTo(forearm.quaternion)
+  evidence.clipsPlayed = [...evidence.clipsPlayed]
+  evidence.fallbacks = player.probe.fallbacks
+  evidence.errors = evidence.errors
+  log2('SCENARIO COMPLETE')
+  window.__fv08_done = true
+} catch (e) {
+  evidence.errors.push('scenario: ' + (e?.stack ?? String(e)))
+  log2('SCENARIO ERROR: ' + (e?.message ?? e))
+  window.__fv08_done = true
+  window.__fv08_failed = true
+}
+</script>
+</body>
+</html>
