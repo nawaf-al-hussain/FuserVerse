@@ -279,7 +279,7 @@ export function makeSpiderPlayer(asset,shared={},look={}){
   const player={root,update,wear,feet,eyes,wrists,action:null,limits:null,
     wallContacts:wallContacts(table),cadence,pace:hold.pace,
     get outfit(){return null},
-    fuser:fuser?{probe:fuser.probe,dispose:()=>fuser.dispose(),playOnce:(n,f)=>fuser.playOnce(n,f),whenReady:fuser.init.then((ready)=>ready===true,()=>false)}:null,
+    fuser:fuser?{probe:fuser.probe,dispose:()=>fuser.dispose(),playOnce:(n,f)=>fuser.playOnce(n,f),consumeTravel:fn=>fuser.consumeTravel(fn),whenReady:fuser.init.then((ready)=>ready===true,()=>false)}:null,
     toggleDance:groove.toggle,playDance:groove.play,
     get danceName(){return groove.current},
     get dancing(){return groove.active},get travel(){return groove.travel},

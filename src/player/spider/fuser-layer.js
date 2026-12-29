@@ -65,7 +65,10 @@ export function createFuserLayer({ asset, bones, look }) {
     loading: new Map(),       // family -> in-flight promise
     failed: false, error: null,
     events: [],               // bounded ring, newest last
-    travelConsumed: false,    // stays false until the owner gate opens
+    travelConsumed: false,    // true only while a registered consumer is fed
+    travelConsumer: null,     // fv-53: the RootT consumer (none → XZ stripped, unconsumed)
+    travelTrack: null,        // the ACTIVE clip's bank-faithful hip track + interpolant
+    lastTravel: null,         // the last delta handed to the consumer
     shotDone: false,          // the current one-shot completed
     drivenFor: new Map(),     // clip name -> [{bone, pos}] blend set
     hipRestBank: null,        // the bank's own hip rest, from the bank GLB
@@ -205,6 +208,11 @@ export function createFuserLayer({ asset, bones, look }) {
         action = mixer.clipAction(rigClip)
         runtime.actions.set(clipName, action)
         runtime.drivenFor.set(clipName, drivenFor(rigClip))
+        // fv-53: the travel consumer reads the AUTHORED path from the
+        // bank-faithful track (the loader's cache — never the stripped mixer
+        // track), through the track's own interpolant
+        const hip = clip.tracks.find((tr) => tr.name === 'hip.position')
+        runtime.travelTrack = hip ? { interp: hip.createInterpolant(), dur: clip.duration } : null
       } catch (e) {
         if (runtime.disposed) return false
         if (!(e instanceof FuserClipError)) throw e
@@ -319,6 +327,38 @@ export function createFuserLayer({ asset, bones, look }) {
     // let the mixer write its pose, then blend by the eased weight
     const rest = driven.map((d) => d.pos ? d.bone.position.clone() : d.bone.quaternion.clone())
     mixer.update(dt)
+    // fv-53: the authored travel, handed over ONLY while a consumer is
+    // registered. Delta over the frame from the bank-faithful hip track; a
+    // loop wrap (t0 > t) contributes nothing — the game's own loop convention
+    // snaps the root back. The mixer's XZ strip is untouched: the consumer
+    // carries the travel to the motor, the figure never moves itself.
+    if (runtime.travelConsumer && runtime.travelTrack && runtime.clip) {
+      const a = runtime.actions.get(runtime.clip)
+      if (a && a.isRunning()) {
+        const t = a.time
+        const t0 = Math.max(0, t - dt)
+        if (t >= t0) {
+          // Interpolant.evaluate(t) returns a SHARED internal buffer and takes
+          // no destination argument — copy the first evaluation before the
+          // second overwrites it (the probe measured exactly that: every
+          // delta 0)
+          const p0 = runtime.travelTrack.interp.evaluate(t0)
+          const prev = [p0[0], p0[1], p0[2]]
+          const now = runtime.travelTrack.interp.evaluate(t)
+          const delta = { dx: now[0] - prev[0], dy: now[1] - prev[1], dz: now[2] - prev[2], t }
+          const elig = runtime.loader?.eligibility(runtime.clip)
+          const payload = {
+            clip: runtime.clip, state: runtime.state, direct: runtime.direct,
+            cls: elig?.clip?.measuredClass ?? null, ...delta,
+          }
+          runtime.lastTravel = payload
+          if (Math.abs(payload.dx) + Math.abs(payload.dy) + Math.abs(payload.dz) > 0) {
+            runtime.travelConsumed = true
+            runtime.travelConsumer(payload)
+          }
+        }
+      }
+    }
     // one-shot completion: LoopOnce actions finish on their own; report it
     const a = runtime.actions.get(runtime.clip)
     if (a && !runtime.loop && !a.isRunning() && a.time >= (a.getClip().duration - 1e-4) && !runtime.shotDone) {
@@ -360,6 +400,7 @@ export function createFuserLayer({ asset, bones, look }) {
     get fallbacks() { return runtime.events.filter((e) => e.kind === 'fallback').length },
     get events() { return runtime.events },
     get travelConsumed() { return runtime.travelConsumed },
+    get lastTravel() { return runtime.lastTravel },
     config: { bank: cfg.bank },
   }
 
@@ -381,5 +422,24 @@ export function createFuserLayer({ asset, bones, look }) {
     return n
   }
 
-  return { update, targetOf, probe, dispose, init, playOnce }
+  // ---------- fv-53: the RootT travel consumer ----------
+  // Registers (or clears, with null) the consumer of the clip's authored root
+  // travel. While one is registered, every frame the layer computes the
+  // AUTHORED hip path's delta over the frame (bank-frame XZ + Y, from the
+  // bank-faithful track — the mixer's own strip is untouched) and hands it to
+  // the consumer with the clip's class and the state row's travel authority;
+  // travelConsumed is true exactly while deltas are being handed over. The
+  // consumer decides what reaches the motor: the GAMEPLAY-SPEC rule stands —
+  // RootT paths feed the motor, they never move the figure directly; travel
+  // is consumed ONLY for clips whose authored data moves (the constant-RootT
+  // family stays movement-code-driven), so the payload carries the class and
+  // the row's travel authority for the consumer to gate on. No consumer →
+  // exactly the shipped machine: XZ stripped, travelConsumed false.
+  function consumeTravel(fn) {
+    runtime.travelConsumer = fn || null
+    if (!fn) runtime.travelConsumed = false
+    return () => { runtime.travelConsumer = null; runtime.travelConsumed = false }
+  }
+
+  return { update, targetOf, probe, dispose, init, playOnce, consumeTravel }
 }
