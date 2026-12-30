@@ -2823,3 +2823,41 @@ re-landed from the persisted session report
 (`download/FUSERVERSE-CORRECTIVE-SESSION-REPORT.md`, base and final SHAs
 recorded there) — same content and intent, new commit SHAs.
 
+
+---
+
+## fv-22 unblock progress — 2026-12-31 (pack green, game boots, gap narrowed)
+
+The owner delivered the licensed inputs zip (sha256-verified 226/226, manifest
+honest — see FUSERVERSE-PACK-INPUTS.zip / MANIFEST.md):
+
+- `out/scans/Carla.glb` materialized at the path pack.mjs reads — **`npm run
+  pack` now completes green** (sundown 421 KiB, east 357 KiB, flight 942 KiB,
+  Scene 3151 KiB → out/pack.bin 3,226,451 bytes). The recorded fv-22 blocker
+  ("blocked at npm run pack") is CLEARED.
+- `npm run sound` green (ffmpeg libmp3lame); `vite build --mode test` green
+  after the externalized-stub fix (fuser-clips.js/smu-clips.js: opaque
+  node-only specifiers — @gltf-transform/core's dist imports node:fs and the
+  stub broke the release accounting).
+- **The game boots in Chromium** (test/browser.mjs --local): menu, city,
+  audio, HUD all live. One visit assertion remains (the scalp chunk's release
+  accounting) — the designed consequence of the missing cast sources below,
+  not a new defect.
+- Node suite 1460/1460; fv-50 and fv-08 browser fixtures re-run green after
+  the bundler fix.
+
+The remaining fv-22 gaps, precisely scoped:
+
+1. **`out/scans/spiderman/`** — the Spider Biped archive spider-native.mjs
+   consumes (builds out/people/spider.bin — the player's own pack). Owner-lost
+   per the manifest's gap note; every sandbox so far.
+2. **`out/scans/people/*.glb`** — the city cast scans pack.mjs stages
+   (kai/tam/nia and the rest; line 74). The input zip carried only Carla —
+   the cast scans were not part of the recorded blocker list but ARE part of
+   the build.
+3. **The environment paths**: this sandbox mounts /home/z/my-project
+   READ-ONLY (the other session's project), so gwen/ghost/iron's legacy
+   absolute source paths and the SU drop's SU_SOURCE path cannot be satisfied
+   by symlink/copy here — they need either an env-override patch to the five
+   native scripts (foundation edit, documented) or the chain run on a machine
+   where those paths exist (unblock path 1 of the first-deploy record).
