@@ -40,7 +40,18 @@ import * as T3 from 'three'
 let _node = null
 async function node() {
   if (!_node) {
-    const [fsMod, gltfMod] = await Promise.all([import('node:fs'), import('@gltf-transform/core')])
+    // both specifiers are built at runtime so the browser bundler cannot see
+    // them: a statically-analyzable 'node:fs' — and even '@gltf-transform/core'
+    // itself, whose dist imports node:fs/node:path for its NodeIO — makes vite
+    // emit a __vite-browser-external stub (the foundation's release check
+    // counts every emitted file — the stub broke that accounting). These
+    // imports only ever RUN on the node paths.
+    const nodeFs = 'node:' + 'fs'
+    const gltfCore = '@gltf-transform' + '/core'
+    const [fsMod, gltfMod] = await Promise.all([
+      import(/* @vite-ignore */ nodeFs),
+      import(/* @vite-ignore */ gltfCore),
+    ])
     _node = { fs: fsMod.default ?? fsMod, NodeIO: gltfMod.NodeIO }
   }
   return _node

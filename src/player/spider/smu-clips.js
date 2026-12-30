@@ -32,9 +32,16 @@ export class CanonicalClipSource {
 
   // node: the committed files, textures stripped for the parse
   static async fromDisk({ canonicalPath = 'assets/spiderman-animations.glb', catalogPath = 'assets/data.json', censusPath = 'assets/verify/fv47_census.json' } = {}) {
-    const { NodeIO } = await import('@gltf-transform/core')
+    // opaque specifiers — see fuser-clips.js's node(): @gltf-transform/core's
+    // dist imports node:fs/node:path, so a bundler-visible reference drags a
+    // __vite-browser-external stub into the browser build
+    const gltfCore = '@gltf-transform' + '/core'
+    const { NodeIO } = await import(/* @vite-ignore */ gltfCore)
     const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js')
-    const fs = await import('node:fs')
+    // same stub-avoidance as fuser-clips.js's node(): the specifier is built
+    // at runtime so the browser bundler never sees a 'node:' literal
+    const nodeFs = 'node:' + 'fs'
+    const fs = await import(/* @vite-ignore */ nodeFs)
     const loader = new FuserClipLoader({ rawPath: canonicalPath, catalog: JSON.parse(fs.readFileSync(catalogPath, 'utf8')), census: JSON.parse(fs.readFileSync(censusPath, 'utf8')) })
     const io = new NodeIO()
     const doc = await io.read(canonicalPath)
