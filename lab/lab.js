@@ -170,7 +170,10 @@ let traversalSpeed = 1.0
 let traversalNorm = 0.0
 function updateTraversalSpeed(dt, { swingFloat = 0, sprinting = false, grounded = true }) {
   if (mechSt.phase === 'swing') {
-    let add = Math.max(-0.5, Math.min(1, swingFloat) - 0.5)
+    // the game reads Animator GetFloat("Swing") — the swing parameter rides
+    // the swing progress (rev 0→1); staged mapping until the parameter curves
+    // are extracted from the restored bundles
+    let add = Math.max(-0.5, Math.min(1, mech.rev) - 0.5)
     traversalSpeed += dt * add
   } else if (mechSt.phase === 'falling' || mechSt.phase === 'end') {
     traversalSpeed += dt * -0.75
@@ -310,7 +313,7 @@ function endSwing(fullEnd) {
   mechSt.cooldownUntil = performance.now() / 1000 + K.endCdAny
   const camF = new T.Vector3(); camera.getWorldDirection(camF)
   const rootF = new T.Vector3(Math.sin(mechSt.rigYaw), 0, Math.cos(mechSt.rigYaw))
-  const impulse = swing.finalForce(camF, rootF, mechSt.lastBackTangent || new T.Vector3(0, 0, -1), mech.speed || 2)
+  const impulse = swing.finalForce(camF, rootF, mechSt.lastBackTangent || new T.Vector3(0, 0, -1), Math.max(0, Math.min(1, mech.swingFloat)) * 7 + 3)
   mechSt.vel.copy(impulse); mechSt.vy = impulse.y
   playClip(endName, { loop: false })
   mechSt.phase = 'end'; endPlayTime = 0
@@ -367,6 +370,11 @@ function mechFrame(dt) {
     }
     case 'swing': {
       if (!mech.on) break
+      // the game's own speed property (FuserController.Velocity, decompiled):
+      // Swinging state → speed = clamp01(GetFloat("Swing")) × 7 + 3 — the
+      // swing's speed range [3, 10] matches the traversal cap exactly. The
+      // hand-chase speed stays the mechanic's internal measure.
+      const charSpeed = Math.max(0, Math.min(1, mech.swingFloat)) * 7 + 3
       const hand = gripHandWorld(mech.grip)
       mech.speed = mech.prevHand.distanceTo(hand) / Math.max(dt, 1e-4)
       mechSt.peakSpeed = Math.max(mechSt.peakSpeed, mech.speed)
@@ -440,7 +448,7 @@ function drawWeb() {
 const skEl = document.getElementById('skate')
 const HUD = () => hudEl.innerHTML =
   `phase <b>${mechSt.phase}</b> · clip <b>${mechSt.styleName ?? (mechSt.phase === 'ground' ? groundGait : '—')}</b> · ` +
-  `speed <b>${mech.speed.toFixed(1)}</b> m/s · swingFloat <b>${mech.swingFloat.toFixed(2)}</b> · rev <b>${mech.rev.toFixed(2)}</b><br>` +
+  `speed <b>${(Math.max(0, Math.min(1, mech.swingFloat)) * 7 + 3).toFixed(1)}</b> m/s · swingFloat <b>${mech.swingFloat.toFixed(2)}</b> · rev <b>${mech.rev.toFixed(2)}</b><br>` +
   `position <b>${mechSt.root.x.toFixed(0)}, ${mechSt.root.y.toFixed(1)}, ${mechSt.root.z.toFixed(0)}</b> · ` +
   `peak <b>${mechSt.peakSpeed.toFixed(1)}</b> m/s · traversal <b>${traversalSpeed.toFixed(1)}</b>` +
   ` · <span class="note">WASD steer/run · Space attach/release</span>`
