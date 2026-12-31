@@ -190,16 +190,29 @@ function playClip(name, { loop = true, fade = 0.2 } = {}) {
 
 // ---------- input ----------
 const keysDown = {}
+let webHeld = false
+let releaseRequested = false
+let jumpQueued = false
 addEventListener('keydown', (e) => {
   keysDown[e.code] = true
   if (e.code === 'Space') {
     e.preventDefault()
-    if (mechSt.phase === 'swing') releaseRequested = true
-    else mechSt.search = 1
+    if (!webHeld) {
+      webHeld = true
+      if (mechSt.phase === 'swing') return            // already on the web
+      jumpQueued = false
+      mechSt.search = 0.99                            // attach now: the search completes this frame
+    }
+  }
+  if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight') && mechSt.phase === 'ground') jumpQueued = true
+})
+addEventListener('keyup', (e) => {
+  keysDown[e.code] = false
+  if (e.code === 'Space') {
+    webHeld = false
+    if (mechSt.phase === 'swing') releaseRequested = true   // let go — the game's release
   }
 })
-addEventListener('keyup', (e) => { keysDown[e.code] = false })
-let releaseRequested = false
 function readInput() {
   const f = (keysDown['KeyW'] || keysDown['ArrowUp'] ? 1 : 0) - (keysDown['KeyS'] || keysDown['ArrowDown'] ? 1 : 0)
   const s = (keysDown['KeyD'] || keysDown['ArrowRight'] ? 1 : 0) - (keysDown['KeyA'] || keysDown['ArrowLeft'] ? 1 : 0)
@@ -299,6 +312,15 @@ function mechFrame(dt) {
   switch (mechSt.phase) {
     case 'ground': {
       const v = CAL_GROUND[groundGait] ?? 4.5
+      if (jumpQueued) {                                 // the jump: launch airborne
+        jumpQueued = false
+        mechSt.vel.y = 9.0                              // the fall integrator's field
+        mechSt.vy = 9.0
+        mechSt.phase = 'falling'
+        mechSt.airTime = 0
+        if (hasClip('Jump_High')) playClip('Jump_High', { loop: false, fade: 0.15 })
+        break
+      }
       if (inp.mag > 0) {
         mechSt.root.x += inp.dir.x * v * dt
         mechSt.root.z += inp.dir.z * v * dt
@@ -309,7 +331,12 @@ function mechFrame(dt) {
         playClip('Idle', { loop: true, fade: 0.25 })
       }
       mechSt.vy = 0
-      if (mechSt.search >= 1) { mechSt.search = 0; doAttach() }
+      // the web attaches ONLY while the player holds the button (fv-60's fix:
+      // nothing auto-plays in the sandbox)
+      if (webHeld && now >= mechSt.cooldownUntil) {
+        mechSt.search += K.searchInc
+        if (mechSt.search >= 1) { mechSt.search = 0; doAttach() }
+      }
       break
     }
     case 'swing': {
@@ -334,7 +361,7 @@ function mechFrame(dt) {
       const thresh = K.skillBase + K.skillK * skill01
       if (!mech.fullEnd && mech.rev >= thresh) { mech.fullEnd = 1; mech.graceEnd = now + K.graceCooldown }
       if (mech.fullEnd && now >= mech.graceEnd) endSwing(true)
-      else if (releaseRequested) { releaseRequested = false; endSwing(false) }
+      else if (releaseRequested || !webHeld) { releaseRequested = false; endSwing(false) }
       break
     }
     case 'end':
@@ -348,7 +375,13 @@ function mechFrame(dt) {
         if (hasClip('Fall_Loop')) playClip('Fall_Loop', { loop: true })
       }
       if (mechSt.root.y <= 0.9) { mechSt.root.y = 0.9; land(); break }
-      if (now >= mechSt.cooldownUntil) {
+      // the air steering: the decompile's air control nudges the velocity toward the input
+      if (inp.mag > 0) {
+        mechSt.vel.x += (inp.dir.x * 14 - mechSt.vel.x) * Math.min(1, dt * 2.2)
+        mechSt.vel.z += (inp.dir.z * 14 - mechSt.vel.z) * Math.min(1, dt * 2.2)
+      }
+      // the web attaches ONLY while the player holds the button
+      if (webHeld && now >= mechSt.cooldownUntil) {
         mechSt.search += K.searchInc
         if (mechSt.search >= 1) { mechSt.search = 0; doAttach() }
       }

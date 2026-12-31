@@ -3029,3 +3029,26 @@ meshes per suit — the classic red/blue is a suit-swap asset), the same
 playback. The animation "brokenness" the owner saw was the prop tangle +
 the placement mismatch — both fixed; the playback now matches the proven
 viewer frame-for-frame.
+
+## fv-60 deploy — the PLAYABLE sandbox — 2026-12-31
+
+**Version `797d00ed-4f48-4558-9d76-9d69fce362d0`** · the lab:
+**https://fuserverse.ghostcity-mp.workers.dev/lab/lab**
+
+The auto-play removed: the sandbox is fully INPUT-DRIVEN, verified in
+Chromium against the live deployment:
+
+- no input → the game waits (nothing auto-plays — the phase holds at ground);
+- **hold Space → the web attaches** (the search completes on the hold), the
+  swing runs with the decompile steering (WASD), the auto-chain continues
+  while the button is held (the decompile's held-button flow);
+- **release Space → let go** (the FinalForce release, the ballistic fall, the
+  air steering nudges the velocity toward the input);
+- landing → the ground run (the calibrated gaits);
+- **Shift → the jump** (verified by the in-page dispatch: the ~600 ms flight);
+- the mouse-drag camera look is the next input piece (the orbit exists in
+  the viewer's precedent).
+
+The correction note: a branch-desync (the input edits briefly applied to the
+pre-parity base and deployed as 05d2b37b) was caught and re-landed on the
+parity base within the session — the deployed version supersedes it.
