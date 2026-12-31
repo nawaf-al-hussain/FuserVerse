@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite'
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, copyFileSync, statSync} from 'node:fs'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import sharp from 'sharp'
@@ -276,7 +276,16 @@ export default defineConfig(({command,mode})=>{
         `<title>${escape(site.title)}</title>\n${head(version)}`),
       async writeBundle({dir:out}){
         writeFileSync(out+'/share.jpg',card)
-        writeFileSync(out+'/index.html',bootstrap(readFileSync(out+'/index.html','utf8'),version))
+        let html=bootstrap(readFileSync(out+'/index.html','utf8'),version)
+        // fv-22: the Cloudflare Web Analytics beacon ships only in the edge
+        // build (the RUM site the deploy registered; manual install — the
+        // account-owned token cannot set auto_install). Local and test
+        // builds stay clean: the collector's CORS rejection on localhost is
+        // a console error the foundation suite collects.
+        const beacon='<script defer src="https://static.cloudflareinsights.com/beacon.min.js' +
+          '" data-cf-beacon=\'{"token":"37760baf53454bc286932cad04bfe195"}\'></script>'
+        if(target==='edge')html=html.replace('</body>',beacon+'</body>')
+        writeFileSync(out+'/index.html',html)
         await icons(out)
       }
     },{
@@ -292,6 +301,24 @@ export default defineConfig(({command,mode})=>{
         for(const [pack,parts] of blocks)for(const {url,offset,length} of parts){
           writeFileSync(out+'/'+url,pack.subarray(offset,offset+length))
         }
+      }
+    },{
+      // fv-21: the FuserVerse retarget banks (assets/banks/<family>.glb) ride
+      // the edge deployment, so the ?fuser activation fetches them from the
+      // site itself. Per-family files stay under the asset host's per-file
+      // cap — except misc.glb (45 MB), which stays off and is recorded in
+      // TASKS.md (its clips serve only the playOnce surface).
+      name:'fuser-banks',
+      writeBundle({dir:out}){
+        const src='assets/banks',dst=out+'/banks'
+        if(target!=='edge'&&target!=='test')return
+        if(existsSync(src)){
+          mkdirSync(dst,{recursive:true})
+          for(const f of readdirSync(src))if(f.endsWith('.glb')&&statSync(src+'/'+f).size<=25*1024*1024)copyFileSync(src+'/'+f,dst+'/'+f)
+        }
+        // the fuser layer's catalog + census, at the URLs fuser-look fetches
+        for(const pair of [['assets/data.json',out+'/data.json'],['assets/verify/fv47_census.json',out+'/fv47-census.json']])
+          if(existsSync(pair[0]))copyFileSync(pair[0],pair[1])
       }
     },{
       // Deployed, the asset host sends the files by itself, with the headers

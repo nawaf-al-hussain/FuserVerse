@@ -87,6 +87,26 @@ export function play(ctx,asset,first){
   const motor=createMotor(ctx)
   ctx.actor=actor
   ctx.action=motor.action
+  // fv-53 (owner-directed): RootT consumption — the gate's wiring half. Only
+  // a player carrying the fuser layer consumes travel (?fuser — fv-52): the
+  // layer's payload is the AUTHORED hip-path delta per frame, in the rig
+  // frame's axes (forward +Z at yaw 0 — measured from rig-layout's own ball
+  // offset and the fv-50 congruence proof; see test/fv53-travel.test.mjs),
+  // the mixer's XZ strip holds, and the motor owns the position: the delta
+  // rotates by the motor's yaw and feeds motor.position, XZ only (the
+  // authored body height rides the mixer's bounce convention; the vertical
+  // swing-arc riding is fv-13's motor-mode work). No fuser layer — for every
+  // player and every page without ?fuser — this is exactly the previous
+  // machine.
+  let fuserTravel=null,fuserFed=0
+  const wireFuserTravel=player=>player.fuser?.consumeTravel(p=>{fuserTravel={dx:p.dx,dz:p.dz};fuserFed++})
+  wireFuserTravel(actor)
+  // The fv-53 in-game probe (?fuser&fuserprobe): the same read-only surface
+  // the native player mounts under ?nativeprobe — the live player's fuser
+  // probe, the motor, and how many authored-travel deltas the wiring fed,
+  // for the deploy verification.
+  if(typeof location!=='undefined'&&location.search.includes('fuserprobe'))
+    window.__fv={get player(){return actor},get motor(){return motor},get fed(){return fuserFed}}
   const lens=createLens(camera,motor,ctx)
   const fiber=createFiber(ctx)
   // The pose drivers aim the free run: the view yaw to steer by, and the
@@ -146,6 +166,12 @@ export function play(ctx,asset,first){
     motor.limits.gather(p)
     actor.limits=motor.limits
     actor.update(t,first?0:beat,motor.runSpeed,first,motor.action)
+    if(fuserTravel){
+      const sn=Math.sin(motor.yaw),cs=Math.cos(motor.yaw)
+      motor.position.x+=fuserTravel.dx*cs+fuserTravel.dz*sn
+      motor.position.z+=-fuserTravel.dx*sn+fuserTravel.dz*cs
+      fuserTravel=null
+    }
     if(!first&&Math.abs(p.y)<3.1&&actor.feet.contact)
       ctx.footfall?.(actor.feet,Math.min(1.,.3+motor.runSpeed*.113),t)
     fiber.step(t,first?0:beat,motor,actor,camera)
@@ -160,6 +186,7 @@ export function play(ctx,asset,first){
     twilight=+state.night
     routes.reset()
     motor.reset(position,heading,start)
+    fuserTravel=null
     actor.root.position.copy(motor.position).add(standoff(motor.position,motor.action,0))
     lens.reset(view)
     fiber.reset()
@@ -236,6 +263,7 @@ export function play(ctx,asset,first){
     scene.remove(actor.root)
     scene.add(next.root)
     actor=ctx.actor=next
+    wireFuserTravel(actor)
     playing=id
     // The offline capture build measures whoever plays.
     if(typeof __CAPTURE__!=='undefined'&&__CAPTURE__)globalThis.rook=next

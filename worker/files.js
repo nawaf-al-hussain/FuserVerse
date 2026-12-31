@@ -18,7 +18,11 @@ export const fixed={
   '/icon-192.png':['/icon-192.png','image/png',day],
   '/icon-512.png':['/icon-512.png','image/png',day],
   '/manifest.webmanifest':['/manifest.webmanifest','application/manifest+json',day],
-  '/share.jpg':['/share.jpg','image/jpeg','public,max-age=2592000']
+  '/share.jpg':['/share.jpg','image/jpeg','public,max-age=2592000'],
+  // fv-21: the fuser layer's catalog + census, read afresh (they version
+  // with the data they cross-check).
+  '/data.json':['/data.json','application/json','no-cache'],
+  '/fv47-census.json':['/fv47-census.json','application/json','no-cache']
 }
 // What the build writes under /assets/, by extension, with the type each is
 // sent as: scripts, styles, fonts, music and the people's faces. Nothing
@@ -42,6 +46,11 @@ export const guarded={
 export function fileOf(path){
   const kind=/^\/assets\/[\w-]+\.(\w+)$/.exec(path)?.[1]
   if(Object.hasOwn(assetTypes,kind??''))return {source:path,type:assetTypes[kind],cache:kept}
+  // fv-21: the FuserVerse retarget banks (assets/banks/<family>.glb), content-
+  // named and immutable. misc.glb stays off the deployment (45 MB > the
+  // per-file asset cap) — recorded in TASKS.md; its clips are reachable only
+  // through the playOnce surface, never the state rows.
+  if(/^\/banks\/[a-z]+\.glb$/.test(path))return {source:path,type:'model/gltf-binary',cache:kept}
   if(/^\/island\/[\w-]+\.bin$/.test(path))return {source:path,type:'application/octet-stream',cache:kept}
   if(islandFiles.has(path))return {source:path,type:'application/json',cache:'no-cache'}
   if(Object.hasOwn(fixed,path)){
@@ -60,6 +69,7 @@ export function direct(){
   const rules=[]
   for(const [kind,type] of Object.entries(assetTypes))rules.push(['/assets/*.'+kind,type,kept])
   rules.push(['/island/*.bin','application/octet-stream',kept])
+  rules.push(['/banks/*.glb','model/gltf-binary',kept])
   for(const path of islandFiles)rules.push([path,'application/json','no-cache'])
   for(const [path,[source,type,cache]] of Object.entries(fixed))if(source===path)rules.push([path,type,cache])
   return rules

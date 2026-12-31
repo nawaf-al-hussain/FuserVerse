@@ -2915,3 +2915,39 @@ serves the whole cast. The one remaining suite failure: the RUM beacon POST
 completes the suite. Not yet live: the fv-51 bank set (fv-21's serving leg —
 the `?fuser` activation fetches assets/banks/, which out/edge does not carry
 yet) and D1 (fv-20's owner call — the wire stays off).
+
+## fv-21 + fv-53 deploy — 2026-12-31 (second production update)
+
+**Version `35af6e1d-fc0e-46fc-8146-312ee03a7977`** · bundle `index-5GyLuTVE.js`
+(sha256 `131eb637b94289248b4c95b8cbefd9a3913e0c002cc2dc283bfb375660c54a79`).
+
+- **fv-21 done**: the retarget banks ride the deployment at `/banks/<family>.glb`
+  (10 families, 56 MB — `misc.glb` stays off: 45 MB > the asset host's per-file
+  cap, its clips serve only the playOnce surface — recorded), plus the fuser
+  layer's catalog (`/data.json`) and census (`/fv47-census.json`, no-cache).
+  Rules in `worker/files.js` (both the Worker answer and the `_headers` rules);
+  staging in `vite.config.js`'s fuser-banks plugin (edge + test modes). The
+  banks live at `/banks/` — a top-level route — because the foundation's
+  release accounting enumerates `/assets/` as one level of typed files.
+  Live: banks 200 (model/gltf-binary, immutable), catalog 200.
+- **fv-53 done — the RootT consumption wired and verified IN THE GAME**:
+  `src/game/play.js` registers the fuser layer's consumer (opt-in — only a
+  player carrying the layer, i.e. `?fuser`), rotates the authored hip-path
+  delta by the motor's yaw (measured: the rig frame's forward is +Z at yaw 0)
+  and feeds `motor.position`, XZ only (the authored body height rides the
+  mixer's bounce convention; the vertical swing-arc riding is fv-13's
+  motor-mode work). Reset clears the accumulator; swaps re-wire. Foundation
+  suite green throughout (the default path is byte-for-byte unchanged — no
+  `?fuser`, no consumption). In-game verification (test/fv53-game.mjs, the
+  real game through the real Worker handler, real keyboard input): the layer
+  READY from the served bank+catalog+census, Idle → Sprint serving
+  authentic clips with crossfades, **the wiring fed 48 authored-travel deltas
+  into the motor**, zero page errors. The `?fuser&fuserprobe` surface mounts
+  `window.__fv` (the nativeprobe pattern).
+- Verification: node suite 1460/1460; foundation local suite (--local
+  --minimal) **fully green**; fv-50/fv-08 fixtures green earlier in the
+  session; the live edge suite's single remaining failure is the RUM beacon
+  POST (the Web Analytics auto-install toggle — dashboard, owner one-click).
+- Beacon placement: the snippet injects ONLY in the edge build (the
+  config's writeBundle) — local/test builds stay clean (the collector's
+  CORS rejection on localhost is a console error the suite collects).

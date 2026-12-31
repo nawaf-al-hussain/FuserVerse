@@ -81,9 +81,9 @@ truthful hard stop.
   "sessions": [
   ],
   "lastDeploy": {
-    "bundle": "index-CyaUUlTp.js",
-    "sha256": "5b5d3cb8d79e0f3c04a97930fa0abb9f7f1f669a6734dc145954051aaf25716f",
-    "worker": "cbda095f-abbf-49d9-8964-95ebe1749178",
+    "bundle": "index-5GyLuTVE.js",
+    "sha256": "131eb637b94289248b4c95b8cbefd9a3913e0c002cc2dc283bfb375660c54a79",
+    "worker": "35af6e1d-fc0e-46fc-8146-312ee03a7977",
     "when": "2026-12-31T08:20:00Z",
     "url": "https://fuserverse.ghostcity-mp.workers.dev"
   },

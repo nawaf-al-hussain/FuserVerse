@@ -31,17 +31,17 @@ test('?fuser parsing: no flag means null, every flag shape resolves', () => {
   const one = fuserAutoLook('?fuser=1')
   assert.ok(one, '?fuser=1')
   for (const cfg of [on, one]) {
-    assert.deepEqual(cfg.bank, { bankBase: 'assets/banks/' }, 'the default is the fv-51 per-family bank set')
-    assert.equal(cfg.catalog, 'assets/data.json')
-    assert.equal(cfg.census, 'assets/verify/fv47_census.json')
+    assert.deepEqual(cfg.bank, { bankBase: 'banks/' }, 'the default is the fv-51 per-family bank set (served at /banks/ — fv-21)')
+    assert.equal(cfg.catalog, 'data.json')
+    assert.equal(cfg.census, 'fv47-census.json')
   }
   assert.equal(fuserAutoLook('?fuser=0'), null, 'explicit off')
   assert.equal(fuserAutoLook('?fuser=off'), null, 'explicit off word')
   assert.equal(fuserAutoLook('?fuser=false'), null, 'explicit off boolean')
   const custom = fuserAutoLook('?fuser=banks/family-swing.glb')
   assert.equal(custom.bank, 'banks/family-swing.glb', 'a custom bank URL rides through')
-  assert.equal(custom.catalog, 'assets/data.json')
-  assert.deepEqual(fuserAutoLook('?a=3&fuser&z=9').bank, { bankBase: 'assets/banks/' }, 'flag among others still parses')
+  assert.equal(custom.catalog, 'data.json')
+  assert.deepEqual(fuserAutoLook('?a=3&fuser&z=9').bank, { bankBase: 'banks/' }, 'flag among others still parses')
   assert.equal(fuserAutoLook('not a search'), null, 'garbage parses to null')
 })
 

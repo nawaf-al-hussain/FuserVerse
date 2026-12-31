@@ -27,9 +27,9 @@
 // page-relative: any host that serves the repo tree serves the banks
 // unchanged (the production Worker's asset set is fv-21/22 work, recorded in
 // TASKS.md).
-const FUSER_BANKS = 'assets/banks/'
-const FUSER_CATALOG = 'assets/data.json'
-const FUSER_CENSUS = 'assets/verify/fv47_census.json'
+const FUSER_BANKS = 'banks/'
+const FUSER_CATALOG = 'data.json'
+const FUSER_CENSUS = 'fv47-census.json'
 
 export function fuserAutoLook(search = (typeof location !== 'undefined' ? location.search : '')) {
   if (typeof search !== 'string' || !search) return null
