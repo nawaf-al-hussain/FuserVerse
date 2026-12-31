@@ -2982,3 +2982,32 @@ family (the lab entry added). **The lab: https://fuserverse.ghostcity-mp.workers
   Sprint 8.0) are placeholder guesses — the skate meter currently reads the
   mismatch (by design); the tuning session against the video (fv-61) sets
   the real values.
+
+## fv-62 deploy — the open-world swing lab goes live — 2026-12-31
+
+**Version `c63e5f29-deab-400a-b807-b50623dca4f2`** · the lab page:
+**https://fuserverse.ghostcity-mp.workers.dev/lab/lab**
+
+The owner's correction landed and the lab pivoted to the ACTUAL game: Spider
+Fuser (R-USER Games' open-world web-swinging game — Starfall City, swing
+between skyscrapers, combat) — NOT the runner framing the docs carried. The
+decompile-faithful FuserSwing mechanic (lab/swing-core.js — the verbatim lift
+of viewer/swing.html's statement-for-statement port: StartSwingMechanism /
+per-frame SwingMechanism / Parabola3D / FinalForce / SwingEnd /
+PickRandomStyle / calibrateSpeedCurve, all the decompile constants) now
+drives the game's own Spider-Man through a procedural tower field:
+
+- attach (Space) → the swing (the parabola chase, the decompile steering and
+  banking) → the auto-chain at the decompile threshold → the FinalForce
+  release impulse → the ballistic fall (the re-passed integrator) → the
+  ground re-attach. The clip flow: the style clips (Swing1–16) → the
+  SwingEnd chain → Fall_Loop, all from the fv-51 banks.
+- Live-verified in Chromium: **the full swing loop runs** — attach, the
+  swing phases progressing (swingFloat/rev live), the auto-chain firing
+  (Swing9 → Swing12), the character climbing 6.6 → 14.7 m between towers at
+  14.7 m/s, zero page errors.
+- Known tuning items (the lab's purpose): the hand-speed spikes (27–33 m/s
+  peaks — the swingLerp ramp), the ground-run gait calibration (fv-61), the
+  stance detection for the skate meter, the FuserIK hand/head layers (the
+  arms ride the clips until ported), the anchor staging vs the game's
+  2,853-point level data.
