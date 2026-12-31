@@ -296,3 +296,31 @@ What the game actually loads and plays now, all committed on
   fails in THIS recycled sandbox identically on clean `main` — allocator
   behavior, not a regression (fails the same with the session's changes
   stashed). It passed in the previous sandbox at 1453/1453.
+
+## 12. The pivot (2026-12-31, owner-directed)
+
+The owner played the deployed ?fuser activation and the verdict: the
+animations feel wrong *by construction* — authentic clips over the foreign
+Swingverse motor, with every feel-critical system (root-motion-driven
+movement, the decompiled swing, blend trees) still behind its gate. The
+pivot, owner-directed: **the mechanics lab first, Swingverse integration
+second**. The lab (lab/) runs the game's own rig and clips with the movement
+driven by the game's own systems, calibrated against side-by-side reference
+gameplay (YouTube embeds in the lab page), desktop-keyboard first. Only a
+lab-signed-off movement model gets ported into Swingverse as a documented
+contract change.
+
+Track-format findings the lab surfaced (new, measured):
+- The shipped FuserRig.position tracks interleave THREE key streams: the
+  avatar-motion path (metres — the fv-16 formula's output), the rig's
+  constant world bind placement (~297.8, 40.5, -773), and exact-zero rest
+  keys — mixed with duplicate times. Playback must filter to the motion
+  stream (the lab's sanitizeRootTrack).
+- The locomotion clips (Walk/Sprint/CombatRun/Idle/Crouch) are muscle-hips
+  IN-PLACE: the body's local cycle motion only — the game's movement code
+  owned the travel. The game's run speeds therefore live in the movement
+  code (the decompile), not the clips; the lab calibrates them against the
+  reference video and records the values as movement constants.
+- The canonical GLB's bind: the FuserRig placement is pure placement (the
+  hierarchy is already metres); frustum culling must be off (the geometry's
+  bounding sphere sits at the bind offset).

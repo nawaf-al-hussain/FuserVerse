@@ -53,6 +53,22 @@ messages.
 | fv-51 | Production retarget bank set: every player-eligible clip baked onto the game's rig layout, per family | **done** | Z.ai (anim) | 2026-12-30: `scripts/fv51_bank_pack.mjs` — 289/289 eligible clips baked (`assets/banks/<family>.glb`, 11 files, 100 MB; hip rotation INCLUDED — the fv-50 fixture writer dropped it, this set keeps the fv-48 proof faithful). Bake improvements in the shared script (fv-48 harness re-certified green on all six reference clips, tolerances improved): the grid carries the authored rig-path keys (the CUBICSPLINE FuserRig bends pinned exactly) and chord-refines any interval whose linear chord deviates > 0.1 mm; adaptive cap 240 Hz (fv-50 §6's O(h) proof). Hips-path drift on the harness sample dropped from 8.3 mm worst to inside the 0.5 mm band everywhere. Determinism: three clips byte-identical on re-bake. Recorded, attributed exception: BaseCombo_Enemy_Hit01 0.264° vs 0.25° grid-angle tolerance — float32 storage accumulation on the depth-9+ right-hand finger chain, rate-invariant across three bakes. Six clips with genuine authored discontinuities (>40°/key at the cap) stay refused and recorded. fv-21 note: misc.glb (45 MB) exceeds Cloudflare's per-file static-asset cap — serving needs the foundation's block-splitting |
 | fv-52 | Default-off in-world activation of the authentic clips (the owner-gated wiring, owner-directed) | **done** | Z.ai (anim) | 2026-12-30: `src/player/spider/fuser-look.js` — the `?fuser` query flag turns into the layer config (no flag → null: byte-for-byte the previous machine; `?fuser`/`=1` → the fv-51 bank set; `?fuser=<url>` → a custom bank; `=0/off` → explicit off); `src/player/spider/index.js` applies it only when no explicit look.fuser was given. The loader routes families to their bank files (`bankFor`: single path / bankBase convention / explicit map). Bug found by the new test and fixed: the fuser layer's init swallowed its own errors, so `whenReady` resolved true even when the layer failed to load — init now returns readiness and `whenReady` reports it (all other consumers only await it as a settle signal: unchanged). Tests: 6. Browser fixture re-run after the changes: EVIDENCE OK |
 
+## Phase L — the mechanics lab (the pivot, owner-directed 2026-12-31)
+
+The owner's diagnosis: the ?fuser activation on the live game feels wrong
+*by construction* — authentic clips over the foreign Swingverse motor, with
+the feel-critical work (root-motion-driven movement, the decompiled swing,
+blend trees) gated and unbuilt. The pivot: a standalone mechanics lab where
+the movement model IS the game's, tuned to 1:1 against reference gameplay
+side-by-side — then ported into Swingverse as a documented contract change.
+Desktop-keyboard first, touch after.
+
+| Id | Task | Status | Owner | Evidence |
+| --- | --- | --- | --- | --- |
+| fv-60 | The mechanics lab: the game's own rig + clips, the calibration workflow, the side-by-side reference | **in progress** (milestone 0.5 — the lab runs) | Z.ai (lab) | 2026-12-31: `lab/index.html` + `lab/lab.js` — the canonical Fuser rig and mesh (the ×10 bind placement normalized: FuserRig's offset is pure placement, the hierarchy is metres; frustumCulled off), the authentic CombatRun/Walk/Sprint/Idle cycles playing via the fv-50-convention stripped-clip playback, the calibrated world-translation speed model (the clips are IN-PLACE — see the track findings), the skate meter (the stance-foot world speed — THE calibration instrument), the side-by-side YouTube reference embeds, the chase camera. The character visibly runs the runway. Track-format findings recorded (three interleaved streams). Remaining: the gait-speed calibration against the video, stance detection for the skate meter, the facing offset tuning, the decompiled swing port from viewer/swing.html, blend-tree locomotion, jump/fall/glide legs |
+| fv-61 | Gait-speed calibration against reference gameplay | open | — | The in-place clips mean the game's run speeds live in its movement code, not the clips. Calibrate per gait against the side-by-side video (the lab's slider + skate meter), record the values as the movement constants (recreation, measured) |
+| fv-62 | The decompiled swing in the lab | open | — | Port viewer/swing.html's statement-for-statement FuserSwing (StartSwingMechanism/SwingMechanism/Parabola3D + the 15 style configs) into the lab — the swing feel exists, it needs the lab's rig and input |
+
 ## Phase 5 — multiplayer
 
 | Id | Task | Status | Owner | Evidence |
