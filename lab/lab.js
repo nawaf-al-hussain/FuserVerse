@@ -159,6 +159,29 @@ const dropLine = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(
 scene.add(dropLine)
 
 // ---------- the state machine (mechSt — the viewer's phase machine, open world) ----------
+// FuserController::UpdateTraversalSpeed — the DECOMPILE PORT (verbatim rates;
+// the decompiled body is docs/spiderfuser-decompile/UpdateTraversalSpeed__bdd788.c).
+// TraversalSpeed lives in [1,10]: the swing accumulates it (dt × (swingFloat − 0.5)),
+// the ground decays it (−dt × 1.0, or +dt × 0.5 while the run input holds — the
+// decompile's Fuser+0x45 sprint branch), the air blends the drift, and a hard
+// dump (−dt × 10) fires on the Fuser+0x21 event. Normalized = (speed − 1) / 9 —
+// the swing curve inputs, the fall falloff and the skill term all read it.
+let traversalSpeed = 1.0
+let traversalNorm = 0.0
+function updateTraversalSpeed(dt, { swingFloat = 0, sprinting = false, grounded = true }) {
+  if (mechSt.phase === 'swing') {
+    let add = Math.max(-0.5, Math.min(1, swingFloat) - 0.5)
+    traversalSpeed += dt * add
+  } else if (mechSt.phase === 'falling' || mechSt.phase === 'end') {
+    traversalSpeed += dt * -0.75
+  } else {
+    if (!sprinting) traversalSpeed -= dt * 1.0
+    else traversalSpeed += dt * 0.5
+  }
+  traversalSpeed = Math.max(1, Math.min(10, traversalSpeed))
+  traversalNorm = Math.max(0, Math.min(1, (traversalSpeed - 1) / 9))
+}
+
 const mechSt = {
   phase: 'ground', search: 0,
   root: new T.Vector3(0, 0.9, 0), vy: 0, vel: new T.Vector3(),
@@ -168,7 +191,7 @@ const mechSt = {
   styleName: null, endName: null, clipDur: 0,
   swingStartY: 0, endPlayTime: 0, rigQ: null,
 }
-let traversalSpeed = 0
+// the traversal speed lives in updateTraversalSpeed
 const CAL_GROUND = { Walk: 1.6, CombatRun: 4.5, Sprint: 8.0 }   // fv-61's calibration (starting values)
 let groundGait = 'CombatRun'
 
@@ -311,7 +334,10 @@ function mechFrame(dt) {
   const inp = readInput()
   switch (mechSt.phase) {
     case 'ground': {
-      const v = CAL_GROUND[groundGait] ?? 4.5
+      // the ground gait reads the traversal speed (the decompile's economy:
+      // swinging builds speed, the ground decays it — the run is as fast as
+      // your last swing)
+      const v = traversalSpeed
       if (jumpQueued) {                                 // the jump: launch airborne
         jumpQueued = false
         mechSt.vel.y = 9.0                              // the fall integrator's field
@@ -325,7 +351,7 @@ function mechFrame(dt) {
         mechSt.root.x += inp.dir.x * v * dt
         mechSt.root.z += inp.dir.z * v * dt
         mechSt.rigYaw = Math.atan2(inp.dir.x, inp.dir.z)
-        const gait = (keysDown['ShiftLeft'] || keysDown['ShiftRight']) ? 'Sprint' : groundGait
+        const gait = traversalSpeed > 7 ? 'Sprint' : traversalSpeed > 3.5 ? 'CombatRun' : 'Walk'
         playClip(hasClip(gait) ? gait : 'CombatRun', { loop: true, fade: 0.25 })
       } else {
         playClip('Idle', { loop: true, fade: 0.25 })
@@ -444,7 +470,7 @@ renderer.setAnimationLoop(() => {
   renderer.render(scene, camera)
   HUD()
   skEl.firstElementChild.style.width = Math.min(100, skate / 3 * 100) + '%'
-  skEl.classList.toggle('bad', mechSt.phase === 'ground' && skate > (CAL_GROUND[groundGait] ?? 4.5) * 0.3)
+  skEl.classList.toggle('bad', mechSt.phase === 'ground' && skate > traversalSpeed * 0.35)
   skEl.title = `stance-foot world speed: ${skate.toFixed(2)} m/s (the ground gait calibration)`
   void groundLastPos
 })

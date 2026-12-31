@@ -3052,3 +3052,29 @@ Chromium against the live deployment:
 The correction note: a branch-desync (the input edits briefly applied to the
 pre-parity base and deployed as 05d2b37b) was caught and re-landed on the
 parity base within the session — the deployed version supersedes it.
+
+## fv-64 deploy — the decompile movement economy — 2027-01-01
+
+**Version `797d00ed` family → `797d00ed` + the traversal economy (the final
+version ID in the session log).** The lab's movement now runs the
+DECOMPILED FuserController::UpdateTraversalSpeed model
+(docs/spiderfuser-decompile/UpdateTraversalSpeed__bdd788.c — the verbatim
+rates): TraversalSpeed ∈ [1, 10] — the swing accumulates it, the ground
+decays it (−dt × 1.0), the run input gains (+dt × 0.5), the air drifts
+(+dt × −0.75), the normalized (speed−1)/9 feeds the swing/fall/skill terms.
+The ground gait picks by the traversal bands (Walk < 3.5 < CombatRun <
+7 < Sprint — recreation bands, tuned against the reference). The gait
+speeds are no longer placeholder constants — the movement economy is the
+game's: **your run speed comes from your swings**.
+
+The jump velocity-field bug fixed (vy vs vel.y — the fall integrator never
+saw the launch; verified: the ~600 ms flight then the landing). The RE repo
+(SpideyReverseEng) cloned and mined: GAMEPLAY_LOGIC.md (772 decompiled
+methods inventoried), BROWSER_PORT.md (the module map the port follows),
+the FuserController decompiled bodies copied into
+docs/spiderfuser-decompile/ as the porting reference.
+
+Known staged item: the swing's traversal gain reads the ported
+swingAnimationCurve (0.05–0.35 range) where the game reads Animator
+GetFloat("Swing") — the real "Swing" parameter curve rides the swing clips;
+the gain mapping is staged until the parameter curves are extracted.
