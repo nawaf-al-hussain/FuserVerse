@@ -327,6 +327,24 @@ export default defineConfig(({command,mode})=>{
         // extracted to a self-contained GLB (the game's own character on the
         // layout skeleton the banks serve)
         if(existsSync('lab-assets')){mkdirSync(out+'/lab-assets',{recursive:true});for(const f of readdirSync('lab-assets'))if(f.endsWith('.glb'))copyFileSync('lab-assets/'+f,out+'/lab-assets/'+f)}
+        // fv-63: the canonical library GLB (49 MB) served as blocks — the
+        // asset host's per-file cap cannot carry it whole; the lab fetches
+        // the parts and parses the concatenated buffer (the scene-blocks
+        // pattern, client-side this time)
+        {
+          const src='assets/spiderman-animations.glb'
+          if(target==='edge'&&existsSync(src)){
+            const buf=readFileSync(src), step=20*1024*1024
+            mkdirSync(out+'/glb',{recursive:true})
+            const manifest={total:buf.length,parts:[]}
+            for(let off=0;off<buf.length;off+=step){
+              const url='/glb/spiderman-'+manifest.parts.length
+              writeFileSync(out+url, buf.subarray(off, Math.min(buf.length, off+step)))
+              manifest.parts.push({url,length:Math.min(step,buf.length-off)})
+            }
+            writeFileSync(out+'/glb/manifest.json', JSON.stringify(manifest))
+          }
+        }
       }
     },{
       // Deployed, the asset host sends the files by itself, with the headers

@@ -324,3 +324,18 @@ Track-format findings the lab surfaced (new, measured):
 - The canonical GLB's bind: the FuserRig placement is pure placement (the
   hierarchy is already metres); frustum culling must be off (the geometry's
   bounding sphere sits at the bind offset).
+
+## 13. The rendering parity finding (2026-12-31)
+
+The owner's "wrong bones move" report resolved by comparing the lab against
+the proven viewer side-by-side: the canonical GLB ships THREE meshes (the
+Spider Fuser suit + the PizzaBag prop + the WebWings glider — the props ride
+the pizza/glide mechanics), the rig's bind placement is pure placement (the
+hierarchy is metres), and the lab must port the viewer's display
+normalization verbatim (the bones-trust bbox → the 1.7-unit scale → the
+feet re-centered). After the fix the lab renders IDENTICALLY to
+nawaf-al-hussain.github.io/SpideyReverseEng — the same Pizza-Delivery suit
+variant the extraction shipped (the game swaps whole meshes per suit; the
+classic red/blue is a suit-swap asset in the roster's own suit system). The
+lab's animation parity with the proven viewer is the new baseline: any
+future divergence is a lab bug, not an asset question.

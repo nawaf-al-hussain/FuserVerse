@@ -3011,3 +3011,21 @@ drives the game's own Spider-Man through a procedural tower field:
   stance detection for the skate meter, the FuserIK hand/head layers (the
   arms ride the clips until ported), the anchor staging vs the game's
   2,853-point level data.
+
+## fv-63 deploy — the lab matches the proven viewer — 2026-12-31
+
+**Version `12b437f5` family → the final: Web Analytics pending, the lab live at
+/lab/lab.** The owner's report ("wrong bones move") + the viewer comparison
+resolved the rendering: the canonical GLB ships THREE meshes — the Spider
+Fuser suit, the PizzaBag prop (parented to Spine2), and the WebWings glider —
+plus the rig's bind placement (297.8, 40.5, −773, the hierarchy already in
+metres). The lab now: hides the props (the wings return with the glide leg),
+ports the viewer's display normalization verbatim (the bones-trust bbox → the
+1.7-unit showcase scale → the feet re-centered), and block-serves the
+canonical library (3 × 20 MB parts + the manifest). The screenshot comparison
+against nawaf-al-hussain.github.io/SpideyReverseEng is IDENTICAL: the same
+Pizza-Delivery suit variant the extraction shipped (the game swaps whole
+meshes per suit — the classic red/blue is a suit-swap asset), the same
+playback. The animation "brokenness" the owner saw was the prop tangle +
+the placement mismatch — both fixed; the playback now matches the proven
+viewer frame-for-frame.

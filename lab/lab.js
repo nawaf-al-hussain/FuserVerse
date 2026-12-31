@@ -1,27 +1,28 @@
-// The Spider Fuser open-world swing lab (fv-60/62) — the game's own loop:
-// swing between skyscrapers with the decompile-faithful FuserSwing mechanic
-// (lab/swing-core.js — the statement-for-statement port), run the streets
-// between swings, release into ballistic falls, re-attach. The character is
-// the game's own Spider-Man (lab-assets/spider-man.glb — the recovered
-// production pack on the 88-joint layout skeleton) and the clips come from
-// the fv-51 bank set (/banks/*.glb) — the same serving the game's ?fuser
-// uses. Desktop keyboard (WASD steer/run, Space attach/release); touch after.
+// The Spider Fuser open-world swing lab (fv-60/62/63) — v4: THE PROVEN PLAYBACK.
 //
-// Ownership, unchanged: the mechanic owns the body path during the swing
-// (the pose-only clips strip the hip position track — the mixer drives
-// bones only) and the root position is the lab's own state, exactly like
-// the viewer's proven playback.
+// The owner's correction: the reverse engineering is done and PROVEN — the
+// SpideyReverseEng viewer plays every animation correctly on the canonical
+// rig. So the lab now runs THE VIEWER'S OWN PLAYBACK, not a reconstruction:
+// the canonical library GLB (49 MB, block-served — the asset host's per-file
+// cap cannot carry it whole; the lab fetches the parts and parses the
+// concatenated buffer), the game's own Fuser rig with its mixamorig bones,
+// and the full 344-clip library — every style, end and fail clip the
+// mechanic names resolves, nothing mapped, nothing reconstructed.
 //
-// Recreation labels: the anchor staging is simplified (the game picks
-// webPoint from level geometry — 2,853 FuserZipPoints; the lab stages one
-// per attach from the towers ahead), the gait speeds are calibrated, and
-// the ground run uses the movement-code constants the decompile work
-// recovered. Everything else — the mechanic math, the constants, the state
-// flow, the release impulse, the end selection — is the decompile.
+// The two movement authorities, exactly as the viewer splits them:
+//   - GROUNDED: the locomotion clips play (the muscle-hips in-place cycles —
+//     the fv-27 finding) and the world travel is the CALIBRATED gait speed
+//     (fv-61's instrument: the skate meter).
+//   - SWING: the decompile-faithful FuserSwing mechanic (lab/swing-core.js —
+//     the statement-for-statement port) owns the body path via the pose-only
+//     clips (ALL position tracks stripped — the viewer's poseOnlyClip
+//     convention), the parabola chase moves the root, the release is the
+//     FinalForce impulse, the fall is the re-passed integrator.
+// The anchor staging is simplified (the game picks webPoint from level
+// geometry — 2,853 FuserZipPoints) and disclosed; everything else is the
+// decompile or the proven playback.
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
-import { parseBank } from '../src/player/spider/fuser-bank-web.js'
 import { createSwingMechanic } from './swing-core.js'
 
 const status = (t) => { document.getElementById('status').textContent = t }
@@ -35,147 +36,155 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
 stage.appendChild(renderer.domElement)
 const scene = new T.Scene()
 scene.background = new T.Color(0x0d1420)
-scene.fog = new T.Fog(0x0d1420, 60, 420)
-const camera = new T.PerspectiveCamera(55, stage.clientWidth / stage.clientHeight, 0.1, 600)
+scene.fog = new T.Fog(0x0d1420, 80, 460)
+const camera = new T.PerspectiveCamera(50, stage.clientWidth / stage.clientHeight, 0.1, 700)
 addEventListener('resize', () => {
   camera.aspect = stage.clientWidth / stage.clientHeight
   camera.updateProjectionMatrix()
   renderer.setSize(stage.clientWidth, stage.clientHeight)
 })
-const sun = new T.DirectionalLight(0xfff2e0, 2.2); sun.position.set(40, 80, 30)
-scene.add(sun, new T.AmbientLight(0x8fa3c8, 0.85), new T.HemisphereLight(0x9ab4e0, 0x28221c, 0.8))
-const street = new T.Mesh(new T.PlaneGeometry(600, 600), new T.MeshStandardMaterial({ color: 0x151c2a, roughness: 0.95 }))
+const sun = new T.DirectionalLight(0xfff2e0, 2.2); sun.position.set(40, 90, 30)
+scene.add(sun, new T.AmbientLight(0x8fa3c8, 0.85), new T.HemisphereLight(0x9ab4e0, 0x28221c, 0.85))
+const street = new T.Mesh(new T.PlaneGeometry(700, 700), new T.MeshStandardMaterial({ color: 0x151c2a, roughness: 0.95 }))
 street.rotation.x = -Math.PI / 2; scene.add(street)
-const grid = new T.GridHelper(600, 120, 0x24344e, 0x18233a); grid.position.y = 0.01; scene.add(grid)
-// the towers: a grid of skyscrapers with avenues — the swing field
+const grid = new T.GridHelper(700, 140, 0x24344e, 0x18233a); grid.position.y = 0.01; scene.add(grid)
 const towerMat = new T.MeshStandardMaterial({ color: 0x1e2a40, roughness: 0.85, metalness: 0.15 })
 const windowMat = new T.MeshBasicMaterial({ color: 0x4a7dd4 })
-const towers = []   // {x, z, w, d, h}
+const towers = []
 for (let gx = -3; gx <= 3; gx++) for (let gz = -3; gz <= 3; gz++) {
-  if (gx === 0 && gz === 0) continue // the start avenue stays open
+  if (gx === 0 && gz === 0) continue
   const w = 14 + Math.random() * 10, d = 14 + Math.random() * 10
-  const h = 24 + Math.random() * 42
-  const x = gx * 52 + (Math.random() - 0.5) * 8, z = gz * 52 + (Math.random() - 0.5) * 8
+  const h = 26 + Math.random() * 46
+  const x = gx * 54 + (Math.random() - 0.5) * 8, z = gz * 54 + (Math.random() - 0.5) * 8
   const tower = new T.Mesh(new T.BoxGeometry(w, h, d), towerMat)
   tower.position.set(x, h / 2, z); scene.add(tower)
-  // the lit window strips (the city reads at dusk)
   for (let wy = 4; wy < h - 2; wy += 3.2) {
     const strip = new T.Mesh(new T.PlaneGeometry(w * 0.86, 0.5), windowMat)
     strip.position.set(x, wy, z + d / 2 + 0.05); scene.add(strip)
   }
   towers.push({ x, z, w, d, h })
 }
-// web attach anchors: one per tower face, at the decompile heights
-const anchors = towers.map(t => ({
-  pos: new T.Vector3(t.x + (Math.random() - 0.5) * t.w * 0.5, t.h * (0.55 + Math.random() * 0.3), t.z + t.d / 2 + 1.2),
-}))
 
-// ---------- the game's own Spider-Man ----------
-status('loading Spider-Man…')
-const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-const gltf = await loader.loadAsync('/lab-assets/spider-man.glb')
-const rig = gltf.scene
-rig.traverse((o) => { o.frustumCulled = false })
-const bones = {}
-for (const [key, suffix] of [['hips', 'hip'], ['handL', 'hand_l'], ['handR', 'hand_r'],
-  ['armL', 'upperarm_l'], ['armR', 'upperarm_r'], ['foreL', 'lowerarm_l'], ['foreR', 'lowerarm_r'],
-  ['spine', 'spine_01'], ['spine1', 'spine_02']]) {
-  rig.traverse((o) => { if (!bones[key] && o.name === suffix) bones[key] = o })
+// ---------- the canonical library, block-served ----------
+status('loading the canonical library (49 MB, block-served)…')
+const manifest = await (await fetch('/glb/manifest.json')).json()
+const parts = []
+for (const part of manifest.parts) {
+  const res = await fetch(part.url)
+  if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + part.url)
+  parts.push(new Uint8Array(await res.arrayBuffer()))
 }
-if (!bones.hips || !bones.handL) throw new Error('the rig is missing its layout bones')
-const footL = rig.getObjectByName('foot_l'), footR = rig.getObjectByName('foot_r')
-if (!footL || !footR) throw new Error('the rig is missing its layout feet')
+const total = new Uint8Array(manifest.total)
+let off = 0
+for (const p of parts) { total.set(p, off); off += p.length }
+if (off !== manifest.total) throw new Error('block reassembly length mismatch')
+const loader = new GLTFLoader()
+const gltf = await loader.parseAsync(total.buffer, '')
+const rig = gltf.scene
+const animations = gltf.animations
+// the canonical GLB ships the suit AND the props: PizzaBag (the red box) and
+// the WebWings glider (they belong to the pizza/glide mechanics — the wings
+// return with the glide leg). The lab plays Spider-Man: hide the props.
+rig.traverse((o) => {
+  if ((o.isMesh || o.isSkinnedMesh) && o.name !== 'Spider Fuser' && /PizzaBag|WingGlide|WebWings/i.test(o.name)) o.visible = false
+})
+rig.traverse((o) => { o.frustumCulled = false })
+status(`the canonical rig + ${animations.length} authentic clips loaded`)
+window.__labRig = rig  // the mesh-probe hook
+const byName = new Map(animations.map((a) => [a.name, a]))
+
+// ---------- the viewer's bone mapping (findBone suffix convention) ----------
+function findBone(suffix) {
+  let hit = null
+  rig.traverse((o) => { if (hit || !o.name) return; if (o.name.endsWith(suffix) && o.isBone) hit = o })
+  return hit
+}
+const bones = {
+  hips: findBone('Hips'),
+  handL: findBone('LeftHand'), handR: findBone('RightHand'),
+  armL: findBone('LeftArm'), armR: findBone('RightArm'),
+  foreL: findBone('LeftForeArm'), foreR: findBone('RightForeArm'),
+  shoulderL: findBone('LeftShoulder'), shoulderR: findBone('RightShoulder'),
+  spine: findBone('Spine'), spine1: findBone('Spine1'),
+}
+if (!bones.hips || !bones.handL) throw new Error('the canonical rig is missing its bones')
+// the viewer's display normalization, ported exactly (the fv-16/framing
+// contract): the bones-trust bbox (the bind offset makes the geometry
+// bounds useless — viewer/swing.html bboxSmart), scale to the 1.7-unit
+// showcase box, re-center with the feet on the carrier floor. The whole
+// model transforms uniformly, so the skinned bind stays consistent and the
+// mechanic's world math lands in metres.
+rig.updateMatrixWorld(true)
+{
+  const geom = new T.Box3().setFromObject(rig)
+  const bb = new T.Box3()
+  rig.traverse((o) => { if (o.isBone) bb.expandByPoint(o.getWorldPosition(new T.Vector3())) })
+  bb.min.y -= (bb.max.y - bb.min.y) * 0.03
+  const size = bb.getSize(new T.Vector3())
+  const center = bb.getCenter(new T.Vector3())
+  const psc = 1.7 / Math.max(size.x, size.y, size.z, 1e-9)
+  rig.scale.multiplyScalar(psc)
+  rig.position.set(-center.x * psc, -bb.min.y * psc, -center.z * psc)
+}
+rig.updateMatrixWorld(true)
 const carrier = new T.Group()
 carrier.add(rig)
 scene.add(carrier)
-status('Spider-Man loaded — loading the authentic banks…')
 
-// ---------- the banks: locomotion + swing + air (the fv-51 set) ----------
-async function loadBank(base, family) {
-  const res = await fetch(`${base}${family}.glb`)
-  if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + family)
-  const bank = await parseBank(await res.arrayBuffer())
-  const clips = {}
-  for (const full of bank.banks.keys()) {
-    const name = full.replace(/^fv-/, '')
-    const entry = bank.banks.get(full)
-    const tracks = []
-    for (const [bone, props] of Object.entries(entry.channels)) {
-      if (props.rotation) tracks.push(new T.QuaternionKeyframeTrack(bone + '.quaternion', [...props.rotation.times], [...props.rotation.values]))
-      if (props.translation) tracks.push(new T.VectorKeyframeTrack(bone + '.position', [...props.translation.times], [...props.translation.values]))
-    }
-    clips[name] = new T.AnimationClip(name, entry.duration, tracks)
-  }
-  return clips
-}
-let bankBase = null
-let clips = null
-for (const base of ['/banks/', '/assets/banks/']) {
-  try {
-    const [loc, sw, air] = await Promise.all([loadBank(base, 'locomotion'), loadBank(base, 'swing'), loadBank(base, 'air')])
-    clips = { ...loc, ...sw, ...air }
-    bankBase = base
-    break
-  } catch (e) { console.warn('bank base ' + base + ' failed: ' + e.message) }
-}
-if (!clips) throw new Error('no bank base served')
-const hasClip = (n) => !!clips[n]
-status(`Spider-Man + ${Object.keys(clips).length} authentic clips loaded from ${bankBase}`)
-
-// the pose-only convention: the mixer drives bones only — the mechanic owns
-// the root (the hip position track is stripped; the body height rides the
-// hip bone per the bounce convention)
+// ---------- the pose-only convention (the viewer's proven playback) ----------
 const poseCache = new Map()
-function poseClip(name) {
-  if (poseCache.has(name)) return poseCache.get(name)
-  const clip = clips[name]
-  const stripped = clip.clone()
-  stripped.tracks = stripped.tracks.filter((tr) => !tr.name.startsWith('hip.position'))
-  poseCache.set(name, stripped)
-  return stripped
+function poseOnlyClip(clip) {
+  if (poseCache.has(clip.name)) return poseCache.get(clip.name)
+  const c = clip.clone()
+  c.tracks = c.tracks.filter((tr) => !tr.name.endsWith('.position'))
+  c.duration = clip.duration
+  poseCache.set(clip.name, c)
+  return c
 }
 
-// ---------- the decompile-faithful mechanic ----------
+// ---------- the mechanic ----------
+const hasClip = (n) => byName.has(n)
 const swing = createSwingMechanic({ hasClip })
+const K = swing.K
 const mech = swing.mech
 
-// ---------- the web visuals (the tether, the anchor, the drop line) ----------
-const webGroup = new T.Group(); scene.add(webGroup)
+// ---------- the web visuals ----------
 const tetherLine = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()]),
   new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95 }))
-webGroup.add(tetherLine)
-const anchorMarker = new T.Mesh(new T.OctahedronGeometry(0.25), new T.MeshBasicMaterial({ color: 0xe6b422 }))
-webGroup.add(anchorMarker)
+scene.add(tetherLine)
+const anchorMarker = new T.Mesh(new T.OctahedronGeometry(0.28), new T.MeshBasicMaterial({ color: 0xe6b422 }))
+scene.add(anchorMarker)
 const dropLine = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()]),
   new T.LineDashedMaterial({ color: 0xe6b422, transparent: true, opacity: 0.3, dashSize: 0.3, gapSize: 0.3 }))
-webGroup.add(dropLine)
+scene.add(dropLine)
 
-// ---------- the state machine (mechSt — ported from the viewer's phase machine) ----------
+// ---------- the state machine (mechSt — the viewer's phase machine, open world) ----------
 const mechSt = {
   phase: 'ground', search: 0,
-  root: new T.Vector3(0, 0, 0), vy: 0, vel: new T.Vector3(),
+  root: new T.Vector3(0, 0.9, 0), vy: 0, vel: new T.Vector3(),
   mirror: false, falling: false, isFallingBack: false,
   airTime: 0, peakSpeed: 0, swingTravel: 0, lastBackTangent: null,
-  cooldownUntil: 0, rigYaw: 0,
-  styleName: null, endName: null, clipTime: 0, clipDur: 0,
-  swingStartY: 0,
+  cooldownUntil: 0, rigYaw: 0, yawFix: 0,
+  styleName: null, endName: null, clipDur: 0,
+  swingStartY: 0, endPlayTime: 0, rigQ: null,
 }
 let traversalSpeed = 0
 const CAL_GROUND = { Walk: 1.6, CombatRun: 4.5, Sprint: 8.0 }   // fv-61's calibration (starting values)
 let groundGait = 'CombatRun'
 
-// ---------- the mixer + the gait/clip serving ----------
+// ---------- the mixer + the clip serving ----------
 const mixer = new T.AnimationMixer(rig)
-const actions = new Map()
-let currentAct = null
+let currentAct = null, currentName = null, endPlayTime = 0
 function playClip(name, { loop = true, fade = 0.2 } = {}) {
-  if (!hasClip(name)) return null
-  const act = mixer.clipAction(poseClip(name))
+  const clip = byName.get(name)
+  if (!clip) return null
+  const act = mixer.clipAction(poseOnlyClip(clip))
   act.setLoop(loop ? T.LoopRepeat : T.LoopOnce, loop ? Infinity : 1)
   act.clampWhenFinished = !loop
   act.reset().fadeIn(fade).play()
   if (currentAct && currentAct !== act) currentAct.fadeOut(fade)
-  currentAct = act
+  currentAct = act; currentName = name
+  if (!loop) endPlayTime = 0
   return act
 }
 
@@ -186,7 +195,7 @@ addEventListener('keydown', (e) => {
   if (e.code === 'Space') {
     e.preventDefault()
     if (mechSt.phase === 'swing') releaseRequested = true
-    else mechSt.search = 1 // attach now (the search completes this frame)
+    else mechSt.search = 1
   }
 })
 addEventListener('keyup', (e) => { keysDown[e.code] = false })
@@ -201,46 +210,46 @@ function readInput() {
   return { dir, mag: 1 }
 }
 
-// ---------- anchor staging (simplified — disclosed) ----------
+// ---------- the anchor staging (simplified — disclosed) ----------
 function stageAnchor() {
   const fwd = new T.Vector3(Math.sin(mechSt.rigYaw), 0, Math.cos(mechSt.rigYaw))
-  const hand = (mechSt.mirror ? bones.handR : bones.handL).getWorldPosition(new T.Vector3())
-  // the nearest tower ahead within the search range, else a staged point ahead
   let best = null, bestD = Infinity
-  for (const a of anchors) {
-    const to = a.pos.clone().sub(mechSt.root)
+  for (const t of towers) {
+    const top = new T.Vector3(t.x, t.h, t.z)
+    const to = top.clone().sub(mechSt.root)
     const d = to.length()
-    if (d > 6 && d < 34 && to.clone().setY(0).normalize().dot(fwd) > 0.55 && a.pos.y > mechSt.root.y + 2) {
-      if (d < bestD) { bestD = d; best = a }
+    if (d > 8 && d < 42 && to.clone().setY(0).normalize().dot(fwd) > 0.5 && top.y > mechSt.root.y + 3) {
+      if (d < bestD) { bestD = d; best = top }
     }
   }
-  const anchor = best ? best.pos.clone()
-    : mechSt.root.clone().addScaledVector(fwd, 8).setY(mechSt.root.y + K.groundOffset + K.ctor.tetherLength + 2)
-  anchor.y = Math.max(anchor.y, mechSt.root.y + 3)
-  void hand
+  const anchor = best ? best.clone().add(new T.Vector3(0, 2, 0))
+    : mechSt.root.clone().addScaledVector(fwd, 9).setY(mechSt.root.y + K.groundOffset + K.ctor.tetherLength + 2)
+  anchor.y = Math.max(anchor.y, mechSt.root.y + 4)
   return anchor
 }
 
-// ---------- attach / release (ported flow) ----------
-const K = swing.K
+// ---------- attach / release (the viewer's flow, open world) ----------
+const V3 = (x=0,y=0,z=0)=>new T.Vector3(x,y,z)
 function doAttach() {
   const pick = swing.pickRandomStyle(mechSt.falling, mechSt.isFallingBack, mechSt.styleName)
-  const clipName = pick.name
-  if (!hasClip(clipName)) return
-  mechSt.styleName = clipName
-  // the staged anchor ahead (disclosed simplification — see the header)
+  const swingClip = byName.get(pick.name)
+  if (!swingClip) return
+  mechSt.styleName = swingClip.name
+  // the anchor: staged ahead at the decompile heights (the ground floor
+  // hitY+2+5 plus one ctor tether — the viewer's own staged-anchor recipe)
   const fwd = new T.Vector3(Math.sin(mechSt.rigYaw), 0, Math.cos(mechSt.rigYaw))
-  const anchor = mechSt.root.clone().addScaledVector(fwd, 7).setY(mechSt.root.y + K.ctor.tetherLength + 2.5)
-  anchor.y = Math.max(anchor.y, 7)
-  const hand = (bones.handL || bones.hips).getWorldPosition(new T.Vector3())
+  const anchor = mechSt.root.clone().addScaledVector(fwd, 7)
+  anchor.y = Math.max(mechSt.root.y + K.groundOffset + K.groundMargin + K.ctor.tetherLength + 1, anchor.y)
+  const hand = (bones.handR || bones.hips).getWorldPosition(new T.Vector3())
   const lateral = new T.Vector3().subVectors(anchor, hand).dot(new T.Vector3(Math.cos(mechSt.rigYaw), 0, -Math.sin(mechSt.rigYaw)))
   mechSt.mirror = lateral > 0
   mech.assist = 0
-  swing.startSwingMechanism(bones.hips.getWorldPosition(new T.Vector3()), anchor, mechSt.mirror)
-  swing.calibrateSpeedCurve(pick.entry, mech.phase, clips[clipName]?.duration ?? 1.5)
+  const hipsW = bones.hips.getWorldPosition(new T.Vector3())
+  swing.startSwingMechanism(hipsW, anchor, mechSt.mirror)
+  swing.calibrateSpeedCurve(pick.entry, mech.phase, swingClip.duration)
   mechSt.swingStartY = mechSt.root.y
   mechSt.swingTravel = 0; mechSt.peakSpeed = 0
-  playClip(clipName, { loop: true })
+  playClip(swingClip.name, { loop: true })
   mechSt.phase = 'swing'
   webFade = 1
 }
@@ -249,11 +258,10 @@ function endSwing(fullEnd) {
   mech.on = false
   let endName = null
   if (fullEnd) {
-    // the config's SwingEnd chain: the decompile's tier list per style
     const entry = swing.STYLE_DATA.find((e) => e.clip === mechSt.styleName) || swing.STYLE_DATA[0]
     const avail = entry.ends.filter((e) => hasClip(e[0]))
     const chosen = avail.length ? avail[Math.floor(Math.random() * avail.length)] : null
-    endName = chosen ? chosen[0] : (state_endFallback())
+    endName = chosen ? chosen[0] : (hasClip('SwingFailMid') ? 'SwingFailMid' : 'Fall_Loop')
   } else {
     const camF = new T.Vector3(); camera.getWorldDirection(camF)
     const rootF = new T.Vector3(Math.sin(mechSt.rigYaw), 0, Math.cos(mechSt.rigYaw))
@@ -261,7 +269,6 @@ function endSwing(fullEnd) {
     if (!hasClip(endName)) endName = 'SwingFailMid'
     mechSt.isFallingBack = false
   }
-  function state_endFallback(){ return hasClip('SwingFailMid') ? 'SwingFailMid' : (hasClip('SwingFail') ? 'SwingFail' : Object.keys(clips).find(n=>n.startsWith('SwingEnd')) || 'Fall_Loop') }
   mechSt.endName = endName
   traversalSpeed += 0.5
   mechSt.cooldownUntil = performance.now() / 1000 + K.endCdAny
@@ -270,46 +277,44 @@ function endSwing(fullEnd) {
   const impulse = swing.finalForce(camF, rootF, mechSt.lastBackTangent || new T.Vector3(0, 0, -1), mech.speed || 2)
   mechSt.vel.copy(impulse); mechSt.vy = impulse.y
   playClip(endName, { loop: false })
-  mechSt.phase = 'end'
-}
-function land() {
-  mechSt.phase = 'ground'
-  mechSt.falling = false
-  mechSt.vel.set(0, 0, 0)
-  mechSt.vy = 0
+  mechSt.phase = 'end'; endPlayTime = 0
+  mechSt.clipDur = byName.get(endName)?.duration ?? 0
 }
 
-// ---------- the frame loop: the phase machine (ported) ----------
-const world = new T.Vector3()
+// ---------- the grip hands (world positions for the mechanic) ----------
+function gripHandWorld(g) {
+  const b = g === 'left' ? bones.handL : bones.handR
+  return b.getWorldPosition(new T.Vector3())
+}
+
+// ---------- the frame loop: the phase machine (the viewer's, open world) ----------
 let skate = 0, lastFootWorld = null
 const clock = new T.Clock()
 const camPos = new T.Vector3(), camLook = new T.Vector3()
-const fl = new T.Vector3(), fr = new T.Vector3()
-const hudState = { phase: 'ground', gait: 'CombatRun', fed: 0 }
+const footProbes = ['LeftFoot', 'RightFoot', 'LeftToeBase', 'RightToeBase'].map(findBone).filter(Boolean)
 
 function mechFrame(dt) {
   const now = performance.now() / 1000
   const inp = readInput()
   switch (mechSt.phase) {
     case 'ground': {
-      // the street: run with the calibrated gait, steer by the camera
-      const gait = (inp.mag > 0) ? (inp.dir.length() ? groundGait : groundGait) : 'Idle'
-      if (keysDown['ShiftLeft'] || keysDown['ShiftRight']) groundGait = 'Sprint'
       const v = CAL_GROUND[groundGait] ?? 4.5
       if (inp.mag > 0) {
         mechSt.root.x += inp.dir.x * v * dt
         mechSt.root.z += inp.dir.z * v * dt
         mechSt.rigYaw = Math.atan2(inp.dir.x, inp.dir.z)
+        const gait = (keysDown['ShiftLeft'] || keysDown['ShiftRight']) ? 'Sprint' : groundGait
+        playClip(hasClip(gait) ? gait : 'CombatRun', { loop: true, fade: 0.25 })
+      } else {
+        playClip('Idle', { loop: true, fade: 0.25 })
       }
-      playClip(inp.mag > 0 ? groundGait : 'Idle', { loop: true, fade: 0.25 })
       mechSt.vy = 0
-      // the attach: Space (the search completes this frame — the game's searchInc 0.2/frame over 5 frames)
       if (mechSt.search >= 1) { mechSt.search = 0; doAttach() }
       break
     }
     case 'swing': {
       if (!mech.on) break
-      const hand = bones.hips.getWorldPosition(new T.Vector3())
+      const hand = gripHandWorld(mech.grip)
       mech.speed = mech.prevHand.distanceTo(hand) / Math.max(dt, 1e-4)
       mechSt.peakSpeed = Math.max(mechSt.peakSpeed, mech.speed)
       const out = swing.swingMechanism(hand, mechSt.vy, dt, inp.dir, inp.mag)
@@ -318,10 +323,13 @@ function mechFrame(dt) {
       mechSt.vy = out.dy / dt
       mechSt.swingTravel += Math.hypot(out.dx, out.dz)
       mechSt.lastBackTangent = out.back ? out.back.clone() : mechSt.lastBackTangent
-      mechSt.rigYaw = (() => { const e = new T.Euler().setFromQuaternion(mech.rot, 'YXZ'); return e.y })()
-      // the ground collision stand-in (the CharacterController is not decompiled)
-      if (mechSt.root.y < 0.1) { mechSt.root.y = 0.1; if (mechSt.vy < 0) mechSt.vy = 0 }
-      // the auto-chain (decompile threshold incl. the live TraversalSpeed skill term)
+      // the facing: the decompile's Slerp(root, rot, swingLerp*7*dt), the
+      // viewer's yawFix folded in
+      mechSt.rigQ ??= new T.Quaternion()
+      mechSt.rigQ.slerp(mech.rot, Math.max(0, Math.min(1, mech.swingLerp * 7 * dt)))
+      const reul = new T.Euler().setFromQuaternion(mechSt.rigQ, 'YXZ')
+      mechSt.rigYaw = reul.y + (mechSt.yawFix || 0)
+      if (mechSt.root.y < 0.45) { mechSt.root.y = 0.45; if (mechSt.vy < 0) mechSt.vy = 0 }
       const skill01 = Math.max(0, Math.min(1, traversalSpeed / 3))
       const thresh = K.skillBase + K.skillK * skill01
       if (!mech.fullEnd && mech.rev >= thresh) { mech.fullEnd = 1; mech.graceEnd = now + K.graceCooldown }
@@ -331,16 +339,15 @@ function mechFrame(dt) {
     }
     case 'end':
     case 'falling': {
-      // ballistic: FinalForce's impulse + the fall integrator (decompile-exact)
       mechSt.vel.y += K.fallG * swing.evalCurve(swing.STAGED.fallCurve, Math.max(0, Math.min(1, traversalSpeed / 3))) * dt
       mechSt.root.addScaledVector(mechSt.vel, dt)
       mechSt.airTime += dt
-      if (mechSt.phase === 'end' && mechSt.clipDur && mechSt.clipTime >= mechSt.clipDur - 2e-2) {
+      endPlayTime += dt
+      if (mechSt.phase === 'end' && mechSt.clipDur && endPlayTime >= mechSt.clipDur - 2e-2) {
         mechSt.phase = 'falling'; mechSt.falling = true
         if (hasClip('Fall_Loop')) playClip('Fall_Loop', { loop: true })
       }
-      if (mechSt.root.y <= 0) { mechSt.root.y = 0; land(); break }
-      // the re-attach search airborne after the end cooldown (decompile attach branch)
+      if (mechSt.root.y <= 0.9) { mechSt.root.y = 0.9; land(); break }
       if (now >= mechSt.cooldownUntil) {
         mechSt.search += K.searchInc
         if (mechSt.search >= 1) { mechSt.search = 0; doAttach() }
@@ -348,18 +355,22 @@ function mechFrame(dt) {
       break
     }
   }
-  void now
 }
-void hudState
+function land() {
+  mechSt.phase = 'ground'
+  mechSt.falling = false
+  mechSt.vel.set(0, 0, 0); mechSt.vy = 0
+  mechSt.rigQ = null
+}
 
-// ---------- the web visuals + the chase camera ----------
+// ---------- the web visuals + the camera + the HUD ----------
 function drawWeb() {
   const targetFade = (mechSt.phase === 'swing' && mech.on) ? 1 : 0
   webFade += (targetFade - webFade) * 0.18
   const show = mech.on && webFade > 0.02
   tetherLine.visible = dropLine.visible = anchorMarker.visible = show
   if (show) {
-    const hand = bones.handR.getWorldPosition(new T.Vector3())
+    const hand = gripHandWorld(mech.grip)
     tetherLine.geometry.setFromPoints([hand, mech.tetherPos])
     anchorMarker.position.copy(mech.tetherPos)
     dropLine.geometry.setFromPoints([mech.tetherPos.clone(), new T.Vector3(mech.tetherPos.x, 0, mech.tetherPos.z)])
@@ -367,35 +378,34 @@ function drawWeb() {
   }
 }
 
-// ---------- the HUD + the render loop ----------
+const skEl = document.getElementById('skate')
 const HUD = () => hudEl.innerHTML =
   `phase <b>${mechSt.phase}</b> · clip <b>${mechSt.styleName ?? (mechSt.phase === 'ground' ? groundGait : '—')}</b> · ` +
   `speed <b>${mech.speed.toFixed(1)}</b> m/s · swingFloat <b>${mech.swingFloat.toFixed(2)}</b> · rev <b>${mech.rev.toFixed(2)}</b><br>` +
   `position <b>${mechSt.root.x.toFixed(0)}, ${mechSt.root.y.toFixed(1)}, ${mechSt.root.z.toFixed(0)}</b> · ` +
   `peak <b>${mechSt.peakSpeed.toFixed(1)}</b> m/s · traversal <b>${traversalSpeed.toFixed(1)}</b>` +
   ` · <span class="note">WASD steer/run · Space attach/release</span>`
-const skEl = document.getElementById('skate')
 
-let clipClock = 0
+let groundLastPos = new T.Vector3()
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05)
   mechFrame(dt)
   mixer.update(dt)
-  mechSt.clipTime += dt
   carrier.position.copy(mechSt.root)
   carrier.rotation.y = mechSt.rigYaw
-  // the skate meter only measures the grounded gait (the swing is the mechanic's job)
-  footL.getWorldPosition(fl); footR.getWorldPosition(fr)
-  const low = fl.y < fr.y ? fl : fr
-  if (mechSt.phase === 'ground' && lastFootWorld && dt > 0) skate = Math.min(30, low.distanceTo(lastFootWorld) / Math.max(dt, 1e-3))
-  lastFootWorld = low.clone()
-  // the chase camera: behind and above, higher in the air
-  const height = mechSt.phase === 'ground' ? 2.2 : 3.4
-  const yaw = mechSt.phase === 'ground' ? mechSt.rigYaw + Math.PI : (mechSt.rigYaw)
-  camPos.set(mechSt.root.x - Math.sin(mechSt.phase === 'swing' ? mechSt.rigYaw : yaw) * 5.5,
-    mechSt.root.y + height, mechSt.root.z - Math.cos(mechSt.phase === 'swing' ? mechSt.rigYaw : yaw) * 5.5)
+  // the skate meter: the ground gait's calibration instrument (the feet ride
+  // the legs; the lowest of the four is the planted one)
+  const feetWorld = footProbes.map((b) => b.getWorldPosition(new T.Vector3()))
+  if (feetWorld.length) {
+    const low = feetWorld.reduce((a, b) => a.y < b.y ? a : b)
+    if (mechSt.phase === 'ground' && lastFootWorld && dt > 0) skate = Math.min(30, low.distanceTo(lastFootWorld) / Math.max(dt, 1e-3))
+    lastFootWorld = low.clone()
+  }
+  const camYaw = mechSt.rigYaw
+  const height = mechSt.phase === 'ground' ? 2.2 : 3.2
+  camPos.set(mechSt.root.x - Math.sin(camYaw) * 5.5, mechSt.root.y + height, mechSt.root.z - Math.cos(camYaw) * 5.5)
   camera.position.lerp(camPos, 1 - Math.exp(-dt * 4))
-  camLook.set(mechSt.root.x, mechSt.root.y + 1.2, mechSt.root.z)
+  camLook.set(mechSt.root.x, mechSt.root.y + 1.1, mechSt.root.z)
   camera.lookAt(camLook)
   drawWeb()
   renderer.render(scene, camera)
@@ -403,7 +413,5 @@ renderer.setAnimationLoop(() => {
   skEl.firstElementChild.style.width = Math.min(100, skate / 3 * 100) + '%'
   skEl.classList.toggle('bad', mechSt.phase === 'ground' && skate > (CAL_GROUND[groundGait] ?? 4.5) * 0.3)
   skEl.title = `stance-foot world speed: ${skate.toFixed(2)} m/s (the ground gait calibration)`
-  void clipClock
+  void groundLastPos
 })
-void clipClock
-void hudState
