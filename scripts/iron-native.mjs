@@ -38,8 +38,8 @@ import sharp from 'sharp'
 import * as T from 'three'
 import {tree,names} from '../src/crowd/rig-layout.js'
 
-const DAE='/home/z/my-project/earthtojake/extracted/iron-spider/iron-spider.dae'
-const TEX_MAIN='/home/z/my-project/earthtojake/extracted/iron-spider/IronSpiderNewWithTentackles_D.png'
+const DAE=process.env.IRON_DAE??'/home/z/my-project/earthtojake/extracted/iron-spider/iron-spider.dae'
+const TEX_MAIN=process.env.IRON_TEX_MAIN??'/home/z/my-project/earthtojake/extracted/iron-spider/IronSpiderNewWithTentackles_D.png'
 
 // Clown001 joint -> layout joint. The same table Gwen's file uses
 // (scripts/gwen-native.mjs), widened for the 57-joint skin: every digit

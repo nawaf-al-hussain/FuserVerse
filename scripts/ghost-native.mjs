@@ -26,8 +26,8 @@ import sharp from 'sharp'
 import * as T from 'three'
 import {tree,names} from '../src/crowd/rig-layout.js'
 
-const DAE='/home/z/my-project/earthtojake/extracted/ghost-spider/ghost-spider.dae'
-const TEX='/home/z/my-project/earthtojake/extracted/ghost-spider/SpidermanGhost_D.png'
+const DAE=process.env.GHOST_DAE??'/home/z/my-project/earthtojake/extracted/ghost-spider/ghost-spider.dae'
+const TEX=process.env.GHOST_TEX??'/home/z/my-project/earthtojake/extracted/ghost-spider/SpidermanGhost_D.png'
 
 // Clown001 joint -> layout joint. The same table Gwen's file uses
 // (scripts/gwen-native.mjs), widened for the 57-joint skin: every digit

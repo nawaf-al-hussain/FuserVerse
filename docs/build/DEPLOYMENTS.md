@@ -2861,3 +2861,57 @@ The remaining fv-22 gaps, precisely scoped:
    by symlink/copy here — they need either an env-override patch to the five
    native scripts (foundation edit, documented) or the chain run on a machine
    where those paths exist (unblock path 1 of the first-deploy record).
+
+---
+
+## First FuserVerse production deploy — 2026-12-31 ✅ LIVE
+
+**URL: https://fuserverse.ghostcity-mp.workers.dev** · worker version
+`cbda095f-abbf-49d9-8964-95ebe1749178` · bundle `index-CyaUUlTp.js`
+(sha256 `5b5d3cb8d79e0f3c04a97930fa0abb9f7f1f669a6734dc145954051aaf25716f`).
+
+**Inputs.** The owner delivered the second restore package
+(FUSERVERSE-SCANS-SPIDERMAN-PEOPLE.zip — 6/6 sha256 verified, manifest honest):
+`out/people/spider.bin` recovered from the live production's own scene blocks
+(the loadPack handshake replay — "the packs came home instead of rebuilding";
+slug `3b45a4be59bab7d6`, byte-exact the 2026-12-21 production pack), and the
+`out/scans/people/tam.glb`/`nia.glb` scans with byte-provenance proofs
+(pack.mjs on them reproduces the production packs byte-exactly). The first
+package's SU drop was re-fetched from the still-live link (226/226 again).
+The `out/scans/spiderman/` Bip001 archive is CONFIRMED never-restorable
+(never committed, absent everywhere, not derivable from the recovered pack —
+it is the post-re-rig output) — so `spider-native.mjs` never runs again; its
+output came home instead. The fv-22 record's "nathan FBX" assumption was
+corrected by the manifest: nothing in the chain reads it.
+
+**The chain, run stepwise (spider-native skipped — its output delivered):**
+`npm run pack` green (the scene stages the cast: nia 140 KiB, tam 140 KiB) →
+`npm run sound` green → natives green (gwen 374 KiB, ghost 371 KiB, iron
+550 KiB, **su: 97/97 characters, 0 failures**) → `out/people/spider.bin`
+placed (pack.mjs wipes out/people — the delivery order is pack → natives →
+spider.bin → build) → `vite build --mode edge` green (out/edge 67 MB, 104
+scene blocks — the whole cast staged). Foundation edit, documented: the five
+native scripts' hardcoded `/home/z/my-project/...` paths gained env overrides
+(the su-native `SU_SOURCE` pattern; defaults preserved) because this sandbox
+mounts that path read-only.
+
+**Deploy.** `deploy:check` exits 2 on `lastDeploy: null` — the truthful
+pre-P4 stop, which guards an EXISTING production; nothing existed to clobber,
+so the first deploy ran directly: `CLOUDFLARE_API_TOKEN` (owner-provided,
+verified via `wrangler whoami`) + `npx wrangler@4.173.1 deploy` → uploaded,
+triggers live, Durable Object (CROWD_ROOM) + Assets bindings on. Web
+Analytics: a RUM site was created for the host via the API; the account-owned
+token cannot set `auto_install` (the method-not-allowed scope), so the beacon
+ships via the standard manual snippet in index.html (documented one-line
+foundation edit).
+
+**Verification.** The game boots live: the edge suite's first visit reaches
+`#dawn.ready` (the boot gate), fetches the city through the encrypted scene
+handshake (the delivery checks — blocks match, sizes verify — passed), and
+serves the whole cast. The one remaining suite failure: the RUM beacon POST
+(`/cdn-cgi/rum` net::ERR_FAILED) — the API-created RUM site has
+`auto_install: false` and this token cannot flip it; the ONE dashboard toggle
+(Web Analytics → auto-install on for fuserverse.ghostcity-mp.workers.dev)
+completes the suite. Not yet live: the fv-51 bank set (fv-21's serving leg —
+the `?fuser` activation fetches assets/banks/, which out/edge does not carry
+yet) and D1 (fv-20's owner call — the wire stays off).

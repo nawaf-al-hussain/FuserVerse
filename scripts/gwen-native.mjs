@@ -21,8 +21,8 @@ import sharp from 'sharp'
 import * as T from 'three'
 import {tree,names} from '../src/crowd/rig-layout.js'
 
-const DAE='/home/z/my-project/earthtojake/extracted/gwen/spidergwen.dae'
-const TEX='/home/z/my-project/earthtojake/extracted/gwen/textures/SpidermanGwen_D.png'
+const DAE=process.env.GWEN_DAE??'/home/z/my-project/earthtojake/extracted/gwen/spidergwen.dae'
+const TEX=process.env.GWEN_TEX??'/home/z/my-project/earthtojake/extracted/gwen/textures/SpidermanGwen_D.png'
 
 // Clown001 joint -> layout joint. Both arm twists fold into their limb,
 // every digit folds into the hand; the palm is the wrist.
