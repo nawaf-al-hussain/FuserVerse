@@ -81,8 +81,8 @@ truthful hard stop.
   "sessions": [
   ],
   "lastDeploy": {
-    "bundle": "index-5GyLuTVE.js",
-    "sha256": "131eb637b94289248b4c95b8cbefd9a3913e0c002cc2dc283bfb375660c54a79",
+    "bundle": "index-B12fdGtv.js",
+    "sha256": "10e805062400f18601a3d25fcfa8f172edb4bc99fbf8c1c574b8d60bc7f885e3",
     "worker": "35af6e1d-fc0e-46fc-8146-312ee03a7977",
     "when": "2026-12-31T08:20:00Z",
     "url": "https://fuserverse.ghostcity-mp.workers.dev"

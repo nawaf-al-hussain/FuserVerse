@@ -223,6 +223,9 @@ export default defineConfig(({command,mode})=>{
   const target=outputs[mode]
   // The capture build adds a deterministic ?proof clock for replays and tests.
   const capture=target==='capture'
+  // fv-60: the mechanics lab rides the edge and test builds as a second
+  // entry — the same bundler, the same deployment.
+  const labInput = target==='edge'||target==='test' ? { main: 'index.html', lab: 'lab/lab.html' } : null
   const signup=process.env.SIGNUP==='on'
   if(!existsSync('out/pack.bin'))throw Error('Run npm run pack to prepare the scene.')
   // The city's sheet and the score, a file to a phrase.
@@ -268,7 +271,8 @@ export default defineConfig(({command,mode})=>{
       __SIGNUP_URL__:JSON.stringify(signup?process.env.SIGNUP_URL||'https://api.earthtojake.com/subscribe':'')
     },
     // The people's portraits stay files, fetched when the Character panel shows them.
-    build:{target:'es2022',outDir:'out/'+target,chunkSizeWarningLimit:6000,
+    build:{
+      rollupOptions:{ input: labInput || undefined },target:'es2022',outDir:'out/'+target,chunkSizeWarningLimit:6000,
       assetsInlineLimit:file=>file.includes('/art/people/') ? false : undefined},
     plugins:[{
       name:'share',
@@ -319,6 +323,10 @@ export default defineConfig(({command,mode})=>{
         // the fuser layer's catalog + census, at the URLs fuser-look fetches
         for(const pair of [['assets/data.json',out+'/data.json'],['assets/verify/fv47_census.json',out+'/fv47-census.json']])
           if(existsSync(pair[0]))copyFileSync(pair[0],pair[1])
+        // fv-60: the lab's playable rig — the recovered Spider-Man pack,
+        // extracted to a self-contained GLB (the game's own character on the
+        // layout skeleton the banks serve)
+        if(existsSync('lab-assets')){mkdirSync(out+'/lab-assets',{recursive:true});for(const f of readdirSync('lab-assets'))if(f.endsWith('.glb'))copyFileSync('lab-assets/'+f,out+'/lab-assets/'+f)}
       }
     },{
       // Deployed, the asset host sends the files by itself, with the headers

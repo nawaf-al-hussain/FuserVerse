@@ -51,6 +51,10 @@ export function fileOf(path){
   // per-file asset cap) — recorded in TASKS.md; its clips are reachable only
   // through the playOnce surface, never the state rows.
   if(/^\/banks\/[a-z]+\.glb$/.test(path))return {source:path,type:'model/gltf-binary',cache:kept}
+  // fv-60: the mechanics lab page and its bundle, beside the game.
+  if(/^\/lab\/lab\.html$/.test(path))return {source:path,type:'text/html; charset=utf-8',cache:'no-cache'}
+  if(/^\/lab-[\w-]+\.js$/.test(path))return {source:path,type:'text/javascript',cache:kept}
+  if(/^\/lab-assets\/[\w-]+\.glb$/.test(path))return {source:path,type:'model/gltf-binary',cache:kept}
   if(/^\/island\/[\w-]+\.bin$/.test(path))return {source:path,type:'application/octet-stream',cache:kept}
   if(islandFiles.has(path))return {source:path,type:'application/json',cache:'no-cache'}
   if(Object.hasOwn(fixed,path)){
@@ -70,6 +74,8 @@ export function direct(){
   for(const [kind,type] of Object.entries(assetTypes))rules.push(['/assets/*.'+kind,type,kept])
   rules.push(['/island/*.bin','application/octet-stream',kept])
   rules.push(['/banks/*.glb','model/gltf-binary',kept])
+  rules.push(['/lab/*.html','text/html; charset=utf-8','no-cache'])
+  rules.push(['/lab-*.js','text/javascript',kept])
   for(const path of islandFiles)rules.push([path,'application/json','no-cache'])
   for(const [path,[source,type,cache]] of Object.entries(fixed))if(source===path)rules.push([path,type,cache])
   return rules

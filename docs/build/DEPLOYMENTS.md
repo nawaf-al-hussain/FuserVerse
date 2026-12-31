@@ -2951,3 +2951,34 @@ yet) and D1 (fv-20's owner call — the wire stays off).
 - Beacon placement: the snippet injects ONLY in the edge build (the
   config's writeBundle) — local/test builds stay clean (the collector's
   CORS rejection on localhost is a console error the suite collects).
+
+## fv-60 deploy — the mechanics lab goes live — 2026-12-31
+
+**Version `797259a2-8ca2-4494-b594-f1d91ad283ff`** · bundle `index-5GyLuTVE.js`
+family (the lab entry added). **The lab: https://fuserverse.ghostcity-mp.workers.dev/lab/lab**
+
+- The lab rides the edge build as a second vite entry (`lab/lab.html`) with
+  the game's own Spider-Man as the playable rig: the recovered production
+  pack (out/people/spider.bin) extracted to a self-contained GLB
+  (`lab-assets/spider-man.glb`, 746 KB — 88 layout joints, the real suit,
+  meshopt, the texture embedded) and served from `/lab-assets/`.
+- The clips come from the fv-51 bank set (`/banks/locomotion.glb`) through
+  the same parseBank path the game's ?fuser uses; the catalog + census from
+  `/data.json` + `/fv47-census.json`.
+- The model: the clips are in-place (the game's movement code owned the
+  travel — CONTEXT §12), so movement = the CALIBRATED gait speed, tuned per
+  gait against the side-by-side reference video with the skate meter (the
+  stance-foot world speed) as the instrument. The gait ladder: Idle →
+  Crouch_Idle → Walk → CombatRun → Sprint (W/S).
+- Live-verified in Chromium: Spider-Man + 8 locomotion clips loaded from
+  /banks/, CombatRun playing mid-run (the screenshot), the skate meter
+  reading, zero page errors. Serving rules added to worker/files.js (the
+  lab page, /lab-assets/, the lab bundle); the lab entry staged for edge +
+  test builds; the beacon stays edge-only.
+- URLs: the lab page /lab/lab (the assets host normalizes /lab/lab.html →
+  /lab/lab with a 307), the rig /lab-assets/spider-man.glb, the bank
+  /banks/locomotion.glb, the catalog /data.json — all 200.
+- Calibration note: the starting gait speeds (Walk 1.6, CombatRun 4.5,
+  Sprint 8.0) are placeholder guesses — the skate meter currently reads the
+  mismatch (by design); the tuning session against the video (fv-61) sets
+  the real values.
