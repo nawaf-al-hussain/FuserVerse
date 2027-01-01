@@ -327,6 +327,7 @@ export default defineConfig(({command,mode})=>{
         // extracted to a self-contained GLB (the game's own character on the
         // layout skeleton the banks serve)
         if(existsSync('lab-assets')){mkdirSync(out+'/lab-assets',{recursive:true});for(const f of readdirSync('lab-assets'))if(f.endsWith('.glb'))copyFileSync('lab-assets/'+f,out+'/lab-assets/'+f)}
+        if(existsSync('lab-assets/city')){mkdirSync(out+'/lab-assets/city',{recursive:true});for(const f of readdirSync('lab-assets/city'))if(f.endsWith('.glb'))copyFileSync('lab-assets/city/'+f,out+'/lab-assets/city/'+f)}
         // fv-63: the canonical library GLB (49 MB) served as blocks — the
         // asset host's per-file cap cannot carry it whole; the lab fetches
         // the parts and parses the concatenated buffer (the scene-blocks

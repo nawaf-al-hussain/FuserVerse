@@ -48,21 +48,37 @@ scene.add(sun, new T.AmbientLight(0x8fa3c8, 0.85), new T.HemisphereLight(0x9ab4e
 const street = new T.Mesh(new T.PlaneGeometry(700, 700), new T.MeshStandardMaterial({ color: 0x151c2a, roughness: 0.95 }))
 street.rotation.x = -Math.PI / 2; scene.add(street)
 const grid = new T.GridHelper(700, 140, 0x24344e, 0x18233a); grid.position.y = 0.01; scene.add(grid)
-const towerMat = new T.MeshStandardMaterial({ color: 0x1e2a40, roughness: 0.85, metalness: 0.15 })
-const windowMat = new T.MeshBasicMaterial({ color: 0x4a7dd4 })
+// fv-64: THE REAL CITY — the game's own Starfall City geometry
+// (Combined_Mesh_(root_scene) 1-4, extracted with the RE repo's web kit)
+status('loading Starfall City…')
 const towers = []
-for (let gx = -3; gx <= 3; gx++) for (let gz = -3; gz <= 3; gz++) {
-  if (gx === 0 && gz === 0) continue
-  const w = 14 + Math.random() * 10, d = 14 + Math.random() * 10
-  const h = 26 + Math.random() * 46
-  const x = gx * 54 + (Math.random() - 0.5) * 8, z = gz * 54 + (Math.random() - 0.5) * 8
-  const tower = new T.Mesh(new T.BoxGeometry(w, h, d), towerMat)
-  tower.position.set(x, h / 2, z); scene.add(tower)
-  for (let wy = 4; wy < h - 2; wy += 3.2) {
-    const strip = new T.Mesh(new T.PlaneGeometry(w * 0.86, 0.5), windowMat)
-    strip.position.set(x, wy, z + d / 2 + 0.05); scene.add(strip)
+try {
+  for (let i = 0; i < 4; i++) {
+    const cityGltf = await loader.loadAsync('/lab-assets/city/city-' + i + '.glb')
+    const cityPart = cityGltf.scene
+    cityPart.traverse((o) => { o.frustumCulled = false })
+    scene.add(cityPart)
+    cityPart.traverse((o) => {
+      if (o.isMesh) {
+        o.geometry.computeBoundingBox()
+        const bb = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)
+        const h = bb.max.y - bb.min.y
+        if (h > 12 && bb.max.y > 12) towers.push({ x: (bb.min.x + bb.max.x) / 2, z: (bb.min.z + bb.max.z) / 2, w: bb.max.x - bb.min.x, d: bb.max.z - bb.min.z, h: bb.max.y, top: bb.max.y })
+      }
+    })
   }
-  towers.push({ x, z, w, d, h })
+  console.log('city towers registered:', towers.length)
+} catch (e) {
+  console.warn('the city GLBs failed, procedural fallback: ' + e.message)
+  const towerMat = new T.MeshStandardMaterial({ color: 0x1e2a40, roughness: 0.85, metalness: 0.15 })
+  for (let gx = -3; gx <= 3; gx++) for (let gz = -3; gz <= 3; gz++) {
+    if (gx === 0 && gz === 0) continue
+    const h = 26 + Math.random() * 46
+    const x = gx * 54, z = gz * 54
+    const tower = new T.Mesh(new T.BoxGeometry(14, h, 14), towerMat)
+    tower.position.set(x, h / 2, z); scene.add(tower)
+    towers.push({ x, z, w: 14, d: 14, h, top: h })
+  }
 }
 
 // ---------- the canonical library, block-served ----------
@@ -257,7 +273,7 @@ function stageAnchor() {
     const top = new T.Vector3(t.x, t.h, t.z)
     const to = top.clone().sub(mechSt.root)
     const d = to.length()
-    if (d > 8 && d < 42 && to.clone().setY(0).normalize().dot(fwd) > 0.5 && top.y > mechSt.root.y + 3) {
+    if (d > 6 && d < 48 && to.clone().setY(0).normalize().dot(fwd) > 0.45 && top.y > mechSt.root.y + 3) {
       if (d < bestD) { bestD = d; best = top }
     }
   }

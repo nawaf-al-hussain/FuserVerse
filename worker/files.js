@@ -55,6 +55,7 @@ export function fileOf(path){
   if(/^\/lab\/lab\.html$/.test(path))return {source:path,type:'text/html; charset=utf-8',cache:'no-cache'}
   if(/^\/lab-[\w-]+\.js$/.test(path))return {source:path,type:'text/javascript',cache:kept}
   if(/^\/lab-assets\/[\w-]+\.glb$/.test(path))return {source:path,type:'model/gltf-binary',cache:kept}
+  if(/^\/lab-assets\/city\/[\w-]+\.glb$/.test(path))return {source:path,type:'model/gltf-binary',cache:kept}
   if(/^\/glb\/spiderman-\d+$/.test(path))return {source:path,type:'application/octet-stream',cache:kept}
   if(path==='/glb/manifest.json')return {source:path,type:'application/json',cache:'no-cache'}
   if(/^\/island\/[\w-]+\.bin$/.test(path))return {source:path,type:'application/octet-stream',cache:kept}
