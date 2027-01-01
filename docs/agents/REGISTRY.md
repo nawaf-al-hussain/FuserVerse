@@ -79,7 +79,7 @@ truthful hard stop.
  "sessions": [],
  "lastDeploy": {
   "bundle": "main-CT9Rt20B.js",
-  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sha256": "4cce804bdbde0de31c2bc662561b2ce791bdffbb563d120114e40b02451ba300",
   "worker": "ba30b11e-4ae7-496a-a0c8-54ca0821d970",
   "when": "2027-01-01T15:30:00Z",
   "url": "https://fuserverse.ghostcity-mp.workers.dev",
