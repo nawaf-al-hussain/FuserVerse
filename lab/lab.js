@@ -208,7 +208,7 @@ const mechSt = {
   airTime: 0, peakSpeed: 0, swingTravel: 0, lastBackTangent: null,
   cooldownUntil: 0, rigYaw: 0, yawFix: 0,
   styleName: null, endName: null, clipDur: 0,
-  swingStartY: 0, endPlayTime: 0, rigQ: null,
+  swingStartY: 0, endPlayTime: 0, rigQ: null, landT: null, airClip: null, airClipTime: 0,
 }
 // the traversal speed lives in updateTraversalSpeed
 const CAL_GROUND = { Walk: 1.6, CombatRun: 4.5, Sprint: 8.0 }   // fv-61's calibration (starting values)
@@ -353,28 +353,40 @@ function mechFrame(dt) {
   const inp = readInput()
   switch (mechSt.phase) {
     case 'ground': {
-      // the ground gait reads the traversal speed (the decompile's economy:
-      // swinging builds speed, the ground decays it — the run is as fast as
-      // your last swing)
+      // Layer 0's movement economy: the traversal speed (the decompile's
+      // UpdateTraversalSpeed) drives the Speed parameter; the Locomotion
+      // blend mixes Idle/Walk/Run/Sprint by it; the Land/Roll_Land recovery
+      // states play on landing with their decompile exit times.
       const v = traversalSpeed
+      const norm = traversalNorm
       if (jumpQueued) {                                 // the jump: launch airborne
         jumpQueued = false
         mechSt.vel.y = 9.0                              // the fall integrator's field
         mechSt.vy = 9.0
         mechSt.phase = 'falling'
         mechSt.airTime = 0
-        if (hasClip('Jump_High')) playClip('Jump_High', { loop: false, fade: 0.15 })
+        mechSt.airClip = null
+        // the moving jump uses Jump_Front (→ Air @0.76); the stationary uses Jump_High (→ Air @0.90)
+        const jumpClip = inp.mag > 0 ? 'Jump_Front' : 'Jump_High'
+        if (hasClip(jumpClip)) playClip(jumpClip, { loop: false, fade: 0.15 })
+        else if (hasClip('Jump_High')) playClip('Jump_High', { loop: false, fade: 0.15 })
+        mechSt.airClip = hasClip(jumpClip) ? jumpClip : 'Jump_High'
+        mechSt.airClipTime = 0
         break
+      }
+      // the Land recovery state: Land plays once, exits into the blend at 59%
+      // of its normalized time (the Layer 0 table: Land → Locomotion @0.59)
+      if (mechSt.landT != null) {
+        mechSt.landT += dt / Math.max(1e-3, byName.get('Land')?.duration ?? 1)
+        if (mechSt.landT >= 0.59) mechSt.landT = null
+        else break
       }
       if (inp.mag > 0) {
         mechSt.root.x += inp.dir.x * v * dt
         mechSt.root.z += inp.dir.z * v * dt
         mechSt.rigYaw = Math.atan2(inp.dir.x, inp.dir.z)
-        const gait = traversalSpeed > 7 ? 'Sprint' : traversalSpeed > 3.5 ? 'CombatRun' : 'Walk'
-        playClip(hasClip(gait) ? gait : 'CombatRun', { loop: true, fade: 0.25 })
-      } else {
-        playClip('Idle', { loop: true, fade: 0.25 })
       }
+      locomotionBlend(norm, dt)
       mechSt.vy = 0
       // the web attaches ONLY while the player holds the button (fv-60's fix:
       // nothing auto-plays in the sandbox)
@@ -416,13 +428,23 @@ function mechFrame(dt) {
     }
     case 'end':
     case 'falling': {
-      mechSt.vel.y += K.fallG * swing.evalCurve(swing.STAGED.fallCurve, Math.max(0, Math.min(1, traversalSpeed / 3))) * dt
+      mechSt.vel.y += K.fallG * swing.evalCurve(swing.STAGED.fallCurve, traversalNorm) * dt
       mechSt.root.addScaledVector(mechSt.vel, dt)
       mechSt.airTime += dt
-      endPlayTime += dt
-      if (mechSt.phase === 'end' && mechSt.clipDur && endPlayTime >= mechSt.clipDur - 2e-2) {
-        mechSt.phase = 'falling'; mechSt.falling = true
-        if (hasClip('Fall_Loop')) playClip('Fall_Loop', { loop: true })
+      // the Layer 1 clip flow (the tables): Jump_Front → Air @0.76 ·
+      // Jump_High → Air @0.90 · Air → Fall (Fall==true) · Fall → Fall_Loop
+      // @0.76 · Fall_Loop → Air (Fall==false)
+      const cur = mechSt.airClip
+      if (cur) {
+        const clip = byName.get(cur)
+        const nt = clip ? (mechSt.airClipTime / clip.duration) : 1
+        const vyFalling = mechSt.vel.y < -0.6
+        if (cur === 'Jump_Front' && nt >= 0.76) setAirClip('Air')
+        else if (cur === 'Jump_High' && nt >= 0.90) setAirClip('Air')
+        else if (cur === 'Air' && vyFalling) setAirClip('Fall')
+        else if (cur === 'Fall' && nt >= 0.76) setAirClip('Fall_Loop')
+        else if (cur === 'Fall_Loop' && !vyFalling) setAirClip('Air')
+        mechSt.airClipTime += dt
       }
       if (mechSt.root.y <= 0.9) { mechSt.root.y = 0.9; land(); break }
       // the air steering: the decompile's air control nudges the velocity toward the input
@@ -444,6 +466,59 @@ function land() {
   mechSt.falling = false
   mechSt.vel.set(0, 0, 0); mechSt.vy = 0
   mechSt.rigQ = null
+  // the Layer 0 Land recovery: Land plays once, exits into the blend @0.59
+  // (the hard landings get Roll_Land — the decompile's Roll_Land/_Back/_Turn
+  // chain is the future leg; Land covers the normal landing)
+  if (hasClip('Land')) { playClip('Land', { loop: false, fade: 0.1 }); mechSt.landT = 0 }
+  mechSt.airClip = null
+}
+// the air clip flow helper (the Layer 1 tables)
+function setAirClip(name) {
+  mechSt.airClip = name
+  mechSt.airClipTime = 0
+  if (hasClip(name)) playClip(name, { loop: name === 'Air' || name === 'Fall_Loop', fade: 0.15 })
+}
+// the Locomotion blend: the Speed-driven mix of Idle/Walk/Run/Sprint. The
+// blend bands are recreation (the tree internals are not in the exported
+// tables) — tuned against the reference video; the traversal speed is the
+// decompile's Speed parameter.
+const LOCO_ACTIONS = {}
+const LOCO_BANDS = [
+  { clip: 'Idle', at: 0.0 },
+  { clip: 'Walk', at: 0.18 },
+  { clip: 'Run', at: 0.5 },
+  { clip: 'Sprint', at: 0.82 },
+]
+let locoLast = null
+function locomotionBlend(norm, dt) {
+  const clipsAt = LOCO_BANDS.map((b) => ({ name: b.clip, clip: byName.get(b.clip) })).filter((b) => b.clip)
+  // the weights: the piecewise-linear over the normalized speed
+  // the two nearest band clips blend by the fractional position between the
+  // band centers
+  const centers = LOCO_BANDS.map((b) => b.at)
+  let seg = 0
+  for (let i = 0; i < centers.length - 1; i++) if (norm >= centers[i]) seg = i
+  const c0 = centers[seg], c1 = centers[Math.min(centers.length - 1, seg + 1)]
+  let lo = clipsAt[seg], hi = clipsAt[Math.min(clipsAt.length - 1, seg + 1)], t = 0
+  if (c1 > c0) t = Math.max(0, Math.min(1, (norm - c0) / (c1 - c0)))
+  // the actions: created once, all playing, the weights per frame
+  for (const b of clipsAt) {
+    const key = 'loco|' + b.name
+    if (!LOCO_ACTIONS[key]) {
+      const act = mixer.clipAction(poseOnlyClip(b.clip))
+      act.setLoop(T.LoopRepeat, Infinity)
+      act.play()
+      act.setEffectiveWeight(0)
+      LOCO_ACTIONS[key] = act
+    }
+  }
+  const wLo = 1 - t, wHi = t
+  for (const [key, act] of Object.entries(LOCO_ACTIONS)) {
+    const name = key.split('|')[1]
+    act.setEffectiveWeight(name === lo.name ? wLo : name === hi.name ? wHi : 0)
+  }
+  currentAct = LOCO_ACTIONS['loco|' + hi.name]
+  currentName = hi.name
 }
 
 // ---------- the web visuals + the camera + the HUD ----------

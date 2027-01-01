@@ -3078,3 +3078,23 @@ Known staged item: the swing's traversal gain reads the ported
 swingAnimationCurve (0.05–0.35 range) where the game reads Animator
 GetFloat("Swing") — the real "Swing" parameter curve rides the swing clips;
 the gain mapping is staged until the parameter curves are extracted.
+
+## fv-65 deploy — the locomotion state machine — 2027-01-01
+
+**Version `c9e75ff5`** · the lab: /lab/lab
+
+The Layer 0 + Layer 1 state machines ported from the transition tables
+(docs/animations/FuserController.md — the decompiled animator):
+
+- **The locomotion blend**: the Speed-driven mix of Idle/Walk/Run/Sprint
+  (the normalized traversal speed drives the band weights; the band centers
+  are recreation, tuned against the reference) — all four actions play with
+  the live weights, the mixer blends them.
+- **The Land recovery**: Land plays once on landing, exits into the blend at
+  59% of its normalized time (the Layer 0 table: Land → Locomotion @0.59).
+- **The Layer 1 air flow**: Jump_Front (the moving jump) → Air @0.76 ·
+  Jump_High → Air @0.90 · Air → Fall (Fall==true, vy < −0.6) · Fall →
+  Fall_Loop @0.76 · Fall_Loop → Air (Fall==false) — the full airborne clip
+  chain per the tables.
+- Verified live: ground → jump → falling → land recovery → ground, the
+  traversal economy building/decaying, zero page errors.
