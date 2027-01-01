@@ -55,7 +55,11 @@ export function fileOf(path){
   if(/^\/lab\/lab\.html$/.test(path))return {source:path,type:'text/html; charset=utf-8',cache:'no-cache'}
   if(/^\/lab-[\w-]+\.js$/.test(path))return {source:path,type:'text/javascript',cache:kept}
   if(/^\/lab-assets\/[\w-]+\.glb$/.test(path))return {source:path,type:'model/gltf-binary',cache:kept}
-  if(/^\/lab-assets\/city\/[\w-]+\.glb$/.test(path))return {source:path,type:'model/gltf-binary',cache:kept}
+  // fv-68: the lab's animator controller and camera data (exports of the game's own assets)
+  if(/^\/lab-assets\/[\w-]+\.json$/.test(path))return {source:path,type:'application/json',cache:kept}
+  // fv-68: the city's geometry, material table, sky / reflection faces and textures
+  const cityAsset=path.match(/^\/lab-assets\/city(?:\/[\w-]+)?\/([\w-]+)\.(glb|json|jpg)$/)
+  if(cityAsset)return {source:path,type:cityAsset[2]==='glb'?'model/gltf-binary':cityAsset[2]==='json'?'application/json':'image/jpeg',cache:kept}
   if(/^\/glb\/spiderman-\d+$/.test(path))return {source:path,type:'application/octet-stream',cache:kept}
   if(path==='/glb/manifest.json')return {source:path,type:'application/json',cache:'no-cache'}
   if(/^\/island\/[\w-]+\.bin$/.test(path))return {source:path,type:'application/octet-stream',cache:kept}

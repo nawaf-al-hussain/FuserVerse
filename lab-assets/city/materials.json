@@ -1,0 +1,433 @@
+{
+ "slots": {
+  "Combined Mesh (root: scene) 2": {
+   "0": "Highrise",
+   "1": "Storefront",
+   "2": "Roof",
+   "3": "Props",
+   "4": "Fan",
+   "5": "Asphalt",
+   "6": "Pavement",
+   "7": "Floor",
+   "8": "Props",
+   "9": "Fan"
+  },
+  "Combined Mesh (root: scene)": {
+   "0": "Asphalt",
+   "1": "Pavement",
+   "10": "Roof",
+   "11": "Asphalt",
+   "12": "Pavement",
+   "13": "Floor",
+   "2": "Floor",
+   "3": "Asphalt",
+   "4": "Pavement",
+   "5": "Floor",
+   "6": "Props",
+   "7": "Fan",
+   "8": "Downtown",
+   "9": "Storefront"
+  },
+  "Combined Mesh (root: scene) 4": {
+   "0": "Highrise",
+   "1": "Storefront",
+   "2": "Roof"
+  },
+  "Combined Mesh (root: scene) 3": {
+   "0": "Downtown",
+   "1": "Storefront",
+   "2": "Roof",
+   "3": "Props",
+   "4": "Fan"
+  }
+ },
+ "materials": {
+  "Asphalt": {
+   "shader": "R-USER Games/SpiderFuser/Specular(Puddles)",
+   "colors": {
+    "_Color": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_Rooms": [
+     4.0,
+     3.0,
+     0.0,
+     0.0
+    ],
+    "_SpecColor": [
+     0.8019,
+     0.8019,
+     0.8019,
+     1.0
+    ]
+   },
+   "floats": {
+    "_Hue": 0.0,
+    "_HueRange": 1.0,
+    "_RoomAlpha": 0.2,
+    "_ReflectValue": 0.15,
+    "_Shininess": 0.15,
+    "_SnowInfluence": 0.3,
+    "_PuddleInfluence": 0.5
+   },
+   "textures": {}
+  },
+  "Downtown": {
+   "shader": "R-USER Games/SpiderFuser/Buildings/High",
+   "colors": {
+    "_Color": [
+     1.0,
+     1.0,
+     1.0,
+     0.251
+    ],
+    "_Color2": [
+     0.298,
+     0.6943,
+     1.0,
+     0.051
+    ],
+    "_FColor": [
+     0.6,
+     0.6,
+     0.6,
+     0.2
+    ],
+    "_VariationTint": [
+     1.0,
+     0.9526,
+     0.7123,
+     1.0
+    ],
+    "_Rooms": [
+     2.0,
+     2.0,
+     30.0,
+     0.4
+    ],
+    "_SpecColor": [
+     0.4,
+     0.4,
+     0.4,
+     1.0
+    ]
+   },
+   "floats": {
+    "_Hue": 0.0,
+    "_HueRange": 0.15,
+    "_RoomAlpha": 0.2,
+    "_ReflectValue": 0.2,
+    "_Shininess": 0.1
+   },
+   "textures": {
+    "_Cube": "Ref",
+    "_NightTex": "Facade+Decal",
+    "_RoomTex": "InteriorMapping"
+   }
+  },
+  "Fan": {
+   "shader": "Custom/RotateUVs",
+   "colors": {
+    "_Color": [
+     0.5283,
+     0.5283,
+     0.5283,
+     1.0
+    ]
+   },
+   "floats": {
+    "_RotationSpeed": 150.0
+   },
+   "textures": {
+    "_MainTex": "Fan",
+    "_RimTex": "Fan_Grill"
+   }
+  },
+  "Floor": {
+   "shader": "R-USER Games/SpiderFuser/Floor",
+   "colors": {
+    "_Color": [
+     0.63,
+     0.63,
+     0.63,
+     0.1216
+    ],
+    "_FloorColor": [
+     0.9,
+     0.9,
+     0.9,
+     1.0
+    ],
+    "_SpecColor": [
+     0.8,
+     0.8,
+     0.8,
+     1.0
+    ]
+   },
+   "floats": {
+    "_Hue": 0.0,
+    "_HueRange": 1.0,
+    "_Scale": 0.1,
+    "_Scale2": 0.1,
+    "_PScale": 0.01,
+    "_ReflectValue": 0.209,
+    "_Shininess": 0.15
+   },
+   "textures": {}
+  },
+  "Highrise": {
+   "shader": "R-USER Games/SpiderFuser/Buildings/High",
+   "colors": {
+    "_Color": [
+     1.0,
+     1.0,
+     1.0,
+     0.251
+    ],
+    "_Color2": [
+     0.298,
+     0.6943,
+     1.0,
+     0.051
+    ],
+    "_FColor": [
+     0.6,
+     0.6,
+     0.6,
+     0.2
+    ],
+    "_VariationTint": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Rooms": [
+     2.0,
+     2.0,
+     30.0,
+     0.4
+    ],
+    "_SpecColor": [
+     0.4,
+     0.4,
+     0.4,
+     1.0
+    ]
+   },
+   "floats": {
+    "_Hue": 0.6,
+    "_HueRange": 0.15,
+    "_RoomAlpha": 0.2,
+    "_ReflectValue": 0.2,
+    "_Shininess": 0.1
+   },
+   "textures": {
+    "_Blind": "Blinds",
+    "_Cube": "Ref",
+    "_NightTex": "Facade+Decal",
+    "_RoomTex": "InteriorMapping"
+   }
+  },
+  "Pavement": {
+   "shader": "R-USER Games/SpiderFuser/Specular(Puddles)",
+   "colors": {
+    "_Color": [
+     0.8,
+     0.8,
+     0.8,
+     0.0
+    ],
+    "_Rooms": [
+     4.0,
+     3.0,
+     0.0,
+     0.0
+    ],
+    "_SpecColor": [
+     0.8019,
+     0.8019,
+     0.8019,
+     1.0
+    ]
+   },
+   "floats": {
+    "_Hue": 0.0,
+    "_HueRange": 1.0,
+    "_RoomAlpha": 0.2,
+    "_ReflectValue": 0.15,
+    "_Shininess": 0.15,
+    "_SnowInfluence": 0.6,
+    "_PuddleInfluence": 1.0
+   },
+   "textures": {}
+  },
+  "Props": {
+   "shader": "R-USER Games/SpiderFuser/Specular",
+   "colors": {
+    "_Color": [
+     0.9,
+     0.9,
+     0.9,
+     0.4
+    ],
+    "_VariationTint": [
+     1.0,
+     0.9526,
+     0.7123,
+     1.0
+    ],
+    "_Rooms": [
+     4.0,
+     3.0,
+     0.0,
+     0.0
+    ],
+    "_SpecColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "floats": {
+    "_Hue": 0.0,
+    "_HueRange": 0.15,
+    "_RoomAlpha": 0.2,
+    "_ReflectValue": 0.15,
+    "_Shininess": 0.15
+   },
+   "textures": {}
+  },
+  "Roof": {
+   "shader": "R-USER Games/SpiderFuser/Roof",
+   "colors": {
+    "_Color": [
+     0.902,
+     0.902,
+     0.902,
+     0.6431
+    ],
+    "_FloorColor": [
+     0.9,
+     0.9,
+     0.9,
+     1.0
+    ],
+    "_SpecColor": [
+     0.3,
+     0.3,
+     0.3,
+     1.0
+    ]
+   },
+   "floats": {
+    "_Hue": 0.0,
+    "_HueRange": 1.0,
+    "_Scale": 0.04,
+    "_Scale2": 0.1,
+    "_PScale": 0.02,
+    "_ReflectValue": 0.209,
+    "_Shininess": 0.3,
+    "_FresnelPower": 1.5,
+    "_Gloss": 0.532,
+    "_Specular": 0.51
+   },
+   "textures": {}
+  },
+  "Storefront": {
+   "shader": "R-USER Games/SpiderFuser/Buildings/High",
+   "colors": {
+    "_Color": [
+     1.0,
+     1.0,
+     1.0,
+     0.251
+    ],
+    "_VariationTint": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Rooms": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "_SpecColor": [
+     0.8,
+     0.8,
+     0.8,
+     1.0
+    ]
+   },
+   "floats": {
+    "_Hue": 0.0,
+    "_HueRange": 0.464,
+    "_RoomAlpha": 0.2,
+    "_ReflectValue": 0.15,
+    "_Shininess": 0.1
+   },
+   "textures": {
+    "_Cube": "Ref",
+    "_NightTex": "Facade+Decal"
+   }
+  }
+ },
+ "lights": [
+  {
+   "name": "Directional Light",
+   "color": [
+    1.0,
+    0.9372549057006836,
+    0.8745098114013672
+   ],
+   "intensity": 0.5,
+   "rotation": [
+    -0.03717248514294624,
+    0.8921759128570557,
+    -0.35620564222335815,
+    -0.27524179220199585
+   ],
+   "shadows": 2
+  },
+  {
+   "name": "Directional Light",
+   "color": [
+    1.0,
+    0.9372549057006836,
+    0.8745098114013672
+   ],
+   "intensity": 0.800000011920929,
+   "rotation": [
+    -0.37690722942352295,
+    0.3926076889038086,
+    -0.24977146089076996,
+    -0.8008835315704346
+   ],
+   "shadows": 2
+  },
+  {
+   "name": "Directional Light",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "intensity": 1.0,
+   "rotation": [
+    0.2867381274700165,
+    -0.6657906174659729,
+    0.3104632496833801,
+    0.6149119734764099
+   ],
+   "shadows": 0
+  }
+ ]
+}

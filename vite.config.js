@@ -326,8 +326,9 @@ export default defineConfig(({command,mode})=>{
         // fv-60: the lab's playable rig — the recovered Spider-Man pack,
         // extracted to a self-contained GLB (the game's own character on the
         // layout skeleton the banks serve)
-        if(existsSync('lab-assets')){mkdirSync(out+'/lab-assets',{recursive:true});for(const f of readdirSync('lab-assets'))if(f.endsWith('.glb'))copyFileSync('lab-assets/'+f,out+'/lab-assets/'+f)}
-        if(existsSync('lab-assets/city')){mkdirSync(out+'/lab-assets/city',{recursive:true});for(const f of readdirSync('lab-assets/city'))if(f.endsWith('.glb'))copyFileSync('lab-assets/city/'+f,out+'/lab-assets/city/'+f)}
+        if(existsSync('lab-assets')){mkdirSync(out+'/lab-assets',{recursive:true});for(const f of readdirSync('lab-assets'))if(f.endsWith('.glb')||f.endsWith('.json'))copyFileSync('lab-assets/'+f,out+'/lab-assets/'+f)}
+        // fv-68: the city's material table, sky and reflection faces and textures
+        if(existsSync('lab-assets/city')){const copy=(dir,rel)=>{mkdirSync(out+'/lab-assets/city'+(rel?'/'+rel:''),{recursive:true});for(const f of readdirSync(dir,{withFileTypes:true})){const r=rel?rel+'/'+f.name:f.name;if(f.isDirectory())copy(dir+'/'+f.name,r);else if(/\.(glb|json|jpg)$/.test(f.name))copyFileSync('lab-assets/city/'+r,out+'/lab-assets/city/'+r)}};copy('lab-assets/city','')}
         // fv-63: the canonical library GLB (49 MB) served as blocks — the
         // asset host's per-file cap cannot carry it whole; the lab fetches
         // the parts and parses the concatenated buffer (the scene-blocks

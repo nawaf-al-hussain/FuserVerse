@@ -24,62 +24,117 @@
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { createSwingMechanic } from './swing-core.js'
-import { createFuserMovement, createJumpState, STATE, clamp01 } from './movement-core.js'
+import { createFuserMovement, createJumpState, STATE, clamp01, moveTowards } from './movement-core.js'
+import { createAnimator } from './animator-core.js'
+import { createCamControl } from './camera-core.js'
+import { shadeCity } from './city-materials.js'
 
 const status = (t) => { document.getElementById('status').textContent = t }
 const hudEl = document.getElementById('hud')
 
-// ---------- the scene: Starfall-City-like towers over a street grid ----------
+// ---------- the scene: Starfall City — the game's own geometry, materials and sky ----------
 const stage = document.getElementById('stage')
 const renderer = new T.WebGLRenderer({ antialias: true })
 renderer.setSize(stage.clientWidth, stage.clientHeight)
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
 stage.appendChild(renderer.domElement)
 const scene = new T.Scene()
-scene.background = new T.Color(0x0d1420)
-scene.fog = new T.Fog(0x0d1420, 80, 460)
-const camera = new T.PerspectiveCamera(50, stage.clientWidth / stage.clientHeight, 0.1, 700)
+const camera = new T.PerspectiveCamera(50, stage.clientWidth / stage.clientHeight, 0.1, 2500)
 addEventListener('resize', () => {
   camera.aspect = stage.clientWidth / stage.clientHeight
   camera.updateProjectionMatrix()
   renderer.setSize(stage.clientWidth, stage.clientHeight)
 })
-const sun = new T.DirectionalLight(0xfff2e0, 2.2); sun.position.set(40, 90, 30)
-scene.add(sun, new T.AmbientLight(0x8fa3c8, 0.85), new T.HemisphereLight(0x9ab4e0, 0x28221c, 0.85))
-const street = new T.Mesh(new T.PlaneGeometry(700, 700), new T.MeshStandardMaterial({ color: 0x151c2a, roughness: 0.95 }))
-street.rotation.x = -Math.PI / 2; scene.add(street)
-const grid = new T.GridHelper(700, 140, 0x24344e, 0x18233a); grid.position.y = 0.01; scene.add(grid)
 // fv-64: THE REAL CITY — the game's own Starfall City geometry
-// (Combined_Mesh_(root_scene) 1-4, extracted with the RE repo's web kit)
+// (Combined_Mesh_(root_scene) 1-4); fv-68: its real material slots, sky and light
 status('loading Starfall City…')
-const towers = []
+const loader = new GLTFLoader()
+const towers = []           // only filled by the procedural fallback
+const cityMeshes = []
+const cityParts = []
+let cityLook = null
 try {
-  for (let i = 0; i < 4; i++) {
-    const cityGltf = await loader.loadAsync('/lab-assets/city/city-' + i + '.glb')
-    const cityPart = cityGltf.scene
-    cityPart.traverse((o) => { o.frustumCulled = false })
-    scene.add(cityPart)
-    cityPart.traverse((o) => {
-      if (o.isMesh) {
-        o.geometry.computeBoundingBox()
-        const bb = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)
-        const h = bb.max.y - bb.min.y
-        if (h > 12 && bb.max.y > 12) towers.push({ x: (bb.min.x + bb.max.x) / 2, z: (bb.min.z + bb.max.z) / 2, w: bb.max.x - bb.min.x, d: bb.max.z - bb.min.z, h: bb.max.y, top: bb.max.y })
-      }
-    })
+  for (const n of ['city', 'city-2', 'city-3', 'city-4']) {
+    const cityGltf = await loader.loadAsync('/lab-assets/city/' + n + '.glb')
+    const part = cityGltf.scene
+    part.name = n
+    part.traverse((o) => { o.frustumCulled = false })
+    scene.add(part)
+    cityParts.push(part)
+    part.traverse((o) => { if (o.isMesh) cityMeshes.push(o) })
   }
-  console.log('city towers registered:', towers.length)
+  cityLook = await shadeCity(scene, cityParts)
+  console.log('Starfall City loaded:', cityMeshes.length, 'meshes, materials', JSON.stringify(cityLook.materials))
 } catch (e) {
   console.warn('the city GLBs failed, procedural fallback: ' + e.message)
+  scene.background = new T.Color(0x0d1420)
+  scene.fog = new T.Fog(0x0d1420, 80, 460)
+  scene.add(new T.HemisphereLight(0x9ab4e0, 0x28221c, 0.85))
+  const sun = new T.DirectionalLight(0xfff2e0, 2.2); sun.position.set(40, 90, 30); scene.add(sun)
   const towerMat = new T.MeshStandardMaterial({ color: 0x1e2a40, roughness: 0.85, metalness: 0.15 })
   for (let gx = -3; gx <= 3; gx++) for (let gz = -3; gz <= 3; gz++) {
     if (gx === 0 && gz === 0) continue
     const h = 26 + Math.random() * 46
-    const x = gx * 54, z = gz * 54
+    const x = 297.8 + gx * 54, z = -773 + gz * 54
     const tower = new T.Mesh(new T.BoxGeometry(14, h, 14), towerMat)
-    tower.position.set(x, h / 2, z); scene.add(tower)
-    towers.push({ x, z, w: 14, d: 14, h, top: h })
+    tower.position.set(x, 38.8 + h / 2, z); scene.add(tower)
+    towers.push({ x, z, w: 14, d: 14, h, top: 38.8 + h })
   }
+}
+
+// ---------- the city's ground: a heightfield rasterized from its triangles ----------
+// Every cell (1 m) holds the highest surface above it, so the movement model
+// can stand on streets and rooftops, be blocked by walls and fall off edges.
+const CITY = { x0: 150, z0: -1050, w: 560, d: 480, cell: 1, h: null, streetY: 38.8 }
+function buildCityHeight() {
+  const n = CITY.w * CITY.d
+  CITY.h = new Float32Array(n)
+  const v = new T.Vector3(), a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3()
+  for (const o of cityMeshes) {
+    o.updateMatrixWorld(true)
+    const g = o.geometry, pos = g.attributes.position, idx = g.index
+    const tri = (i0, i1, i2) => {
+      a.fromBufferAttribute(pos, i0).applyMatrix4(o.matrixWorld)
+      b.fromBufferAttribute(pos, i1).applyMatrix4(o.matrixWorld)
+      c.fromBufferAttribute(pos, i2).applyMatrix4(o.matrixWorld)
+      const top = Math.max(a.y, b.y, c.y)
+      const minX = Math.min(a.x, b.x, c.x), maxX = Math.max(a.x, b.x, c.x)
+      const minZ = Math.min(a.z, b.z, c.z), maxZ = Math.max(a.z, b.z, c.z)
+      const cx0 = Math.max(0, Math.floor(minX - CITY.x0)), cx1 = Math.min(CITY.w - 1, Math.ceil(maxX - CITY.x0))
+      const cz0 = Math.max(0, Math.floor(minZ - CITY.z0)), cz1 = Math.min(CITY.d - 1, Math.ceil(maxZ - CITY.z0))
+      // a near-vertical triangle (a wall) has a sliver footprint: keep its top
+      // edge along the footprint so walls read as full-height obstacles
+      const area2 = Math.abs((b.x - a.x) * (c.z - a.z) - (c.x - a.x) * (b.z - a.z))
+      for (let cz = cz0; cz <= cz1; cz++) for (let cx = cx0; cx <= cx1; cx++) {
+        const px = CITY.x0 + cx + 0.5, pz = CITY.z0 + cz + 0.5
+        let inside = false
+        if (area2 < 1e-4) inside = Math.abs(px - a.x) < 0.7 && Math.abs(pz - a.z) < 0.7 && px >= minX - 0.7 && px <= maxX + 0.7 && pz >= minZ - 0.7 && pz <= maxZ + 0.7
+        else {
+          const d1 = (px - b.x) * (a.z - b.z) - (a.x - b.x) * (pz - b.z)
+          const d2 = (px - c.x) * (b.z - c.z) - (b.x - c.x) * (pz - c.z)
+          const d3 = (px - a.x) * (c.z - a.z) - (c.x - a.x) * (pz - a.z)
+          const neg = d1 < 0 || d2 < 0 || d3 < 0, posn = d1 > 0 || d2 > 0 || d3 > 0
+          inside = !(neg && posn)
+        }
+        if (inside) { const k = cz * CITY.w + cx; if (top > CITY.h[k]) CITY.h[k] = top }
+      }
+    }
+    if (idx) for (let i = 0; i < idx.count; i += 3) tri(idx.getX(i), idx.getX(i + 1), idx.getX(i + 2))
+    else for (let i = 0; i < pos.count; i += 3) tri(i, i + 1, i + 2)
+  }
+  void v
+  let cells = 0; for (let i = 0; i < n; i++) if (CITY.h[i] > 0.5) cells++
+  console.log('city heightfield: ', cells, 'raised cells of', n)
+}
+if (cityMeshes.length) buildCityHeight()
+// the ground height under a point: the highest surface in its cell; the city's
+// streets sit on a plateau at 38.8 m (the lowest geometry in the combined meshes),
+// and everything outside the loaded chunk is the street level
+function groundYAt(x, z) {
+  if (!CITY.h) return CITY.streetY
+  const cx = Math.floor(x - CITY.x0), cz = Math.floor(z - CITY.z0)
+  if (cx < 0 || cz < 0 || cx >= CITY.w || cz >= CITY.d) return CITY.streetY
+  return CITY.h[cz * CITY.w + cx] || CITY.streetY
 }
 
 // ---------- the canonical library, block-served ----------
@@ -95,7 +150,6 @@ const total = new Uint8Array(manifest.total)
 let off = 0
 for (const p of parts) { total.set(p, off); off += p.length }
 if (off !== manifest.total) throw new Error('block reassembly length mismatch')
-const loader = new GLTFLoader()
 const gltf = await loader.parseAsync(total.buffer, '')
 const rig = gltf.scene
 const animations = gltf.animations
@@ -175,46 +229,81 @@ const dropLine = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(
   new T.LineDashedMaterial({ color: 0xe6b422, transparent: true, opacity: 0.3, dashSize: 0.3, gapSize: 0.3 }))
 scene.add(dropLine)
 
-// ---------- the state machine (mechSt — the viewer's phase machine, open world) ----------
-// fv-67: THE REAL MOVEMENT MODEL. The ground and the air are ONE integrator
-// now — FuserMovement::UpdateMovement (lab/movement-core.js, the verbatim port
-// of the decompile). The body moves along its facing at Jog/Sprint/Swim speed
-// times the Animator "Speed" parameter; the input turns the facing; _gravity is
-// the vertical velocity; the jump is charge-on-hold / launch-on-release; the
-// landing clip comes from the decompile's own selection. The traversal speed
-// (FuserController::UpdateTraversalSpeed, also ported verbatim) now feeds the
-// gravity falloff curve instead of the ground speed.
-const GROUND_Y = 0.9                       // the carrier's root height standing on the street
+// ---------- the state machine ----------
+// fv-67: the ground and the air are ONE integrator — FuserMovement::UpdateMovement
+// (lab/movement-core.js, the verbatim port of the decompile). The body moves
+// along its facing at Jog/Sprint/Swim speed times the Animator "Speed"
+// parameter; the input turns the facing; _gravity is the vertical velocity; the
+// jump is charge-on-hold / launch-on-release; the landing clip comes from the
+// decompile's own selection.
+// fv-68: the animation is the game's OWN state machine (lab/animator-core.js,
+// running lab-assets/controller.json — the exported FuserController
+// AnimatorController: 11 layers, 218 states, the authored blend trees and
+// every transition). The lab no longer picks clips by hand: the decompiled
+// code's Animator calls (Play / CrossFadeInFixedTime / SetFloat / SetBool /
+// SetLayerWeight) drive the same machines the game runs.
+const GROUND_Y = 0.9                       // the carrier's root height above whatever surface it stands on
+const SPAWN = { x: 429.8, z: -793.3 }       // on the Asphalt, centre of the block
 const fuser = {
   State: STATE.Normal, isGrounded: true, isJumpHold: false, isJumping: false, isRolling: false,
   isQuickZip: false, isFalling: false, isFallingBack: false, isZapTop: false, isWallCrash: false,
   isPointLaunch: false, isFighting: false, isDodging: false, isHurting: false, isDiving: false,
   forceRoll: false, isSwingEnd: false, dontMove: false, interiorMode: false, cutsceneMode: false,
   isInWater: false, TraversalSpeed: 1.0, TraversalSpeedNormalized: 0.0, fallTimer: 0,
+  isJumpingAnim: false,
 }
-const animParams = { Speed: 0, Lean: 0, Hold: 0, AirTime: 0, Swing: 0, FallBack: 0 }
 const mechSt = {
   phase: 'move', search: 0,
-  root: new T.Vector3(0, GROUND_Y, 0), vy: 0, vel: new T.Vector3(),
+  // the spawn: a street crossing in the middle of the loaded city block, under
+  // 76 m towers (chosen from the Asphalt triangles; the rig's own bind position
+  // 297.8, 40.5, -773 lies at the block's western edge)
+  root: new T.Vector3(SPAWN.x, 0, SPAWN.z), vy: 0, vel: new T.Vector3(),
   mirror: false, falling: false, isFallingBack: false,
   airTime: 0, peakSpeed: 0, swingTravel: 0, lastBackTangent: null,
   cooldownUntil: 0, rigYaw: 0, yawFix: 0,
-  styleName: null, endName: null, clipDur: 0,
-  swingStartY: 0, endPlayTime: 0, rigQ: null, landT: null, landName: null, airClip: null, airClipTime: 0,
-  impactShake: 0, jumped: false,
+  styleName: null, endName: null,
+  swingStartY: 0, rigQ: null, impactShake: 0,
 }
+mechSt.root.y = groundYAt(mechSt.root.x, mechSt.root.z) + GROUND_Y
 const jumpState = createJumpState()
+
+// ---------- the mixer + the game's animator ----------
+const mixer = new T.AnimationMixer(rig)
+status('loading the animator controller…')
+const controller = await (await fetch('/lab-assets/controller.json')).json()
+const animator = createAnimator({ mixer, clipOf: (n) => byName.get(n), poseOnly: poseOnlyClip, controller })
+const animParams = animator.params
+window.__animator = animator  // the probe hook
+// ---------- the camera: CamControl on the game's own view profiles ----------
+const cameraData = await (await fetch('/lab-assets/camera.json')).json()
+const camCtl = createCamControl({ camera, data: cameraData, collide: (from, to) => {
+  // the city blocks the camera: the first wall between the character and the camera
+  if (!cityMeshes.length) return Infinity
+  const d = to.clone().sub(from); const len = d.length()
+  raycaster.set(from, d.normalize()); raycaster.far = len
+  const hit = raycaster.intersectObjects(cityMeshes, false)[0]
+  return hit ? hit.distance : Infinity
+} })
+status(`the canonical rig + ${animations.length} authentic clips loaded · the game's animator controller (${controller.layers.length} layers) · camera`)
+window.__cam = camCtl  // the probe hook
+// the look input: drag with the left button (the right button is the web)
+let lookDrag = null
+stage.addEventListener('pointerdown', (e) => { if (e.button === 0) { lookDrag = { x: e.clientX, y: e.clientY }; stage.setPointerCapture(e.pointerId) } })
+stage.addEventListener('pointermove', (e) => { if (!lookDrag) return; camCtl.look(e.clientX - lookDrag.x, e.clientY - lookDrag.y); lookDrag = { x: e.clientX, y: e.clientY } })
+const endLook = () => { lookDrag = null; camCtl.lookReleased() }
+stage.addEventListener('pointerup', endLook); stage.addEventListener('pointercancel', endLook)
 const mv = createFuserMovement({
   fuser,
   anim: {
-    getFloat: (n) => animParams[n] ?? 0,
-    setFloat: (n, v) => { animParams[n] = v },
-    play: (name) => { const r = resolveClip(name); if (!r) return false; playClip(r, { loop: false, fade: 0 }); if (AIR_CLIPS.has(name)) { mechSt.airClip = name; mechSt.airClipTime = 0 } if (LAND_CLIPS.has(name)) { mechSt.landT = 0; mechSt.landName = name; mechSt.airClip = null } return true },
-    crossFade: (name, t) => { const r = name === 'Null_Air' ? null : resolveClip(name); if (r) playClip(r, { loop: false, fade: t }) },
-    isTagPlayingAbs: () => false,
-    setLayerWeight: () => {},
-    getBool: (n) => !!animParams[n], setBool: (n, v) => { animParams[n] = v },
-    stateNormalizedTime: () => (mechSt.landT ?? mechSt.airClipTime / Math.max(1e-3, byName.get(resolveClip(mechSt.airClip))?.duration ?? 1)),
+    getFloat: (n) => animator.get(n),
+    setFloat: (n, v) => animator.set(n, v),
+    getBool: (n) => animator.getBool(n),
+    setBool: (n, v) => animator.setBool(n, v),
+    play: (name) => animator.play(name),
+    crossFade: (name, t) => animator.crossFade(name, t),
+    isTagPlayingAbs: (tag) => animator.isTagPlaying(tag),
+    setLayerWeight: (li, w) => animator.setLayerWeight(li, w),
+    stateNormalizedTime: (layer = 0) => animator.normalizedTime(layer),
   },
   body: {
     get forward() { return { x: Math.sin(mechSt.rigYaw), z: Math.cos(mechSt.rigYaw) } },
@@ -224,44 +313,64 @@ const mv = createFuserMovement({
       mechSt.rigYaw += Math.max(-maxRad, Math.min(maxRad, d))
     },
     move(dx, dy, dz) {
-      mechSt.root.x += dx; mechSt.root.y += dy; mechSt.root.z += dz
-      if (mechSt.root.y <= GROUND_Y) { mechSt.root.y = GROUND_Y; if (mv._gravity < 0) mv._gravity = 0 }
+      // CharacterController.Move against the city heightfield: a step of at
+      // most 0.5 m is climbed, a taller rise is a wall (the horizontal part of
+      // the move is refused), and the ground catches a fall
+      const px = mechSt.root.x, pz = mechSt.root.z
+      mechSt.root.x += dx; mechSt.root.z += dz; mechSt.root.y += dy
+      const g = groundYAt(mechSt.root.x, mechSt.root.z) + 0.9
+      if (mechSt.root.y < g) {
+        if (g - mechSt.root.y <= 0.5) mechSt.root.y = g
+        else { mechSt.root.x = px; mechSt.root.z = pz; const g2 = groundYAt(px, pz) + 0.9; if (mechSt.root.y < g2) mechSt.root.y = g2 }
+        if (mv._gravity < 0) mv._gravity = 0
+      }
     },
     inverseTransformDirection(v) {
       const c = Math.cos(-mechSt.rigYaw), s = Math.sin(-mechSt.rigYaw)
       return { x: v.x * c + v.z * s, y: v.y, z: -v.x * s + v.z * c }
     },
   },
-  ground: { get height() { return Math.max(0, GROUND_Y - mechSt.root.y) } },
-  skills: { jumpMultiplier: 1.0, jumpHoldLevel: 1, powerJumpLevel: 0 },
+  // GroundCheck.height: how far below the character the ground is (0 when standing on it)
+  ground: { get height() { return Math.max(0, mechSt.root.y - (groundYAt(mechSt.root.x, mechSt.root.z) + 0.9)) } },
+  skills: { jumpMultiplier: 1.0, jumpHoldLevel: 1, powerJumpLevel: 2 },
 })
-// The decompile names clips this build of the library does not carry. Each
-// fallback is the same-role clip that IS in the library (data.json catalog);
-// nothing is re-timed or re-targeted.
-const CLIP_FALLBACK = {
-  'Jump_Front': 'Jump_High', 'Jump_Hold': 'Jump_Charge', 'Land_Impact': 'Land',
-  'Roll_Land': 'Land', 'Fall_Loop': 'Fall', 'Point Launch': 'PointLaunch', 'Run': 'CombatRun',
+// FuserController::AnimLayerControl — the Fuser flags the movement code reads
+// are mirrors of the animator's state tags, refreshed every frame
+let windAdd = 0
+function syncFlagsFromAnimator() {
+  fuser.isRolling = animator.isTagPlaying('Roll', 0)
+  // AnimLayerControl: isFalling = airborne while the 'Air' tag plays (current or
+  // next state) — the tag slot 0x2b1f018 resolves to "Air" in the other exports
+  fuser.isFalling = !fuser.isGrounded && animator.isTagPlaying('Air', 1)
+  fuser.isSwingEnd = animator.isTagPlaying('SwingEnd', 1)
+  fuser.isJumpingAnim = animator.isTagPlaying('Jump', 1)
+  // the point-launch flag mirrors the 'PointJump' tag (PointLaunch / Point_Jump)
+  fuser.isPointLaunch = animator.isTagPlaying('PointJump', 1)
+  // AnimLayerControl: the Mode parameter mirrors the player state (Normal 0,
+  // Swinging 1, SwingEnd 2, wall crawl 3, Air 4, Combat 5, anything else -1)
+  const S = fuser.State
+  animator.set('Mode', S === STATE.Normal ? 0 : S === STATE.Air ? 4 : S === 4 ? 3 : S === 0x20 ? 5 : S === STATE.Swinging ? 1 : S === STATE.SwingEnd ? 2 : -1)
 }
-const resolveClip = (name) => hasClip(name) ? name : (CLIP_FALLBACK[name] && hasClip(CLIP_FALLBACK[name]) ? CLIP_FALLBACK[name] : null)
-const AIR_CLIPS = new Set(['Jump_Front', 'Jump_High', 'Jump_Charge', 'Jump_Hold', 'Air', 'Fall', 'Fall_Loop', 'Point Launch'])
-const LAND_CLIPS = new Set(['Land', 'LandAdd', 'Roll_Land', 'Roll_Land_Back', 'Land_Impact'])
-const updateTraversalSpeed = (dt) => mv.updateTraversalSpeed(dt)
-
-// ---------- the mixer + the clip serving ----------
-const mixer = new T.AnimationMixer(rig)
-let currentAct = null, currentName = null, endPlayTime = 0
-function playClip(name, { loop = true, fade = 0.2 } = {}) {
-  const clip = byName.get(name)
-  if (!clip) return null
-  const act = mixer.clipAction(poseOnlyClip(clip))
-  act.setLoop(loop ? T.LoopRepeat : T.LoopOnce, loop ? Infinity : 1)
-  act.clampWhenFinished = !loop
-  act.reset().fadeIn(fade).play()
-  if (currentAct && currentAct !== act) currentAct.fadeOut(fade)
-  currentAct = act; currentName = name
-  if (!loop) endPlayTime = 0
-  return act
+// AnimLayerControl's layer weights: the swing layer follows the Swinging
+// state (6/s). The air layer's driver in the decompile is a tag test whose
+// string the first export did not resolve; the lab's rule — on while airborne,
+// in a jump/hold state or charging, off on the ground, eased at 5/s — stands
+// in for that line until the tag is recovered.
+let airWeight = 0
+function syncLayerWeights(dt) {
+  animator.setLayerWeight(4, fuser.State === STATE.Swinging ? 1 : 0, dt * 6)
+  const airOn = !fuser.isGrounded || fuser.isJumpHold || animator.isTagPlaying('Jump', 1)
+  airWeight += ((airOn ? 1 : 0) - airWeight) * Math.min(1, dt * 5)
+  animator.setLayerWeight(1, airWeight)
+  // AnimLayerControl: in the Air / SwingEnd modes WindAdd eases toward
+  // |velocity| / 30 at 6/s (slot 0x2b1eff4 = "WindAdd"); the wind layer (8)
+  // follows it at 5/s
+  const windTarget = animator.get('Mode') === 2 || animator.get('Mode') === 4 ? Math.min(1, camSpeed / 30) : 0
+  windAdd = moveTowards(windAdd, windTarget, 6 * dt)
+  animator.set('WindAdd', windAdd)
+  animator.setLayerWeight(8, windAdd, dt * 5)
 }
+const lerp = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t))
 
 // ---------- input (the game's own semantics: InputManager.Run / Jump_State) ----------
 // WASD / arrows move (the left stick) · Shift = Run (a held button, as in the
@@ -287,32 +396,43 @@ stage.addEventListener('contextmenu', (e) => e.preventDefault())
 function jumpQueuedWeb() { mechSt.search = 0.99; mechSt.cooldownUntil = Math.min(mechSt.cooldownUntil, performance.now() / 1000) }
 const isRun = () => !!(keysDown['ShiftLeft'] || keysDown['ShiftRight'])
 const isJumpDown = () => !!keysDown['Space']
+const lastInput = { fwd: 0 }
 function readInput() {
   const f = (keysDown['KeyW'] || keysDown['ArrowUp'] ? 1 : 0) - (keysDown['KeyS'] || keysDown['ArrowDown'] ? 1 : 0)
+  lastInput.fwd = f
   const s = (keysDown['KeyD'] || keysDown['ArrowRight'] ? 1 : 0) - (keysDown['KeyA'] || keysDown['ArrowLeft'] ? 1 : 0)
   if (!f && !s) return { dir: new T.Vector3(0, 0, 1), mag: 0 }
-  const camF = new T.Vector3(); camera.getWorldDirection(camF); camF.y = 0; camF.normalize()
-  const camR = new T.Vector3(1, 0, 0).applyQuaternion(camera.quaternion); camR.y = 0; camR.normalize()
+  // camera-relative through the camera's yaw (the game's controller does the
+  // same with the camera's euler y)
+  const yaw = camCtl.cam.yaw
+  const camF = new T.Vector3(Math.sin(yaw), 0, Math.cos(yaw))
+  const camR = new T.Vector3(Math.cos(yaw), 0, -Math.sin(yaw))
   const dir = camF.multiplyScalar(f).addScaledVector(camR, s).normalize()
   return { dir, mag: 1 }
 }
 
-// ---------- the anchor staging (simplified — disclosed) ----------
-function stageAnchor() {
-  const fwd = new T.Vector3(Math.sin(mechSt.rigYaw), 0, Math.cos(mechSt.rigYaw))
-  let best = null, bestD = Infinity
-  for (const t of towers) {
-    const top = new T.Vector3(t.x, t.h, t.z)
-    const to = top.clone().sub(mechSt.root)
-    const d = to.length()
-    if (d > 6 && d < 48 && to.clone().setY(0).normalize().dot(fwd) > 0.45 && top.y > mechSt.root.y + 3) {
-      if (d < bestD) { bestD = d; best = top }
+// ---------- the web-attach search (ray casts against the real city) ----------
+const raycaster = new T.Raycaster()
+const DEG = Math.PI / 180
+function findWebAnchor(fwd) {
+  findWebAnchor.lastHit = false
+  if (!cityMeshes.length) return null
+  const origin = mechSt.root.clone().add(new T.Vector3(0, 1.5, 0))
+  raycaster.far = 70
+  const up = new T.Vector3(0, 1, 0)
+  for (const pitch of [55, 40, 70, 25]) {
+    for (const yaw of [0, 18, -18, 36, -36]) {
+      const d = new T.Vector3(0, Math.sin(pitch * DEG), Math.cos(pitch * DEG))
+        .applyAxisAngle(up, (yaw * DEG) + Math.atan2(fwd.x, fwd.z)).normalize()
+      raycaster.set(origin, d)
+      const hit = raycaster.intersectObjects(cityMeshes, false)[0]
+      // RECREATION of FuserSwing's search limits: the web needs a wall far and
+  // high enough to swing from (a tether to the nearest facade drags the
+  // character up it); the game's search itself is a coroutine outside the export
+  if (hit && hit.point.y > mechSt.root.y + 8 && hit.distance > 14) { findWebAnchor.lastHit = true; return hit.point.clone() }
     }
   }
-  const anchor = best ? best.clone().add(new T.Vector3(0, 2, 0))
-    : mechSt.root.clone().addScaledVector(fwd, 9).setY(mechSt.root.y + K.groundOffset + K.ctor.tetherLength + 2)
-  anchor.y = Math.max(anchor.y, mechSt.root.y + 4)
-  return anchor
+  return null
 }
 
 // ---------- attach / release (the viewer's flow, open world) ----------
@@ -322,11 +442,17 @@ function doAttach() {
   const swingClip = byName.get(pick.name)
   if (!swingClip) return
   mechSt.styleName = swingClip.name
-  // the anchor: staged ahead at the decompile heights (the ground floor
-  // hitY+2+5 plus one ctor tether — the viewer's own staged-anchor recipe)
+  // the web point: the game searches the level geometry ahead and above
+  // (FuserSwing's web-attach search); the lab ray-casts the real city in a fan
+  // around the facing and takes the first hit. Without a hit (open street) it
+  // falls back to the staged anchor — the viewer's own recipe, disclosed.
   const fwd = new T.Vector3(Math.sin(mechSt.rigYaw), 0, Math.cos(mechSt.rigYaw))
-  const anchor = mechSt.root.clone().addScaledVector(fwd, 7)
-  anchor.y = Math.max(mechSt.root.y + K.groundOffset + K.groundMargin + K.ctor.tetherLength + 1, anchor.y)
+  let anchor = findWebAnchor(fwd)
+  if (!anchor) {
+    anchor = mechSt.root.clone().addScaledVector(fwd, 9)
+    anchor.y = Math.max(mechSt.root.y + K.groundOffset + K.groundMargin + K.ctor.tetherLength + 1, anchor.y)
+  }
+  mechSt.anchorReal = !!findWebAnchor.lastHit
   const hand = (bones.handR || bones.hips).getWorldPosition(new T.Vector3())
   const lateral = new T.Vector3().subVectors(anchor, hand).dot(new T.Vector3(Math.cos(mechSt.rigYaw), 0, -Math.sin(mechSt.rigYaw)))
   mechSt.mirror = lateral > 0
@@ -336,10 +462,12 @@ function doAttach() {
   swing.calibrateSpeedCurve(pick.entry, mech.phase, swingClip.duration)
   mechSt.swingStartY = mechSt.root.y
   mechSt.swingTravel = 0; mechSt.peakSpeed = 0
-  playClip(swingClip.name, { loop: true })
+  // the swing clip is a state of the game's own swing layer (layer 4); the
+  // air layer empties under it (Null_Air)
+  animator.play(swingClip.name, { layer: 4 })
+  animator.crossFade('Null_Air', 0.2)
   mechSt.phase = 'swing'
   fuser.State = STATE.Swinging
-  mechSt.landT = null; mechSt.landName = null; mechSt.airClip = null
   webFade = 1
 }
 let webFade = 1
@@ -369,11 +497,12 @@ function endSwing(fullEnd) {
   mv.force.x = impulse.x; mv.force.y = 0; mv.force.z = impulse.z
   mv._gravity = impulse.y
   mechSt.vel.copy(impulse); mechSt.vy = impulse.y
-  playClip(endName, { loop: false })
-  mechSt.phase = 'end'; endPlayTime = 0
+  // the end state is a Layer 1 state with its own speed, exit time and fade;
+  // it hands off to Air or Fall_Loop by itself
+  animator.play(endName, { layer: 1 })
+  mechSt.phase = 'end'
   fuser.State = STATE.SwingEnd
   mv.forceFall()
-  mechSt.clipDur = byName.get(endName)?.duration ?? 0
 }
 
 // ---------- the grip hands (world positions for the mechanic) ----------
@@ -395,7 +524,7 @@ function mechFrame(dt) {
     case 'move': {
       // FuserController::Update — UpdateMovement, then UpdateOverall, then the
       // traversal speed, every frame, grounded or not
-      fuser.isGrounded = mechSt.root.y <= GROUND_Y + 1e-3
+      fuser.isGrounded = mechSt.root.y <= groundYAt(mechSt.root.x, mechSt.root.z) + 0.9 + 1e-3
       if (fuser.isGrounded && fuser.State === STATE.Air) fuser.State = STATE.Normal
       if (!fuser.isGrounded && fuser.State === STATE.Normal) fuser.State = STATE.Air
       const stick = { x: inp.dir.x * inp.mag, y: inp.dir.z * inp.mag }
@@ -407,68 +536,25 @@ function mechFrame(dt) {
       // hold's start)
       const js = jumpState.update(isJumpDown())
       if (js === 1 && fuser.isGrounded && fuser.State === STATE.Normal && !fuser.isJumpHold && !fuser.isHurting) fuser.isJumpHold = true
-      const before = mv._gravity
-      const wasLaunched = mv.launched
       mv.launched = null; mv.landed = null
       mv.updateMovement(inp.mag > 0 ? inp.dir : { x: 0, y: 0, z: 0 }, stick, isRun(), js, false, dt)
       mv.updateOverall(dt)
       mv.updateTraversalSpeed(dt)
-      fuser.isSwingEnd = false
-      if (mv.launched) { mechSt.jumped = true; mechSt.airTime = 0; fuser.isFalling = false; mechSt.landT = null; mechSt.landName = null }
-      if (mv.landed) {
-        mechSt.jumped = false
-        if (mv.impact) { mechSt.impactShake = 0.35; mv.impact = false }
-      }
-      // the Layer 1 clip flow (the tables): Jump_* → Air · Air → Fall when the
-      // vertical velocity is clearly down · Fall → Fall_Loop @0.76 ·
-      // Fall_Loop → Air when rising — the game drives "Fall" from an animator
-      // bool that is not in the exported tables; the velocity rule is a
-      // recreation that matches the visible behaviour
-      const vy = mv._gravity
-      const cur = mechSt.airClip
-      if (cur && !mechSt.landT) {
-        const clip = byName.get(resolveClip(cur))
-        const nt = clip ? (mechSt.airClipTime / clip.duration) : 1
-        const falling = vy < -0.6
-        if (cur === 'Jump_Front' && nt >= 0.76) setAirClip('Air')
-        else if (cur === 'Jump_High' && nt >= 0.90) setAirClip('Air')
-        else if (cur === 'Jump_Charge' && nt >= 0.76) setAirClip('Air')
-        else if (cur === 'Air' && falling) setAirClip('Fall')
-        else if (cur === 'Fall' && nt >= 0.76) setAirClip('Fall_Loop')
-        else if (cur === 'Fall_Loop' && !falling) setAirClip('Air')
-        mechSt.airClipTime += dt
-      }
-      // the landing clip plays once, then the blend returns (Layer 0: Land →
-      // Locomotion @0.59; the other landing clips exit at their end)
-      if (mechSt.landT != null) {
-        const exit = mechSt.landName === 'Land' ? 0.59 : 1.0
-        mechSt.landT += dt / Math.max(1e-3, byName.get(resolveClip(mechSt.landName))?.duration ?? 1)
-        if (mechSt.landT >= exit) { mechSt.landT = null; mechSt.landName = null }
-      } else if (!mechSt.airClip && mechSt.phase === 'move' && !fuser.isJumpHold) locomotionBlend(mv, dt)
-      // during a jump hold the hold pose owns the body (the game plays it on
-      // the air layer over an Idle-weighted base); the lab's single mixer
-      // simply skips the blend while the hold is active
-      if (fuser.isJumpHold) {
-        for (const act of Object.values(LOCO_ACTIONS)) act.setEffectiveWeight(0)
-      } else if (!mechSt.airClip && mechSt.landT == null && mechSt.phase === 'move') {
-        for (const [key, act] of Object.entries(LOCO_ACTIONS)) if (!act.isRunning()) act.setEffectiveWeight(0)
-      }
+      if (mv.landed && mv.impact) { mechSt.impactShake = 0.35; mv.impact = false }
       // the web attaches ONLY while the player holds the web button
       if (webHeld && now >= mechSt.cooldownUntil) {
         mechSt.search += K.searchInc
         if (mechSt.search >= 1) { mechSt.search = 0; doAttach() }
       }
-      void before; void wasLaunched
       break
     }
     case 'swing': {
       if (!mech.on) break
+      fuser.isGrounded = mechSt.root.y <= groundYAt(mechSt.root.x, mechSt.root.z) + 0.9 + 1e-3
       // the game's own speed property (FuserController.Velocity, decompiled):
-      // Swinging state → speed = clamp01(GetFloat("Swing")) × 7 + 3 — the
-      // swing's speed range [3, 10] matches the traversal cap exactly. The
+      // Swinging state → speed = clamp01(GetFloat("Swing")) × 7 + 3. The
       // hand-chase speed stays the mechanic's internal measure.
       animParams.Swing = Math.max(0, Math.min(1, mech.swingFloat))
-      const charSpeed = animParams.Swing * 7 + 3
       const hand = gripHandWorld(mech.grip)
       mech.speed = mech.prevHand.distanceTo(hand) / Math.max(dt, 1e-4)
       mechSt.peakSpeed = Math.max(mechSt.peakSpeed, mech.speed)
@@ -493,96 +579,42 @@ function mechFrame(dt) {
       break
     }
     case 'end': {
-      // SwingEnd (State 0x80): UpdateMovement returns early in the game, so the
-      // end clip plays while UpdateOverall carries the release impulse (the
-      // force vector dumps at 1.5/s falling / 0.75/s otherwise). The game's
-      // swing code integrates the vertical velocity through this state; the
-      // lab integrates _gravity with the same -15 × falloff the movement uses.
+      // SwingEnd (State 0x80): UpdateMovement returns early in the game, so
+      // the end state plays while UpdateOverall carries the release impulse
+      // (the force vector dumps at 1.5/s falling / 0.75/s otherwise). The
+      // game's swing code integrates the vertical velocity through this
+      // state; the lab integrates _gravity with the same -15 × falloff.
       fuser.State = STATE.SwingEnd
-      fuser.isGrounded = mechSt.root.y <= GROUND_Y + 1e-3
+      fuser.isGrounded = mechSt.root.y <= groundYAt(mechSt.root.x, mechSt.root.z) + 0.9 + 1e-3
+      mv.updateFallTimer(dt)
       mv.updateForce(dt)
       if (!fuser.isGrounded) mv._gravity += dt * -15.0 * mv.fallOff(fuser.TraversalSpeedNormalized)
       mechSt.root.y += mv._gravity * dt
-      if (mechSt.root.y <= GROUND_Y) { mechSt.root.y = GROUND_Y; landFromAir(); break }
-      if (mv._gravity < -0.6) fuser.isFalling = true
+      if (mechSt.root.y <= groundYAt(mechSt.root.x, mechSt.root.z) + 0.9) { mechSt.root.y = groundYAt(mechSt.root.x, mechSt.root.z) + 0.9; landFromAir(); break }
       mv.updateTraversalSpeed(dt)
-      endPlayTime += dt
-      const exit = mechSt.endName && /^(SwingFail|SwingCut)/.test(mechSt.endName) ? 0.85 : 1.0
-      if (endPlayTime >= mechSt.clipDur * exit || mv._gravity < -12) {
-        // the end state is over: the air/ground integrator takes over with the
-        // impulse it already holds
+      // the end state hands off by itself (Layer 1: the SwingEnd / SwingCut /
+      // SwingFail states exit to Air or Fall_Loop on their own exit times)
+      if (!animator.isTagPlaying('SwingEnd', 1)) {
         mechSt.phase = 'move'
         fuser.State = fuser.isGrounded ? STATE.Normal : STATE.Air
-        fuser.isSwingEnd = true
         mechSt.rigQ = null
-        mechSt.airClip = mv._gravity < -0.6 ? 'Fall' : 'Air'; mechSt.airClipTime = 0
-        if (resolveClip(mechSt.airClip)) playClip(resolveClip(mechSt.airClip), { loop: mechSt.airClip === 'Air', fade: 0.15 })
       }
       break
     }
   }
+  syncFlagsFromAnimator()
+  syncLayerWeights(dt)
+  animator.update(dt)
+  if (cityLook) cityLook.update(dt)
 }
 // the landing from the air states (swing end / fall): the decompile's landing
 // block runs inside UpdateMovement on the next grounded frame; the lab hands
-// it the flags it needs
+// it the trigger it needs
 function landFromAir() {
   if (!mv.landTrigger) mv.landTrigger = true
   mechSt.phase = 'move'
   fuser.State = STATE.Normal
   mechSt.rigQ = null
-  mechSt.airClip = null
-  fuser.isFalling = false
-}
-// the air clip flow helper (the Layer 1 tables)
-function setAirClip(name) {
-  mechSt.airClip = name
-  mechSt.airClipTime = 0
-  const r = resolveClip(name); if (r) playClip(r, { loop: name === 'Air' || name === 'Fall_Loop', fade: 0.15 })
-}
-// the Locomotion blend: the Speed-driven mix of Idle/Walk/Run/Sprint. The
-// blend bands are recreation (the tree internals are not in the exported
-// tables) — tuned against the reference video; the traversal speed is the
-// decompile's Speed parameter.
-const LOCO_ACTIONS = {}
-// The Locomotion blend (Layer 0's Speed-driven tree). The game feeds the
-// Animator "Speed" parameter (0..2: the stick magnitude, doubled while Run is
-// held) into a blend tree whose thresholds are not in the exported tables.
-// RECREATION, speed-matched instead of guessed: the clips are mixed so the
-// feet travel at the body's real ground speed (JogSpeed 2.0 → mostly Walk,
-// SprintSpeed 9.0 → Sprint). The band centres are the clips' measured natural
-// gait speeds (fv-61: Walk 1.6, CombatRun 4.5, Sprint 8.0 m/s).
-const LOCO_BANDS = [
-  { clip: 'Idle', at: 0.0 },
-  { clip: 'Walk', at: 1.6 },
-  { clip: 'CombatRun', at: 4.5 },
-  { clip: 'Sprint', at: 8.0 },
-]
-function locomotionBlend(mv, dt) {
-  const speed = (fuser.isGrounded ? (isRun() ? mv.SprintSpeed : mv.JogSpeed) : mv.SprintSpeed) * clamp01(animParams.Speed)
-  const bands = LOCO_BANDS.filter((b) => hasClip(b.clip))
-  let seg = 0
-  for (let i = 0; i < bands.length - 1; i++) if (speed >= bands[i].at) seg = i
-  const c0 = bands[seg].at, c1 = bands[Math.min(bands.length - 1, seg + 1)].at
-  const t = c1 > c0 ? Math.max(0, Math.min(1, (speed - c0) / (c1 - c0))) : 0
-  for (const b of bands) {
-    const key = 'loco|' + b.clip
-    if (!LOCO_ACTIONS[key]) {
-      const act = mixer.clipAction(poseOnlyClip(byName.get(b.clip)))
-      act.setLoop(T.LoopRepeat, Infinity)
-      act.play()
-      act.setEffectiveWeight(0)
-      LOCO_ACTIONS[key] = act
-    }
-  }
-  for (const [key, act] of Object.entries(LOCO_ACTIONS)) {
-    const name = key.split('|')[1]
-    const w = name === bands[seg].clip ? 1 - t : name === bands[Math.min(bands.length - 1, seg + 1)].clip ? t : 0
-    act.setEffectiveWeight(w)
-    if (w > 0) { currentAct = act; currentName = name }
-  }
-  // the clip rate follows the ground speed so the feet do not skate
-  const gait = bands[seg].at + (c1 - c0) * t
-  for (const [key, act] of Object.entries(LOCO_ACTIONS)) act.timeScale = gait > 0.05 ? Math.max(0.6, Math.min(1.6, speed / gait)) : 1
 }
 
 // ---------- the web visuals + the camera + the HUD ----------
@@ -602,17 +634,29 @@ function drawWeb() {
 
 const skEl = document.getElementById('skate')
 const HUD = () => hudEl.innerHTML =
-  `phase <b>${mechSt.phase}</b>${mechSt.phase === 'swing' ? ` · clip <b>${mechSt.styleName ?? '—'}</b> · swingFloat <b>${mech.swingFloat.toFixed(2)}</b>` : ` · <b>${fuser.isGrounded ? 'grounded' : 'air'}</b> · Speed param <b>${animParams.Speed.toFixed(2)}</b> · clip <b>${mechSt.landName ?? mechSt.airClip ?? currentName ?? '—'}</b>`} · ` +
-  `vy <b>${mv._gravity.toFixed(1)}</b> m/s · traversal <b>${fuser.TraversalSpeed.toFixed(1)}</b>` +
-  ` · position <b>${mechSt.root.x.toFixed(0)}, ${mechSt.root.y.toFixed(1)}, ${mechSt.root.z.toFixed(0)}</b>` +
-  `<br><span class="note">WASD move · Shift run · Space jump (hold to charge, release to launch) · E / right-click web (hold)</span>` +
-  (fuser.isJumpHold ? ` · <b>charging ${(Math.max(0, Math.min(1, (mv._jumpCooldown - mv.JumpHoldStart) / mv.JumpHoldTime)) * 100).toFixed(0)}%</b>` : '')
+  `phase <b>${mechSt.phase}</b> · <b>${fuser.isGrounded ? 'grounded' : 'air'}</b> · vy <b>${mv._gravity.toFixed(1)}</b> m/s · Speed <b>${animParams.Speed.toFixed(2)}</b>` +
+  (fuser.isJumpHold ? ` · <b>charging ${(Math.max(0, Math.min(1, (mv._jumpCooldown - mv.JumpHoldStart) / mv.JumpHoldTime)) * 100).toFixed(0)}%</b>` : '') +
+  ` · traversal <b>${fuser.TraversalSpeed.toFixed(1)}</b> · position <b>${mechSt.root.x.toFixed(0)}, ${mechSt.root.y.toFixed(1)}, ${mechSt.root.z.toFixed(0)}</b>` +
+  `<br><span class="note">${animator.debug()}</span>` +
+  `<br><span class="note">WASD move (relative to the camera) · Shift run · Space jump (hold to charge, release to launch) · E / right-click web (hold) · drag the mouse to look · double-tap Space zip (coming)</span>`
 
 let groundLastPos = new T.Vector3()
+// the character's travel (world units per second) and its heading, smoothed —
+// the camera's air/swing auto-center and FOV read these
+let camSpeed = 0, camVelYaw = 0, lastRoot = new T.Vector3()
+function velocityHeadingYaw(dt) {
+  if (dt <= 0) return camVelYaw
+  const dx = mechSt.root.x - lastRoot.x, dz = mechSt.root.z - lastRoot.z
+  camSpeed += (Math.hypot(dx, dz) / dt - camSpeed) * Math.min(1, dt * 6)
+  if (dx * dx + dz * dz > 1e-6) camVelYaw += Math.atan2(Math.sin(Math.atan2(dx, dz) - camVelYaw), Math.cos(Math.atan2(dx, dz) - camVelYaw)) * Math.min(1, dt * 6)
+  lastRoot.copy(mechSt.root)
+  return camVelYaw
+}
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05)
   mechFrame(dt)
   mixer.update(dt)
+  animator.postUpdate()
   carrier.position.copy(mechSt.root)
   carrier.rotation.y = mechSt.rigYaw
   // the skate meter: the ground gait's calibration instrument (the feet ride
@@ -623,17 +667,23 @@ renderer.setAnimationLoop(() => {
     if (mechSt.phase === 'move' && fuser.isGrounded && lastFootWorld && dt > 0) skate = Math.min(30, low.distanceTo(lastFootWorld) / Math.max(dt, 1e-3))
     lastFootWorld = low.clone()
   }
-  const camYaw = mechSt.rigYaw
-  const height = mechSt.phase === 'move' && fuser.isGrounded ? 2.2 : 3.2
-  camPos.set(mechSt.root.x - Math.sin(camYaw) * 5.5, mechSt.root.y + height, mechSt.root.z - Math.cos(camYaw) * 5.5)
-  camera.position.lerp(camPos, 1 - Math.exp(-dt * 4))
+  // CamControl::LateUpdate — the view profile follows the player's state
+  const velYaw = velocityHeadingYaw(dt)
+  const camState = mechSt.phase === 'swing' ? 'Swing'
+    : fuser.isGrounded ? 'Movement'
+    : fuser.isFalling ? 'Fall' : 'Air'
+  window.__dbg = { scene, camera, mechSt, towers, carrier, cityMeshes, renderer, clip: (n) => byName.get(n), mv, fuser, jumpState, feet: () => footProbes.map((b) => b.getWorldPosition(new T.Vector3())), step: (dt) => { mechFrame(dt); mixer.update(dt); animator.postUpdate(); carrier.position.copy(mechSt.root); carrier.rotation.y = mechSt.rigYaw; carrier.updateMatrixWorld(true) }, footBones: () => footProbes }
+  if (!window.__freeCam) camCtl.update(dt, {
+    root: mechSt.root, headingYaw: mechSt.phase === 'swing' ? Math.atan2(mech.tetherFwd.x, mech.tetherFwd.z) : fuser.isGrounded ? mechSt.rigYaw : velYaw,
+    speed: camSpeed, state: camState,
+    swingT: mechSt.phase === 'swing' ? Math.max(0, Math.min(1, mech.rev)) : null,
+    moving: mechSt.phase === 'swing' || (fuser.isGrounded && animParams.Speed > 0.2 && lastInput.fwd > 0.3) || (!fuser.isGrounded && camSpeed > 4 && lastInput.fwd > 0.3),
+  })
   if (mechSt.impactShake > 0) {
     mechSt.impactShake -= dt
     const a = Math.max(0, mechSt.impactShake) * 0.25
     camera.position.x += (Math.random() - 0.5) * a; camera.position.y += (Math.random() - 0.5) * a
   }
-  camLook.set(mechSt.root.x, mechSt.root.y + 1.1, mechSt.root.z)
-  camera.lookAt(camLook)
   drawWeb()
   renderer.render(scene, camera)
   HUD()

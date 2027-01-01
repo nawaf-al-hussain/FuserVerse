@@ -1,3 +1,4 @@
+
 # CONTEXT-CHATGPT — complete context for the ChatGPT companion
 
 This document gives the owner's ChatGPT session everything it needs to review
@@ -399,3 +400,11 @@ Spider-Man Unlimited trailer — the wrong game).
 Still open from the decompile: Point Launch from a roll (needs the roll
 state), the wall-crash landing, water, the hero-landing effects, the interior
 pads, and the zip-to-point (FuserZipToPoint is now decompiled, 24 methods).
+
+## 15. The game's animator, camera and city (2027-01-02, fv-68)
+
+- The six "missing clips" of fv-67 were Animator **state** names, not clips: the FuserController asset (11 layers, 218 states) is now exported whole (`lab-assets/controller.json`) and executed by `lab/animator-core.js`, so the lab picks clips exactly as the game does — including the walk/run thresholds the owner asked about (Idle 0 · Walk 1 · Sprint 2 on the Speed parameter; they were in the data all along).
+- Probing the animator exposed three defects worth remembering: a blend-tree state's length is the **weight-blended** duration of its clips (not the longest clip), paused clip times must wrap at the clip's end, and Unity's additive layers must be applied as deltas, never as scaled overrides.
+- `FuserMovement::UpdateFallTimer` was re-read: the `Fall` bool comes from a near-ground timer (within 15 m, 0.4 s → a roll landing), `FallBack` is a float, `isFalling` mirrors the `Air` tag, `GroundCheck.height` is the distance down to the ground. With these right, a long fall ends in `Roll_Land` and a jump pressed during the roll is the Point Launch (16 m/s up, force 60).
+- Starfall City's look lives in compiled shaders; the lab recreates the facades from the materials' serialized parameters and uses the game's own sky cubemap, reflection map, room interiors, material slots and light. Everything recreated is labeled.
+- The software renderer used for checks needs seconds per frame at full resolution; probes run at a reduced pixel ratio and the frame function can be stepped by hand (`window.__dbg.step`) for deterministic gait and landing tests.

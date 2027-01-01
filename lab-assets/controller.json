@@ -1,0 +1,4499 @@
+{
+ "parameters": [
+  {
+   "name": "AirTime",
+   "type": "float"
+  },
+  {
+   "name": "Attack",
+   "type": "bool"
+  },
+  {
+   "name": "Custom1",
+   "type": "float"
+  },
+  {
+   "name": "Fall",
+   "type": "bool"
+  },
+  {
+   "name": "FallBack",
+   "type": "float"
+  },
+  {
+   "name": "Hold",
+   "type": "float"
+  },
+  {
+   "name": "Lean",
+   "type": "float"
+  },
+  {
+   "name": "Mode",
+   "type": "float"
+  },
+  {
+   "name": "Speed",
+   "type": "float"
+  },
+  {
+   "name": "Surf",
+   "type": "bool"
+  },
+  {
+   "name": "WindAdd",
+   "type": "float"
+  }
+ ],
+ "layers": [
+  {
+   "name": "",
+   "weight": 0.0,
+   "blending": 0,
+   "ikPass": true,
+   "sync": 0,
+   "default": 0,
+   "states": [
+    {
+     "name": "Locomotion",
+     "tag": "Locomotion",
+     "speed": 1.0,
+     "trees": [
+      {
+       "type": 0,
+       "param": "Speed",
+       "children": [
+        {
+         "thr": 0.0,
+         "node": {
+          "clip": "Idle"
+         }
+        },
+        {
+         "thr": 1.0,
+         "node": {
+          "type": 0,
+          "param": "Custom1",
+          "children": [
+           {
+            "thr": 0.0,
+            "node": {
+             "clip": "Walk"
+            }
+           },
+           {
+            "thr": 1.0,
+            "node": {
+             "clip": "MoonWalk"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "thr": 2.0,
+         "node": {
+          "clip": "Sprint"
+         }
+        }
+       ]
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Combat",
+       "conds": [
+        [
+         "Mode",
+         "Equals",
+         5.0
+        ]
+       ],
+       "exit": 0.8660714626312256,
+       "hasExit": false,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Land",
+     "tag": "Land",
+     "speed": 1.2000000476837158,
+     "trees": [
+      {
+       "clip": "Land"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Locomotion",
+       "conds": [],
+       "exit": 0.5858171582221985,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Crawl_RollLand",
+     "tag": "Roll",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Crawl_RollLand"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Locomotion",
+       "conds": [],
+       "exit": 0.7916666865348816,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Roll_Land_Back_Turn",
+     "tag": "",
+     "speed": 1.5,
+     "trees": [
+      {
+       "clip": "Roll_Land_Back_Turn"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Locomotion",
+       "conds": [],
+       "exit": 0.47304871678352356,
+       "hasExit": true,
+       "dur": 0.24999994039535522,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Roll_Land_Back",
+     "tag": "Roll",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Roll_Land_Back"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Roll_Land_Back_Turn",
+       "conds": [],
+       "exit": 0.8786325454711914,
+       "hasExit": true,
+       "dur": 0.09999996423721313,
+       "fixed": false,
+       "offset": 0.06924613565206528
+      }
+     ]
+    },
+    {
+     "name": "Roll_Land",
+     "tag": "Roll",
+     "speed": 1.100000023841858,
+     "trees": [
+      {
+       "clip": "RollLand"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Locomotion",
+       "conds": [],
+       "exit": 0.7916666865348816,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Combat",
+     "tag": "Locomotion",
+     "speed": 1.0,
+     "trees": [
+      {
+       "type": 0,
+       "param": "Speed",
+       "children": [
+        {
+         "thr": 0.0,
+         "node": {
+          "clip": "CombatIdle"
+         }
+        },
+        {
+         "thr": 1.0,
+         "node": {
+          "clip": "CombatRun"
+         }
+        }
+       ]
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Locomotion",
+       "conds": [
+        [
+         "Mode",
+         "NotEqual",
+         5.0
+        ]
+       ],
+       "exit": 0.7058823108673096,
+       "hasExit": false,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Land_Impact",
+     "tag": "Land",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "LandImpact"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Locomotion",
+       "conds": [],
+       "exit": 0.8231213688850403,
+       "hasExit": true,
+       "dur": 0.3272947072982788,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    }
+   ],
+   "any": []
+  },
+  {
+   "name": "",
+   "weight": 1.0,
+   "blending": 0,
+   "ikPass": false,
+   "sync": 0,
+   "default": 0,
+   "states": [
+    {
+     "name": "Air",
+     "tag": "Air",
+     "speed": 1.0,
+     "trees": [
+      {
+       "type": 3,
+       "param": "Lean",
+       "children": [
+        {
+         "pos": [
+          0.0,
+          0.0
+         ],
+         "node": {
+          "clip": "Air"
+         }
+        },
+        {
+         "pos": [
+          0.0,
+          1.0
+         ],
+         "node": {
+          "clip": "AirDown"
+         }
+        },
+        {
+         "pos": [
+          -1.0,
+          0.0
+         ],
+         "node": {
+          "clip": "GlideL"
+         }
+        },
+        {
+         "pos": [
+          1.0,
+          0.0
+         ],
+         "node": {
+          "clip": "GlideR"
+         }
+        }
+       ],
+       "paramY": "AirTime"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Fall",
+       "conds": [
+        [
+         "Fall",
+         "If",
+         0.0
+        ]
+       ],
+       "exit": 0.6334890127182007,
+       "hasExit": false,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.20589140057563782
+      }
+     ]
+    },
+    {
+     "name": "Jump_Hold_Loop",
+     "tag": "",
+     "speed": 0.699999988079071,
+     "trees": [
+      {
+       "clip": "ChargeJump_Loop"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Jump_Front",
+     "tag": "Jump",
+     "speed": 1.0,
+     "trees": [
+      {
+       "type": 0,
+       "param": "Hold",
+       "children": [
+        {
+         "thr": 0.20000000298023224,
+         "node": {
+          "clip": "Jump_Low"
+         }
+        },
+        {
+         "thr": 1.5,
+         "node": {
+          "clip": "Jump_High"
+         }
+        }
+       ]
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Air",
+       "conds": [],
+       "exit": 0.756341278553009,
+       "hasExit": true,
+       "dur": 0.2332107424736023,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Jump_Charge",
+     "tag": "Jump",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Jump_Charge"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Air",
+       "conds": [],
+       "exit": 0.7872534394264221,
+       "hasExit": true,
+       "dur": 0.22692960500717163,
+       "fixed": true,
+       "offset": 0.019774649292230606
+      }
+     ]
+    },
+    {
+     "name": "Fall",
+     "tag": "Air",
+     "speed": 1.7999999523162842,
+     "trees": [
+      {
+       "clip": "Fall_Start"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Fall_Loop",
+       "conds": [],
+       "exit": 0.7609731554985046,
+       "hasExit": true,
+       "dur": 0.23902687430381775,
+       "fixed": false,
+       "offset": 0.0
+      },
+      {
+       "to": "Air",
+       "conds": [
+        [
+         "Fall",
+         "IfNot",
+         0.0
+        ]
+       ],
+       "exit": 0.925000011920929,
+       "hasExit": false,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Fall_Loop",
+     "tag": "Fall",
+     "speed": 1.0,
+     "trees": [
+      {
+       "type": 3,
+       "param": "Lean",
+       "children": [
+        {
+         "pos": [
+          0.0,
+          0.0
+         ],
+         "node": {
+          "clip": "Fall_Front"
+         }
+        },
+        {
+         "pos": [
+          0.0,
+          1.0
+         ],
+         "node": {
+          "clip": "Fall_Back"
+         }
+        },
+        {
+         "pos": [
+          -0.5,
+          1.0
+         ],
+         "node": {
+          "clip": "FallBL"
+         }
+        },
+        {
+         "pos": [
+          0.5,
+          1.0
+         ],
+         "node": {
+          "clip": "FallBR"
+         }
+        },
+        {
+         "pos": [
+          -0.5,
+          0.0
+         ],
+         "node": {
+          "clip": "FallL"
+         }
+        },
+        {
+         "pos": [
+          0.5,
+          0.0
+         ],
+         "node": {
+          "clip": "FallR"
+         }
+        }
+       ],
+       "paramY": "FallBack"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Air",
+       "conds": [
+        [
+         "Fall",
+         "IfNot",
+         0.0
+        ]
+       ],
+       "exit": 0.7722792029380798,
+       "hasExit": false,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Jump_Hold",
+     "tag": "",
+     "speed": 1.2000000476837158,
+     "trees": [
+      {
+       "clip": "ChargeJump_Hold"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Jump_Hold_Loop",
+       "conds": [],
+       "exit": 0.6929582953453064,
+       "hasExit": true,
+       "dur": 0.3070417046546936,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Null_Air",
+     "tag": "Air",
+     "speed": 1.0,
+     "trees": [],
+     "transitions": [
+      {
+       "to": "Air",
+       "conds": [],
+       "exit": 0.3503681421279907,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Catapull_Hold",
+     "tag": "Catapul",
+     "speed": 1.149999976158142,
+     "trees": [
+      {
+       "clip": "Catapull"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Catapull_Hold_Loop",
+       "conds": [],
+       "exit": 0.6799589395523071,
+       "hasExit": true,
+       "dur": 0.7894346714019775,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Catapull_Hold_Loop",
+     "tag": "Catapul",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Catapull_Hold"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Pull_Charge",
+     "tag": "Catapul",
+     "speed": 1.2999999523162842,
+     "trees": [
+      {
+       "clip": "Pull_Charge"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Air",
+       "conds": [],
+       "exit": 0.4700392484664917,
+       "hasExit": true,
+       "dur": 0.27195268869400024,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Vault",
+     "tag": "",
+     "speed": 1.600000023841858,
+     "trees": [
+      {
+       "clip": "Vault"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Air",
+       "conds": [],
+       "exit": 0.861229419708252,
+       "hasExit": true,
+       "dur": 0.14373517036437988,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "CornerJump3",
+     "tag": "Dive",
+     "speed": 1.7999999523162842,
+     "trees": [
+      {
+       "clip": "CornerJump"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Fall_Loop",
+       "conds": [],
+       "exit": 0.7736892104148865,
+       "hasExit": true,
+       "dur": 0.24999988079071045,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Front_Zip",
+     "tag": "AirZip",
+     "speed": 1.2999999523162842,
+     "trees": [
+      {
+       "clip": "Front_Zip"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Air",
+       "conds": [],
+       "exit": 0.7123141288757324,
+       "hasExit": true,
+       "dur": 0.28293514251708984,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Front_Zip_Fall",
+     "tag": "AirZip",
+     "speed": 1.2999999523162842,
+     "trees": [
+      {
+       "clip": "Front_Zip_Fall"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Air",
+       "conds": [],
+       "exit": 0.7363519072532654,
+       "hasExit": true,
+       "dur": 0.32764291763305664,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Front_Zip_FallBack",
+     "tag": "AirZip",
+     "speed": 1.2999999523162842,
+     "trees": [
+      {
+       "clip": "Front_Zip_FallBack"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Air",
+       "conds": [],
+       "exit": 0.7242966294288635,
+       "hasExit": true,
+       "dur": 0.3733419179916382,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "WallCrash",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "WallCrash"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "WallCrashFall",
+       "conds": [],
+       "exit": 0.8999999761581421,
+       "hasExit": true,
+       "dur": 0.10000000149011612,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "WallCrashFall",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "WallCrashFall"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Fall_Loop",
+       "conds": [
+        [
+         "Mode",
+         "Equals",
+         -10.0
+        ]
+       ],
+       "exit": 0.63628751039505,
+       "hasExit": true,
+       "dur": 0.2991991639137268,
+       "fixed": true,
+       "offset": 0.0
+      },
+      {
+       "to": "WallCrashFalling",
+       "conds": [],
+       "exit": 0.8999999761581421,
+       "hasExit": true,
+       "dur": 0.10000000149011612,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "WallCrashFalling",
+     "tag": "Fall",
+     "speed": 0.10000000149011612,
+     "trees": [
+      {
+       "clip": "WallCrashFalling"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Fall_Loop",
+       "conds": [
+        [
+         "Speed",
+         "Greater",
+         0.30000001192092896
+        ]
+       ],
+       "exit": 0.8087719678878784,
+       "hasExit": false,
+       "dur": 0.19122803211212158,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "ZipUpF",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "ZipUpF"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Air",
+       "conds": [],
+       "exit": 0.8790322542190552,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "CornerJump",
+     "tag": "Dive",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "CornerDive2"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Fall_Loop",
+       "conds": [],
+       "exit": 0.3372816741466522,
+       "hasExit": true,
+       "dur": 0.2500002384185791,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "CornerJump2",
+     "tag": "Dive",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "CornerDive"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Fall_Loop",
+       "conds": [],
+       "exit": 0.6176627278327942,
+       "hasExit": true,
+       "dur": 0.3543890714645386,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "PointLaunch",
+     "tag": "PointJump",
+     "speed": 1.2000000476837158,
+     "trees": [
+      {
+       "clip": "PointLaunch"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Air",
+       "conds": [],
+       "exit": 0.7208145260810852,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Jump",
+     "tag": "Jump",
+     "speed": 0.8500000238418579,
+     "trees": [
+      {
+       "clip": "Jmp_Base_A_Kee"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Air",
+       "conds": [],
+       "exit": 0.8999999761581421,
+       "hasExit": true,
+       "dur": 0.44322019815444946,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Pulls",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Pulls"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Vault2",
+     "tag": "",
+     "speed": 0.800000011920929,
+     "trees": [
+      {
+       "clip": "Vault2"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Air",
+       "conds": [],
+       "exit": 0.809051513671875,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "SwingCutL",
+     "tag": "SwingEnd",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SwingCutL"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.640254557132721,
+       "hasExit": true,
+       "dur": 0.40420615673065186,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "SwingCutR",
+     "tag": "SwingEnd",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SwingCutR"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.7021065950393677,
+       "hasExit": true,
+       "dur": 0.34677445888519287,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "SwingFail",
+     "tag": "SwingEnd",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swingfail"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.7861223220825195,
+       "hasExit": true,
+       "dur": 0.21387764811515808,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "SwingFailDown",
+     "tag": "SwingEnd",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SwingFailDown"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.5588235259056091,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "SwingFailMid",
+     "tag": "SwingEnd",
+     "speed": 1.2000000476837158,
+     "trees": [
+      {
+       "clip": "SwingFailMid"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.7222222089767456,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "SwingFailBack",
+     "tag": "SwingEnd",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SwingFailBack"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.6248118281364441,
+       "hasExit": true,
+       "dur": 0.24999994039535522,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "SwingEnd1",
+     "tag": "SwingEnd",
+     "speed": 1.2999999523162842,
+     "trees": [
+      {
+       "clip": "SwingEnd1"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.7428200244903564,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "SwingEnd2",
+     "tag": "SwingEnd",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SwingEnd2"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.774154543876648,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "SwingEnd3",
+     "tag": "SwingEnd",
+     "speed": 1.7000000476837158,
+     "trees": [
+      {
+       "clip": "SwingEnd3"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.7656311988830566,
+       "hasExit": true,
+       "dur": 0.2500002384185791,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "SwingEnd4",
+     "tag": "SwingEnd",
+     "speed": 1.399999976158142,
+     "trees": [
+      {
+       "clip": "SwingEnd4"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Fall_Loop",
+       "conds": [],
+       "exit": 0.6549988389015198,
+       "hasExit": true,
+       "dur": 0.5390447378158569,
+       "fixed": true,
+       "offset": 0.02580750174820423
+      }
+     ]
+    },
+    {
+     "name": "SwingEnd5",
+     "tag": "SwingEnd",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SwingEnd5"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Fall_Loop",
+       "conds": [],
+       "exit": 0.7023283839225769,
+       "hasExit": true,
+       "dur": 0.3432401418685913,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "SwingEnd6",
+     "tag": "SwingEnd",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SwingEnd6"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.7123153209686279,
+       "hasExit": true,
+       "dur": 0.2736014127731323,
+       "fixed": true,
+       "offset": 0.0192307997494936
+      }
+     ]
+    },
+    {
+     "name": "SwingEnd7",
+     "tag": "SwingEnd",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SwingEnd7"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Fall_Loop",
+       "conds": [],
+       "exit": 0.43057045340538025,
+       "hasExit": true,
+       "dur": 0.3956451416015625,
+       "fixed": true,
+       "offset": 0.023386778309941292
+      }
+     ]
+    },
+    {
+     "name": "SwingEnd8",
+     "tag": "SwingEnd",
+     "speed": 1.2000000476837158,
+     "trees": [
+      {
+       "clip": "SwingEnd8"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Fall_Loop",
+       "conds": [],
+       "exit": 0.747551679611206,
+       "hasExit": true,
+       "dur": 0.639729380607605,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "SwingEnd9",
+     "tag": "SwingEnd",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SwingEnd9"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Fall_Loop",
+       "conds": [],
+       "exit": 0.8404147028923035,
+       "hasExit": true,
+       "dur": 0.37768518924713135,
+       "fixed": true,
+       "offset": 0.010729878209531307
+      }
+     ]
+    },
+    {
+     "name": "SwingEnd10",
+     "tag": "SwingEnd",
+     "speed": 1.2999999523162842,
+     "trees": [
+      {
+       "clip": "SwingEnd10"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Fall_Loop",
+       "conds": [],
+       "exit": 0.8122994899749756,
+       "hasExit": true,
+       "dur": 0.4692511558532715,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "SwingEnd11",
+     "tag": "SwingEnd",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SwingEnd_S1"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.7855883836746216,
+       "hasExit": true,
+       "dur": 0.32989680767059326,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Crawl_Off",
+     "tag": "Crawl",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Crawl_Off"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.8295454978942871,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Crawl_OffL",
+     "tag": "Crawl",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Crawl_OffL"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.6875,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Crawl_OffR",
+     "tag": "Crawl",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Crawl_OffR"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.6875,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Crawl_Top",
+     "tag": "Crawl",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Crawl_Top"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.2601994276046753,
+       "hasExit": true,
+       "dur": 0.21059642732143402,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Crawl_Top2 0",
+     "tag": "Crawl",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Top - Modified"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.7727272510528564,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "WallZapEnd",
+     "tag": "",
+     "speed": 1.2999999523162842,
+     "trees": [
+      {
+       "clip": "WallZapEnd"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.8469387888908386,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "ZipToPointTransition",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "ZipToPointTransition"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "CornerSit",
+     "tag": "",
+     "speed": 4.0,
+     "trees": [
+      {
+       "clip": "CornerSitHandUp"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "CornerSitLoop",
+       "conds": [],
+       "exit": 0.9573880434036255,
+       "hasExit": true,
+       "dur": 0.289919376373291,
+       "fixed": true,
+       "offset": 0.0
+      },
+      {
+       "to": "Crouch",
+       "conds": [
+        [
+         "Speed",
+         "Greater",
+         0.30000001192092896
+        ]
+       ],
+       "exit": 0.8170731663703918,
+       "hasExit": false,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "CornerSitLoop",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SitLoop"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Crouch",
+       "conds": [
+        [
+         "Speed",
+         "Greater",
+         0.30000001192092896
+        ]
+       ],
+       "exit": 0.8728813529014587,
+       "hasExit": false,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Crouch",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "type": 0,
+       "param": "Speed",
+       "children": [
+        {
+         "thr": 0.0,
+         "node": {
+          "clip": "Crouch_Idle"
+         }
+        },
+        {
+         "thr": 1.0,
+         "node": {
+          "clip": "Crouch_Walk"
+         }
+        }
+       ]
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "ZipStand",
+     "tag": "",
+     "speed": 2.0,
+     "trees": [
+      {
+       "clip": "ZiptoP"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "ZipToPointTransition",
+       "conds": [],
+       "exit": 0.75,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "ZipAir",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Front_Zip"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "ZipToPointTransition",
+       "conds": [],
+       "exit": 0.17671962082386017,
+       "hasExit": true,
+       "dur": 0.18451988697052002,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "ZipFall",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Front_Zip_Fall"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "ZipToPointTransition",
+       "conds": [],
+       "exit": 0.16803514957427979,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "ZipFallBack",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Front_Zip_FallBack"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "ZipToPointTransition",
+       "conds": [],
+       "exit": 0.2647384703159332,
+       "hasExit": true,
+       "dur": 0.31796765327453613,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Point_Jump",
+     "tag": "PointJump",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "GroundPoint_Jump"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.7139925360679626,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "ZipSpin",
+     "tag": "",
+     "speed": 1.5,
+     "trees": [
+      {
+       "clip": "ZipTank"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.7934057712554932,
+       "hasExit": true,
+       "dur": 0.24999988079071045,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    }
+   ],
+   "any": []
+  },
+  {
+   "name": "",
+   "weight": 1.0,
+   "blending": 0,
+   "ikPass": false,
+   "sync": 0,
+   "default": 0,
+   "states": [
+    {
+     "name": "Null",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [],
+     "transitions": []
+    },
+    {
+     "name": "Glide_Start",
+     "tag": "Glide_Start",
+     "speed": 1.4500000476837158,
+     "trees": [
+      {
+       "clip": "Glide_Start_New"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Glide",
+       "conds": [],
+       "exit": 0.3516339361667633,
+       "hasExit": true,
+       "dur": 0.14587129652500153,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Glide",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "type": 0,
+       "param": "Speed",
+       "children": [
+        {
+         "thr": 0.0,
+         "node": {
+          "clip": "Glide_New_slow"
+         }
+        },
+        {
+         "thr": 1.0,
+         "node": {
+          "clip": "Glide_New_fast"
+         }
+        }
+       ]
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Glide_End",
+     "tag": "",
+     "speed": -1.600000023841858,
+     "trees": [
+      {
+       "clip": "Glide_Start_New"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.8828125,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Glide_Start_Fall",
+     "tag": "Glide_Start",
+     "speed": 1.2999999523162842,
+     "trees": [
+      {
+       "clip": "Glide_Start_Fall"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Glide",
+       "conds": [],
+       "exit": 0.3711298704147339,
+       "hasExit": true,
+       "dur": 0.24999982118606567,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Glide_Start_FallBack",
+     "tag": "Glide_Start",
+     "speed": 1.600000023841858,
+     "trees": [
+      {
+       "clip": "Glide_Start_FallBack"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Glide",
+       "conds": [],
+       "exit": 0.5246915817260742,
+       "hasExit": true,
+       "dur": 0.23586797714233398,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "GlideUp",
+     "tag": "",
+     "speed": 1.75,
+     "trees": [
+      {
+       "clip": "GlideUp"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Glide",
+       "conds": [],
+       "exit": 0.7626791596412659,
+       "hasExit": true,
+       "dur": 0.3116743564605713,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    }
+   ],
+   "any": []
+  },
+  {
+   "name": "",
+   "weight": 1.0,
+   "blending": 0,
+   "ikPass": false,
+   "sync": 0,
+   "default": 0,
+   "states": [
+    {
+     "name": "Null",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [],
+     "transitions": [
+      {
+       "to": "Attack1",
+       "conds": [
+        [
+         "Attack",
+         "If",
+         0.0
+        ]
+       ],
+       "exit": 0.8999999761581421,
+       "hasExit": false,
+       "dur": 0.10000000149011612,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Attack2",
+     "tag": "Attack",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "miles1_Armature_miles1_Armature.001"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Attack3",
+       "conds": [
+        [
+         "Attack",
+         "If",
+         0.0
+        ]
+       ],
+       "exit": 0.5544629096984863,
+       "hasExit": true,
+       "dur": 0.10000002384185791,
+       "fixed": true,
+       "offset": 0.0
+      },
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.7321428656578064,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Attack1",
+     "tag": "Attack",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "miles1_Armature_miles1_Armature"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Attack2",
+       "conds": [
+        [
+         "Attack",
+         "If",
+         0.0
+        ]
+       ],
+       "exit": 0.5779838562011719,
+       "hasExit": true,
+       "dur": 0.10000008344650269,
+       "fixed": true,
+       "offset": 0.0
+      },
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.7222222089767456,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Attack3",
+     "tag": "Attack",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "miles1_Armature_miles1_Armature.002"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Attack1",
+       "conds": [],
+       "exit": 0.7513863444328308,
+       "hasExit": true,
+       "dur": 0.10000003129243851,
+       "fixed": false,
+       "offset": 0.0
+      },
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.765625,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      },
+      {
+       "to": "Attack4",
+       "conds": [
+        [
+         "Attack",
+         "If",
+         0.0
+        ]
+       ],
+       "exit": 0.7159035801887512,
+       "hasExit": true,
+       "dur": 0.12887786328792572,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "DashAttack_1",
+     "tag": "Attack",
+     "speed": 0.5,
+     "trees": [
+      {
+       "clip": "DashAttack_1"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "DashAttack_1B",
+     "tag": "Attack",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "DashAttack_1B"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.6739130020141602,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Attack4",
+     "tag": "Attack",
+     "speed": 1.2000000476837158,
+     "trees": [
+      {
+       "clip": "Amature _Combo01"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Attack5",
+       "conds": [
+        [
+         "Attack",
+         "If",
+         0.0
+        ]
+       ],
+       "exit": 0.33327487111091614,
+       "hasExit": true,
+       "dur": 0.2500000596046448,
+       "fixed": true,
+       "offset": 0.0
+      },
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.42756277322769165,
+       "hasExit": true,
+       "dur": 0.1664654016494751,
+       "fixed": true,
+       "offset": 0.09225725382566452
+      }
+     ]
+    },
+    {
+     "name": "Attack5",
+     "tag": "Attack",
+     "speed": 1.2000000476837158,
+     "trees": [
+      {
+       "clip": "Amature _Combo02"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Attack6",
+       "conds": [
+        [
+         "Attack",
+         "If",
+         0.0
+        ]
+       ],
+       "exit": 0.3860206604003906,
+       "hasExit": true,
+       "dur": 0.25000011920928955,
+       "fixed": true,
+       "offset": 0.0
+      },
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.43787911534309387,
+       "hasExit": true,
+       "dur": 0.19663181900978088,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Attack6",
+     "tag": "Attack",
+     "speed": 1.2000000476837158,
+     "trees": [
+      {
+       "clip": "Amature _Combo03"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.75,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      },
+      {
+       "to": "Attack1",
+       "conds": [
+        [
+         "Attack",
+         "If",
+         0.0
+        ]
+       ],
+       "exit": 0.43748337030410767,
+       "hasExit": true,
+       "dur": 0.1447596698999405,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Finisher2",
+     "tag": "Finisher",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Finisher2"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.9458643794059753,
+       "hasExit": true,
+       "dur": 0.09999998658895493,
+       "fixed": false,
+       "offset": 0.06879670172929764
+      }
+     ]
+    },
+    {
+     "name": "Finisher1",
+     "tag": "Finisher",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Finisher1"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.8469387888908386,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Hit1",
+     "tag": "Hurt",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "hulk_Fatality01_Strong_F2_Enemy"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.5066182613372803,
+       "hasExit": true,
+       "dur": 0.2499999701976776,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Hit2",
+     "tag": "Hurt",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "hulk_BaseCombo_Enemy_2"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.6042954325675964,
+       "hasExit": true,
+       "dur": 0.24785226583480835,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Hit3",
+     "tag": "Hurt",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "hulk_BaseCombo_Enemy_1"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.37236204743385315,
+       "hasExit": true,
+       "dur": 0.6276379823684692,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Finisher3",
+     "tag": "Finisher",
+     "speed": 0.800000011920929,
+     "trees": [
+      {
+       "clip": "A_Spider_Fatality_KickTossUkick - Modified"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.7487653493881226,
+       "hasExit": true,
+       "dur": 0.2693290710449219,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Explosions",
+     "tag": "Hurt",
+     "speed": 1.2000000476837158,
+     "trees": [
+      {
+       "clip": "Explosion"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Getup",
+       "conds": [],
+       "exit": 0.30938720703125,
+       "hasExit": true,
+       "dur": 0.2499997615814209,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Getup",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Getup"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.6112647652626038,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Finisher4",
+     "tag": "Finisher",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "versus_01_1"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.7598093748092651,
+       "hasExit": true,
+       "dur": 0.25000011920928955,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "DashAttack_2",
+     "tag": "Attack",
+     "speed": 0.5,
+     "trees": [
+      {
+       "clip": "DashAttack_2"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "DashAttack_2B",
+     "tag": "Attack",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "DashAttack_2B"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.699999988079071,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "DashAttack_3",
+     "tag": "Attack",
+     "speed": 0.5,
+     "trees": [
+      {
+       "clip": "DashAttack_3"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "DashAttack_3B",
+     "tag": "Attack",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "DashAttack_3B"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.7042253613471985,
+       "hasExit": true,
+       "dur": 0.15281689167022705,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "FlipB",
+     "tag": "Dodge",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "FlipB"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.5661555528640747,
+       "hasExit": true,
+       "dur": 0.24999994039535522,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "FlipF",
+     "tag": "Dodge",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "FlipF"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.5294702649116516,
+       "hasExit": true,
+       "dur": 0.24999994039535522,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "FlipL",
+     "tag": "Dodge",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "FlipL"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.6208153367042542,
+       "hasExit": true,
+       "dur": 0.25000011920928955,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "FlipR",
+     "tag": "Dodge",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "FlipR"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.6664549112319946,
+       "hasExit": true,
+       "dur": 0.25000011920928955,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Hit_F",
+     "tag": "Hurt",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Hit_F"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.5384076237678528,
+       "hasExit": true,
+       "dur": 0.2500000596046448,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Hit_L",
+     "tag": "Hurt",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Hit_L"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.6885579824447632,
+       "hasExit": true,
+       "dur": 0.2500001788139343,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Hit_R",
+     "tag": "Hurt",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Hit_R"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.6355637907981873,
+       "hasExit": true,
+       "dur": 0.2500000596046448,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Hit_B",
+     "tag": "Hurt",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Hit_B"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.5958181023597717,
+       "hasExit": true,
+       "dur": 0.2500000596046448,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Explosion",
+     "tag": "Hurt",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Hit_Explosion"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.875,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Hit_Car",
+     "tag": "Hurt",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Hit_Car"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Stand",
+       "conds": [],
+       "exit": 0.8999999761581421,
+       "hasExit": true,
+       "dur": 0.10000000149011612,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Stand",
+     "tag": "Hurt",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Stand"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.7857142686843872,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "HitDown",
+     "tag": "Hurt",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "HitDown"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "StandBack",
+       "conds": [],
+       "exit": 0.7535393238067627,
+       "hasExit": true,
+       "dur": 0.2464606910943985,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "StandBack",
+     "tag": "Hurt",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Stand"
+      }
+     ],
+     "transitions": [
+      {
+       "to": null,
+       "conds": [],
+       "exit": 0.583333432674408,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    }
+   ],
+   "any": []
+  },
+  {
+   "name": "",
+   "weight": 1.0,
+   "blending": 0,
+   "ikPass": false,
+   "sync": 0,
+   "default": 0,
+   "states": [
+    {
+     "name": "Null",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [],
+     "transitions": []
+    },
+    {
+     "name": "Swing1",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing1"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing2",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing2"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing3",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing3"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing4",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing4"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing5",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing5"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing6",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing6"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing7",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing7"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing8",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing8"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing9",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing9"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing10",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing10"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing11",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing11"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing12",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing12"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing13",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing13"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing14",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing14"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing16",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing16"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing1_Fall",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing1_Fall"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing2_Fall",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing2_Fall"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing4_Fall",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing4_Fall"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing5_Fall",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing5_Fall"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Swing12_Fall",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Swing12_Fall"
+      }
+     ],
+     "transitions": []
+    }
+   ],
+   "any": []
+  },
+  {
+   "name": "",
+   "weight": 0.0,
+   "blending": 0,
+   "ikPass": false,
+   "sync": 0,
+   "default": 0,
+   "states": [
+    {
+     "name": "WallCrawl",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "type": 0,
+       "param": "Speed",
+       "children": [
+        {
+         "thr": 0.0,
+         "node": {
+          "clip": "WallCrawl_Idle"
+         }
+        },
+        {
+         "thr": 0.5,
+         "node": {
+          "type": 0,
+          "param": "Lean",
+          "children": [
+           {
+            "thr": -1.5,
+            "node": {
+             "clip": "WallCrawlL"
+            }
+           },
+           {
+            "thr": 0.0,
+            "node": {
+             "clip": "WallCrawl"
+            }
+           },
+           {
+            "thr": 1.5,
+            "node": {
+             "clip": "WallCrawlL"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "thr": 1.0,
+         "node": {
+          "type": 0,
+          "param": "Lean",
+          "children": [
+           {
+            "thr": -1.0,
+            "node": {
+             "clip": "Wall_Run_Lf_InPlace"
+            }
+           },
+           {
+            "thr": 0.0,
+            "node": {
+             "clip": "WallRun_New"
+            }
+           },
+           {
+            "thr": 1.0,
+            "node": {
+             "clip": "Wall_Run_Lf_InPlace"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "transitions": [
+      {
+       "to": "WallSlide",
+       "conds": [
+        [
+         "Hold",
+         "Greater",
+         0.5
+        ],
+        [
+         "Mode",
+         "Equals",
+         3.0
+        ]
+       ],
+       "exit": 0.7321430444717407,
+       "hasExit": false,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "WallZip",
+     "tag": "",
+     "speed": 2.6500000953674316,
+     "trees": [
+      {
+       "clip": "WallZip2"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "WallCrawl",
+       "conds": [],
+       "exit": 0.6406593918800354,
+       "hasExit": true,
+       "dur": 0.1577732414007187,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "WallSlide",
+     "tag": "",
+     "speed": 1.5,
+     "trees": [
+      {
+       "clip": "SlideDown"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "WallCrawl",
+       "conds": [
+        [
+         "Hold",
+         "Less",
+         0.5099999904632568
+        ]
+       ],
+       "exit": 0.0,
+       "hasExit": false,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      },
+      {
+       "to": "WallCrawl",
+       "conds": [
+        [
+         "Mode",
+         "NotEqual",
+         3.0
+        ]
+       ],
+       "exit": 0.8999999761581421,
+       "hasExit": false,
+       "dur": 0.10000000149011612,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    }
+   ],
+   "any": []
+  },
+  {
+   "name": "",
+   "weight": 0.0,
+   "blending": 0,
+   "ikPass": false,
+   "sync": 0,
+   "default": 0,
+   "states": [
+    {
+     "name": "Blend Tree",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "type": 3,
+       "param": "Lean",
+       "children": [
+        {
+         "pos": [
+          0.0,
+          0.0
+         ],
+         "node": {
+          "clip": "Swim_Idle"
+         }
+        },
+        {
+         "pos": [
+          0.0,
+          1.0
+         ],
+         "node": {
+          "clip": "Swim"
+         }
+        },
+        {
+         "pos": [
+          0.8999999761581421,
+          1.0
+         ],
+         "node": {
+          "clip": "Swim_L"
+         }
+        },
+        {
+         "pos": [
+          -0.8999999761581421,
+          1.0
+         ],
+         "node": {
+          "clip": "Swim_L"
+         }
+        }
+       ],
+       "paramY": "Speed"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "WaterSurf",
+       "conds": [
+        [
+         "Surf",
+         "If",
+         0.0
+        ]
+       ],
+       "exit": 0.8400000333786011,
+       "hasExit": false,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "WaterSurf",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "WaterSurf"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Blend Tree",
+       "conds": [
+        [
+         "Surf",
+         "IfNot",
+         0.0
+        ]
+       ],
+       "exit": 0.8913043737411499,
+       "hasExit": false,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "WaterSurf 0",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "WaterSurf"
+      }
+     ],
+     "transitions": []
+    }
+   ],
+   "any": []
+  },
+  {
+   "name": "",
+   "weight": 1.0,
+   "blending": 1,
+   "ikPass": false,
+   "sync": 0,
+   "default": 0,
+   "states": [
+    {
+     "name": "Null_Add",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [],
+     "transitions": [
+      {
+       "to": "LocomotionAdd",
+       "conds": [
+        [
+         "Mode",
+         "Equals",
+         0.0
+        ]
+       ],
+       "exit": 0.8999999761581421,
+       "hasExit": false,
+       "dur": 0.10000000149011612,
+       "fixed": false,
+       "offset": 0.0
+      },
+      {
+       "to": "GlideAdd",
+       "conds": [
+        [
+         "Mode",
+         "Equals",
+         2.0
+        ]
+       ],
+       "exit": 0.8999999761581421,
+       "hasExit": false,
+       "dur": 0.10000000149011612,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "GlideAdd",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "type": 0,
+       "param": "Lean",
+       "children": [
+        {
+         "thr": -1.149999976158142,
+         "node": {
+          "clip": "Glide_R_A"
+         }
+        },
+        {
+         "thr": 0.0,
+         "node": {
+          "clip": "Glide"
+         }
+        },
+        {
+         "thr": 1.149999976158142,
+         "node": {
+          "clip": "Glide_R_A"
+         }
+        }
+       ]
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null_Add",
+       "conds": [
+        [
+         "Mode",
+         "NotEqual",
+         2.0
+        ]
+       ],
+       "exit": 0.8999999761581421,
+       "hasExit": false,
+       "dur": 0.10000000149011612,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "LocomotionAdd",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "type": 0,
+       "param": "Lean",
+       "children": [
+        {
+         "thr": -1.0,
+         "node": {
+          "clip": "L"
+         }
+        },
+        {
+         "thr": 0.0,
+         "node": {
+          "clip": "Land_F"
+         }
+        },
+        {
+         "thr": 1.0,
+         "node": {
+          "clip": "R"
+         }
+        }
+       ]
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null_Add",
+       "conds": [
+        [
+         "Mode",
+         "NotEqual",
+         0.0
+        ]
+       ],
+       "exit": 0.8999999761581421,
+       "hasExit": false,
+       "dur": 0.10000000149011612,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "HandShoot",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Armature_HandPlacement"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null_Add",
+       "conds": [],
+       "exit": 0.8999999761581421,
+       "hasExit": true,
+       "dur": 0.10000000149011612,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Hit_Add",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Hit_Add"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null_Add",
+       "conds": [],
+       "exit": 0.27343621850013733,
+       "hasExit": true,
+       "dur": 0.25000008940696716,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "LandAdd",
+     "tag": "",
+     "speed": 1.2999999523162842,
+     "trees": [
+      {
+       "type": 0,
+       "param": "Speed",
+       "children": [
+        {
+         "thr": -1.0,
+         "node": {
+          "clip": "Land_F"
+         }
+        },
+        {
+         "thr": 0.5,
+         "node": {
+          "clip": "HeavyLand_A"
+         }
+        },
+        {
+         "thr": 2.0,
+         "node": {
+          "clip": "LandAdd"
+         }
+        }
+       ]
+      }
+     ],
+     "transitions": [
+      {
+       "to": "LocomotionAdd",
+       "conds": [],
+       "exit": 0.5849494934082031,
+       "hasExit": true,
+       "dur": 0.11432045698165894,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    }
+   ],
+   "any": []
+  },
+  {
+   "name": "",
+   "weight": 1.0,
+   "blending": 1,
+   "ikPass": false,
+   "sync": 0,
+   "default": 0,
+   "states": [
+    {
+     "name": "Null_Wind",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [],
+     "transitions": [
+      {
+       "to": "Glide_Wind",
+       "conds": [
+        [
+         "Mode",
+         "Equals",
+         2.0
+        ]
+       ],
+       "exit": 0.75,
+       "hasExit": false,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      },
+      {
+       "to": "Fall_Wind",
+       "conds": [
+        [
+         "Mode",
+         "Equals",
+         4.0
+        ]
+       ],
+       "exit": 0.75,
+       "hasExit": false,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      },
+      {
+       "to": "SurfWindAdd",
+       "conds": [
+        [
+         "Surf",
+         "If",
+         0.0
+        ]
+       ],
+       "exit": 0.75,
+       "hasExit": false,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Glide_Wind",
+     "tag": "",
+     "speed": 0.30000001192092896,
+     "trees": [
+      {
+       "clip": "GlideWindAdd"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null_Wind",
+       "conds": [
+        [
+         "Mode",
+         "NotEqual",
+         2.0
+        ]
+       ],
+       "exit": 0.8999999761581421,
+       "hasExit": false,
+       "dur": 0.10000000149011612,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Fall_Wind",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "type": 0,
+       "param": "WindAdd",
+       "children": [
+        {
+         "thr": 0.0,
+         "node": {
+          "clip": "WindAdd"
+         }
+        },
+        {
+         "thr": 10.0,
+         "node": {
+          "clip": "WindAdd"
+         }
+        }
+       ]
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null_Wind",
+       "conds": [
+        [
+         "Mode",
+         "NotEqual",
+         4.0
+        ]
+       ],
+       "exit": 0.75,
+       "hasExit": false,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "SurfWindAdd",
+     "tag": "",
+     "speed": 0.3499999940395355,
+     "trees": [
+      {
+       "clip": "WaterGlide"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null_Wind",
+       "conds": [
+        [
+         "Surf",
+         "IfNot",
+         0.0
+        ]
+       ],
+       "exit": 0.8125,
+       "hasExit": false,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    }
+   ],
+   "any": []
+  },
+  {
+   "name": "",
+   "weight": 1.0,
+   "blending": 0,
+   "ikPass": false,
+   "sync": 0,
+   "default": 0,
+   "states": [
+    {
+     "name": "Null",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [],
+     "transitions": []
+    },
+    {
+     "name": "Seq2",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Seq_2"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Seq3_A",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "PeirLive"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Seq3_B",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Seq3_B"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Seq3_C_1",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Seq3_C_1"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Seq3_C_2",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Seq3_C_2"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Seq3_D",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Seq3_D"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Seq2_Loop",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Seq_2_Loop"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Seq4",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Seq4"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Seq4_B",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "_Seq4_B"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "SuitUp_1",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SuitUp_1"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "SuitUp_2",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SuitUp_2"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "SuitUp_3",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SuitUp_3"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "HeroLand",
+     "tag": "",
+     "speed": 0.6000000238418579,
+     "trees": [
+      {
+       "clip": "HeroLand"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.7026250958442688,
+       "hasExit": true,
+       "dur": 0.12826745212078094,
+       "fixed": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Sniff",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Sniff"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.8944956660270691,
+       "hasExit": true,
+       "dur": 0.3786749839782715,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "AbsWorkout",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "AbsWorkout"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "ShoulderWorkout",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "ShoulderWorkout"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "WakeUpStart",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "WakeUpStart"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.9489796161651611,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "PlayerDeath",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "PlayerDeath"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Pizza",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Pizza"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "PizzaStart",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "PizzaStart"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Zombie",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Zombie"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Metro",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Metro"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.9701410531997681,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "CarLift_1",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "CarLift_1"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "CarLift_2",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "CarLift_2"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "CarLift_3",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "CarLift_3"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.8515332341194153,
+       "hasExit": true,
+       "dur": 0.38427257537841797,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Cutscene5_Start",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Cutscene5_Start"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Seq5_Part2",
+     "tag": "",
+     "speed": 0.699999988079071,
+     "trees": [
+      {
+       "clip": "Seq5_Part2"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "TrainJump",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "TrainJump"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "HoldingTrain_Idle",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "HoldingTrain_Idle"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "FootStop_Transition",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "FootStop_Transition"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "FootStop_Loop",
+       "conds": [],
+       "exit": 0.5571984648704529,
+       "hasExit": true,
+       "dur": 0.1781899333000183,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "FootStop_Loop",
+     "tag": "",
+     "speed": 1.4500000476837158,
+     "trees": [
+      {
+       "clip": "FootStop_Loop"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "FootStop_Return",
+     "tag": "",
+     "speed": -1.0,
+     "trees": [
+      {
+       "clip": "FootStop_Transition"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "HoldingTrain_Idle",
+       "conds": [],
+       "exit": 0.5848256945610046,
+       "hasExit": true,
+       "dur": 0.24999988079071045,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "AfterFootStop",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "AfterFootStop"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "WebShoot_Start",
+       "conds": [],
+       "exit": 0.951298713684082,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "WebShoot_Loop",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "WebShoot_Loop"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "WebShoot_Start",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "WebShoot_Start"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "WebShoot_Loop",
+       "conds": [],
+       "exit": 0.75,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "WebShoot_R",
+     "tag": "",
+     "speed": 4.0,
+     "trees": [
+      {
+       "clip": "WebShoot_R"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "WebShoot_Loop",
+       "conds": [],
+       "exit": 0.4402194023132324,
+       "hasExit": true,
+       "dur": 0.1511906385421753,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "WebShoot_L",
+     "tag": "",
+     "speed": 4.0,
+     "trees": [
+      {
+       "clip": "WebShoot_L"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "WebShoot_Loop",
+       "conds": [],
+       "exit": 0.3774595856666565,
+       "hasExit": true,
+       "dur": 0.17682239413261414,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "WebShootEnd",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "WebShootEnd"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "InjuredWalk",
+     "tag": "",
+     "speed": 0.800000011920929,
+     "trees": [
+      {
+       "clip": "InjuredWalk"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Bed_Enter",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Bed_Enter"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Bed_Loop",
+       "conds": [],
+       "exit": 0.9594594836235046,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Bed_Loop",
+     "tag": "",
+     "speed": 2.0,
+     "trees": [
+      {
+       "clip": "Bed_Loop"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Bed_Exit",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Bed_Exit"
+      }
+     ],
+     "transitions": [
+      {
+       "to": "Null",
+       "conds": [],
+       "exit": 0.9583333134651184,
+       "hasExit": true,
+       "dur": 0.25,
+       "fixed": true,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "name": "Gaming",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Gaming"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "BeanBag",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "BeanBag"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "FuserReturn",
+     "tag": "",
+     "speed": 1.0049999952316284,
+     "trees": [
+      {
+       "clip": "FuserReturn"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Sequence6",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Sequence6"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "CarQte_MC",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "CarQte_MC"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Seq6_FightStart",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Seq6_FightStart"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "CarQTE_Fail",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "CarQTE_Fail"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "FightEnd",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "FightEnd"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Drown",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "drown"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "SyringeIn",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SyringeIn"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "SyringeOut",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SyringeOut"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Chapter2End",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Chapter2End"
+      }
+     ],
+     "transitions": []
+    }
+   ],
+   "any": []
+  },
+  {
+   "name": "",
+   "weight": 0.0,
+   "blending": 0,
+   "ikPass": false,
+   "sync": 0,
+   "default": 0,
+   "states": [
+    {
+     "name": "Null",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [],
+     "transitions": []
+    },
+    {
+     "name": "Fly",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Fly"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Head",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Head"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "PushUpHold",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "PushUpHold"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "HandsFront",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "HandsFront"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "FightPose",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "FightPose"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Fighting",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Fighting"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "DancePose",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "DancePose"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Fly2",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Fly2"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Laying",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Laying"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Lay2",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Lay2"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Walk2",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Walk2"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Walk1",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Walk1"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Lean",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Lean"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Stand",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Stand"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "SelfiePose",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "SelfiePose"
+      }
+     ],
+     "transitions": []
+    },
+    {
+     "name": "Point",
+     "tag": "",
+     "speed": 1.0,
+     "trees": [
+      {
+       "clip": "Point"
+      }
+     ],
+     "transitions": []
+    }
+   ],
+   "any": []
+  }
+ ]
+}

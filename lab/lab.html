@@ -28,9 +28,9 @@
 <body>
 <div id="stage"></div>
 <div id="side">
-  <h1>Spider Fuser mechanics lab <span style="color:var(--dim)">(fv-67)</span></h1>
+  <h1>Spider Fuser mechanics lab <span style="color:var(--dim)">(fv-68)</span></h1>
   <div class="sub">The game's own rig and clips, moved by <b>the game's own movement code</b> — FuserMovement decompiled from Spider Fuser 2.05 and ported statement for statement (<code>lab/movement-core.js</code>): the body moves along its facing at JogSpeed 2.0 / SprintSpeed 9.0 × the Animator Speed parameter, turns at 300°/s (200 in the air), falls under −15 × the serialized GravitySpeedFallOff curve, charges a jump on the ground and launches it on release (10.5…25 m/s), and lands on the decompile's own clip. The swing is the decompile-faithful FuserSwing mechanic. Desktop keyboard; touch later. <span class="k">WASD</span> move · <span class="k">Shift</span> run (hold) · <span class="k">Space</span> jump — hold to charge, release to launch · <span class="k">E</span> or <span class="k">right-click</span> web (hold to swing, release to let go).
-  <div id="hud"></div>
+  <div id="hud"> <b>fv-68:</b> the clips are now chosen by the game's own AnimatorController (all 11 layers, every blend tree and transition, exported from the controller asset), the camera runs on CamControl's view profiles, and the stage is Starfall City itself — the game's geometry, material slots, sky cubemap and light.</div>
   <div class="meter" id="skate" title="world speed of the planted (lowest) foot while its cycle is in stance — near zero when the feel is right"><i style="width:0%"></i></div>
   <div class="note">skate meter: stance-foot world speed (0 = planted). This is the measurable 'does it feel right' for locomotion: with the authored root motion driving, the planted foot does not slide.</div>
   <table id="ladder"><tr><th>clip</th><th class="num">dur</th><th class="num">stride/cycle</th><th class="num">speed m/s</th><th>class</th></tr></table>

@@ -136,12 +136,15 @@ export function createFuserMovement({ fuser, anim, body, ground, skills }) {
       if (fuser.isGrounded && !fuser.isJumping && !fuser.isHurting && fuser.State === STATE.Normal
           && !fuser.interiorMode && input === 1 && fuser.isRolling && m.skills.powerJumpLevel > 1) {
         if (anim.stateNormalizedTime(0) < 0.5) {
-          anim.play('Point Launch')
+          anim.play('PointLaunch')
           m._gravity = m.PointLaunchHeight
           m.forceLandRoll()
           const f = body.forward
           m.force.x = f.x * m.PointLaunchForce; m.force.y = 0; m.force.z = f.z * m.PointLaunchForce
-          m.launched = 'Point Launch'
+          m.launched = 'PointLaunch'
+          // the launch consumes the hold (the game's controller resets the hold
+          // state around JumpHoldReset; its call site is outside the exported set)
+          fuser.isJumpHold = false
           return true
         }
       }
@@ -193,14 +196,19 @@ export function createFuserMovement({ fuser, anim, body, ground, skills }) {
   m.forceNoFall = () => { anim.setBool('Fall', false); fuser.fallTimer = 0.5; fuser.isFallingBack = false }
   m.forceNoLand = () => { fuser.isJumping = false }
 
-  // ---- FuserMovement::UpdateFallTimer (verbatim) ----
+  // ---- FuserMovement::UpdateFallTimer (verbatim; re-read fv-68) ----
+  // uVar11 ("roll") is: airborne WITHOUT the Fall bool and within 15 m of the
+  // ground → the timer runs down and 0.4 s of that makes it a roll landing;
+  // otherwise (grounded, or airborne with Fall) → a roll when airborne + Fall.
+  // The Fall bool is then written from it (Fall = roll || isFallingBack), the
+  // FallBack FLOAT eases toward 1 (falling backward) or 0 at 6/s
+  // (fRam00bd9b68 = 0.0), and Fall while airborne arms the landing trigger.
   m.updateFallTimer = function (dt) {
     if (fuser.State === STATE.Normal || fuser.State === STATE.Air) {
       const fallBool = anim.getBool('Fall')
       const grounded = fuser.isGrounded
-      const inFall = !(grounded || (grounded === false && !fallBool))   // cVar12: grounded, or airborne without the Fall bool → not a fall
       let roll = false
-      if (!inFall) {
+      if (!grounded && !fallBool) {
         if (ground.height < 15.0) {
           fuser.fallTimer -= dt
           if (fuser.fallTimer < -0.4) roll = true          // fRam00bd9b64 = -0.4
@@ -210,11 +218,10 @@ export function createFuserMovement({ fuser, anim, body, ground, skills }) {
       if (!fuser.isFalling || m._gravity >= 0) {
         if (grounded) { if (fuser.fallTimer !== 0) { fuser.fallTimer = 0; fuser.isFallingBack = false } }
         else fuser.fallTimer += dt
-        anim.setBool('FallBack', roll ? false : fuser.isFallingBack)
       }
-      // a fall (the Fall bool, airborne) arms the landing trigger so the
-      // touchdown plays the landing chain
-      if (inFall && !m.landTrigger) m.landTrigger = true
+      anim.setBool('Fall', roll || fuser.isFallingBack)
+      anim.setFloat('FallBack', moveTowards(anim.getFloat('FallBack'), fuser.isFallingBack ? 1.0 : 0.0, 6 * dt))
+      if (anim.getBool('Fall') && !m.landTrigger && !grounded) m.landTrigger = true
     }
   }
 
@@ -328,20 +335,20 @@ export function createFuserMovement({ fuser, anim, body, ground, skills }) {
         m.landTrigger = false
         F.isJumping = false
         const speedParam = anim.getFloat('Speed')
-        let landName = 'LandAdd'
-        if (speedParam < 0.3) landName = 'Land'
+        let landName = speedParam < 0.3 ? 'Land' : 'LandAdd'
+        // the decompile's nesting: a pending roll wins outright; the back-roll
+        // and the impact landing are chosen only when no roll is pending
         if (m.rollLand || F.forceRoll) { landName = 'Roll_Land'; F.forceRoll = false }
-        if (anim.getFloat('FallBack') < 0.4) landName = 'Roll_Land_Back'
-        if (!water) {
-          if (m._heroLandTimer < 0.55) {
+        else {
+          if (anim.getFloat('FallBack') < 0.4) landName = 'Roll_Land_Back'
+          if (!water && m._heroLandTimer < 0.55) {
             // the impact landing: the air layer off, camera shake, ground impact
             landName = 'Land_Impact'
             anim.setLayerWeight(1, 0)
             m.impact = true            // the lab's camera-shake / ground-impact hook
           }
-          m.landed = landName
-          anim.play(landName)
         }
+        if (!water) { m.landed = landName; anim.play(landName) }
         anim.crossFade('Null_Air', 0.2)
         F.isFallingBack = false
       }
