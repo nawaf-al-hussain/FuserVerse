@@ -3153,3 +3153,11 @@ gate now reads the deployment URL from its own record and accepts the
 `npm run edge` needs the sibling `earthtojake` raw extractions, absent in this
 sandbox; the committed `assets/` natives were used as-is (`npm run pack` +
 `vite build --mode edge`).
+
+## fv-68 deploy — the game's animator, camera and city in the lab — 2027-01-02
+
+- Worker version `f3fa6376-72f7-420c-9fd2-4c83da1efecb`; bundle `main-CjqtyxOk.js` (829,723 B), sha256 `2a224d2cda22f7d42d1bb228e77a8e056ed876088762d1272e59b4f70ecbe996` read from the live bytes at `/assets/main-CjqtyxOk.js` and matched against the local build.
+- Deployed through the gate (`npm run pack` → `vite build --mode edge` → `deploy_stale_check` passed against the fv-67 record → `wrangler@4.173.1 deploy`); 39 new assets uploaded — the city GLBs (one primitive per material slot), `materials.json`, the six `Sunny` sky faces, the six `Ref` reflection faces, the room-interior and fan textures, plus `controller.json` and `camera.json`.
+- New Worker routes: `/lab-assets/city/{,sky/,env/,tex/}*.{glb,json,jpg}` and `/lab-assets/*.json`.
+- Commit `990fd18` on `main` and `task/mechanics-lab`; the RE repo's `main` at `cfcbf920` (scene reader, controller/camera exporters, the UpdateFallTimer re-read).
+

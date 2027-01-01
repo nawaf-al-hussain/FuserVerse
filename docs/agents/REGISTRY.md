@@ -76,14 +76,14 @@ truthful hard stop.
 {
  "schema": "fv.registry/1",
  "mainline": "main",
- "sessions": [{"agent":"lab (Z.ai)","branch":"main","worktree":"/home/z/projects/draft-198a5d91-525c-4cdc-bf4f-b32eda069ecb/FuserVerse","scope":["lab/","lab-assets/","scripts/fv68-*","docs/fuserverse/"],"since":"2027-01-02T00:00:00Z","task":"fv-68 animator + camera + city"}],
+ "sessions": [],
  "lastDeploy": {
-  "bundle": "main-CT9Rt20B.js",
-  "sha256": "4cce804bdbde0de31c2bc662561b2ce791bdffbb563d120114e40b02451ba300",
-  "worker": "ba30b11e-4ae7-496a-a0c8-54ca0821d970",
-  "when": "2027-01-01T15:30:00Z",
+  "bundle": "main-CjqtyxOk.js",
+  "sha256": "2a224d2cda22f7d42d1bb228e77a8e056ed876088762d1272e59b4f70ecbe996",
+  "worker": "f3fa6376-72f7-420c-9fd2-4c83da1efecb",
+  "when": "2027-01-02T03:30:00Z",
   "url": "https://fuserverse.ghostcity-mp.workers.dev",
-  "note": "fv-67 deploy (the decompiled FuserMovement in the lab)"
+  "note": "fv-68 deploy (the game's animator, camera and city in the lab; the roll launch and the fall chain)"
  },
  "foundationReferenceBaseline": {
   "bundle": "index-BJr9uxeO.js",
