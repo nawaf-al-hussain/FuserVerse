@@ -254,6 +254,7 @@ addEventListener('keyup', (e) => {
     webHeld = false
     if (mechSt.phase === 'swing') releaseRequested = true   // let go — the game's release
   }
+  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') mechSt.jumpHeld = false
 })
 function readInput() {
   const f = (keysDown['KeyW'] || keysDown['ArrowUp'] ? 1 : 0) - (keysDown['KeyS'] || keysDown['ArrowDown'] ? 1 : 0)
@@ -359,10 +360,12 @@ function mechFrame(dt) {
       // states play on landing with their decompile exit times.
       const v = traversalSpeed
       const norm = traversalNorm
-      if (jumpQueued) {                                 // the jump: launch airborne
+      if (jumpQueued) {                                 // the jump: the decompile's Jump flow
         jumpQueued = false
-        mechSt.vel.y = 9.0                              // the fall integrator's field
-        mechSt.vy = 9.0
+        mechSt.jumpHeld = true
+        const jumpV = Math.sqrt(2 * Math.abs(K.fallG) * 2.2)   // the launch: v = √(2·g·h), ~2.2 m
+        mechSt.vel.y = jumpV
+        mechSt.vy = jumpV
         mechSt.phase = 'falling'
         mechSt.airTime = 0
         mechSt.airClip = null
@@ -428,7 +431,13 @@ function mechFrame(dt) {
     }
     case 'end':
     case 'falling': {
-      mechSt.vel.y += K.fallG * swing.evalCurve(swing.STAGED.fallCurve, traversalNorm) * dt
+      // the jump-hold (the decompile's JumpHoldStart 0.2 / JumpHoldTime 2.0):
+      // while the jump key stays held in the early flight, the gravity is
+      // reduced — the hold extends the arc. Released → the full −15.
+      const holdWindow = mechSt.jumpHeld && mechSt.airTime > GAME.JumpHoldStart && mechSt.airTime < GAME.JumpHoldTime
+      const gEff = holdWindow ? K.fallG * 0.35 : K.fallG
+      if (mechSt.airTime >= GAME.JumpHoldTime) mechSt.jumpHeld = false
+      mechSt.vel.y += gEff * swing.evalCurve(swing.STAGED.fallCurve, traversalNorm) * dt
       mechSt.root.addScaledVector(mechSt.vel, dt)
       mechSt.airTime += dt
       // the Layer 1 clip flow (the tables): Jump_Front → Air @0.76 ·

@@ -3098,3 +3098,26 @@ The Layer 0 + Layer 1 state machines ported from the transition tables
   chain per the tables.
 - Verified live: ground → jump → falling → land recovery → ground, the
   traversal economy building/decaying, zero page errors.
+
+## fv-66 deploy — the game's own serialized movement constants — 2027-01-01
+
+**Version `b7749988`** · the lab: /lab/lab
+
+The owner's question "is the RE wrong?" answered with data: NO — the RE
+extracted the game's OWN serialized FuserMovement instance
+(assets/monobehaviours/FuserController/37858.json): JogSpeed 2.0,
+SprintSpeed 9.0, CrouchSpeed 4.0, SwimSpeed 7.0, the jump-hold system
+(JumpHoldStart 0.2, JumpHoldTime 2.0), airZipForce 65 (the serialized
+override of the ctor's 45), wallCrawl CrawlSpeed 4.0 / RunSpeed 15.0 — the
+designer's tuned values, sitting in the dump. The lab's placeholders are
+REPLACED with these.
+
+The jump is the decompile's hold-jump: the launch v = √(2·g·h) (~2.2 m),
+the gravity reduced ×0.35 while the jump key is held within JumpHoldStart
+0.2 → JumpHoldTime 2.0 (the hold extends the arc — SmallJump/multiplier in
+the method list), released → the full −15. Verified: the ~1.5 s flight.
+
+The full FuserMovement method list ported as the structure reference
+(dump.cs: Initialize/UpdateMovement/Jump/SmallJump/JumpHoldReset/JumpReset/
+UpdateFallTimer/ForceFall/UpdateForce/UpdateAir + the serialized fields).
+The movement feel is now the designer's numbers on the decompiled structure.
