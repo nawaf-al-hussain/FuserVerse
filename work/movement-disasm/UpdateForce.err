@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/z/projects/draft-198a5d91-525c-4cdc-bf4f-b32eda069ecb/FuserVerse/scripts/disas_arm.py", line 15, in <module>
+    start = int(sys.argv[2], 16)
+            ^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '0x0xbc9b80'
