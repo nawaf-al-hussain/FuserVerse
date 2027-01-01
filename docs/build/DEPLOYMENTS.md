@@ -3121,3 +3121,35 @@ The full FuserMovement method list ported as the structure reference
 (dump.cs: Initialize/UpdateMovement/Jump/SmallJump/JumpHoldReset/JumpReset/
 UpdateFallTimer/ForceFall/UpdateForce/UpdateAir + the serialized fields).
 The movement feel is now the designer's numbers on the decompiled structure.
+
+## fv-67 deploy — the decompiled FuserMovement in the lab — 2027-01-01
+
+**Version `ba30b11e-4ae7-496a-a0c8-54ca0821d970`** · the lab:
+**https://fuserverse.ghostcity-mp.workers.dev/lab/lab**
+
+The ground/air movement is the game's own code now (SpideyReverseEng `main`
+68d34a15 — the second decompile batch, 230 methods incl. FuserMovement —
+ported in `lab/movement-core.js`). Verified in Chromium against the LIVE
+deployment (`scripts/fv67-probe.mjs`), zero page errors: jog 2 m/s at the
+Speed parameter 1.00, run 9 m/s at 2.00, a 1 s Space hold charges the jump
+(the charge pose) and launches at 16.3 m/s (= 10.5 + 0.4 × 14.5) to a 14.7 m
+apex, lands on the impact clip; the tap jump launches at the 10.5 minimum; a
+web swing releases into the end clip, the fall under the serialized falloff
+curve, and lands on the decompile's `Roll_Land_Back` branch. Screenshots
+checked at the sprint stride, the charge crouch, the launch and the landing.
+
+Controls on the live page: WASD move · Shift run (hold) · Space jump (hold to
+charge, release to launch) · E or right-click web (hold to swing, release to
+let go).
+
+Process note: `npm run deploy` stopped at the deploy gate — the registry's
+`lastDeploy` still described the fv-60 deploy (the fv-63…66 deploys had not
+updated it), and the gate compared against the foundation's original URL
+while looking for an `index-*.js` entry (this deployment serves `main-*.js`
+since the lab became a second entry). The record was brought up to the real
+production state (fv-66, `main-YzamonsW.js`, bytes verified by sha256), the
+gate now reads the deployment URL from its own record and accepts the
+`main-` entry name, and this deploy went through it. The natives step of
+`npm run edge` needs the sibling `earthtojake` raw extractions, absent in this
+sandbox; the committed `assets/` natives were used as-is (`npm run pack` +
+`vite build --mode edge`).

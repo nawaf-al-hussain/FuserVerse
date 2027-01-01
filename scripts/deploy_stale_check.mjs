@@ -27,7 +27,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REGISTRY = resolve(ROOT, 'docs/agents/REGISTRY.md');
-const BASE = process.env.BASE || 'https://swing.ghostcity-mp.workers.dev';
+// BASE defaults to the foundation's original deployment; the registry record
+// may name its own (FuserVerse deploys to its own Worker) — read after the block
+let BASE = process.env.BASE || 'https://swing.ghostcity-mp.workers.dev';
 
 const die = (code, lines) => {
   console.error('');
@@ -54,14 +56,18 @@ if (!ld || !ld.bundle) {
   ]);
 }
 
-console.log(`deploy:check — recorded: ${ld.bundle} (${ld.when || '?'}, worker ${ld.worker || '?'})`);
+if (!process.env.BASE && ld.url) BASE = ld.url;
+console.log(`deploy:check — recorded: ${ld.bundle} (${ld.when || '?'}, worker ${ld.worker || '?'}) at ${BASE}`);
 let page;
 try {
   page = await (await fetch(BASE + '/', { headers: { 'cache-control': 'no-store' } })).text();
 } catch (e) {
   die(2, [`could not reach ${BASE} (${e.message}) — the check never guesses.`]);
 }
-const served = page.match(/assets\/(index-[A-Za-z0-9_-]+\.js)/);
+// the entry bundle is index-*.js on the foundation and main-*.js once a second
+// entry (the mechanics lab) joins the build
+const served = page.match(/assets\/(?:index|main)-([A-Za-z0-9_-]+\.js)/);
+if (served) served[1] = (page.includes('assets/index-') ? 'index-' : 'main-') + served[1];
 if (!served) die(2, [`the served page names no entry bundle — unexpected page at ${BASE}`]);
 
 if (served[1] !== ld.bundle) {

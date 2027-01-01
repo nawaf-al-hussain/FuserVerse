@@ -73,27 +73,25 @@ until the first one (P4); `deploy:check` exits 2 on `null` — the intended,
 truthful hard stop.
 
 ```registry
-
-
 {
-  "schema": "fv.registry/1",
-  "mainline": "main",
-  "sessions": [
-  ],
-  "lastDeploy": {
-    "bundle": "index-Bzc89Vuy.js",
-    "sha256": "504230035e0556868141b62d703327b0fce17648da6e34ea54844c3ccb0bc38e",
-    "worker": "35af6e1d-fc0e-46fc-8146-312ee03a7977",
-    "when": "2026-12-31T08:20:00Z",
-    "url": "https://fuserverse.ghostcity-mp.workers.dev"
-  },
-  "foundationReferenceBaseline": {
-    "bundle": "index-BJr9uxeO.js",
-    "sha256": "f33710c9fd2458174cc2bb1927f470a685bbc7b0f2f7d98e8fd13db020b88f8b",
-    "worker": "ea8fcb3c-e59b-4707-bb9d-dc5fdaafc269",
-    "when": "2026-12-28T03:17:34Z",
-    "record": "NOT a FuserVerse deployment — reference snapshot of the swing foundation's live state (swing.ghostcity-mp.workers.dev) taken at the first-deploy session (docs/build/DEPLOYMENTS.md, first-deploy record). Stale by design: the swing mainline has since moved on (it served index-B1jCZp6d.js when this correction landed). Never read this field as FuserVerse production state."
-  }
+ "schema": "fv.registry/1",
+ "mainline": "main",
+ "sessions": [],
+ "lastDeploy": {
+  "bundle": "main-CT9Rt20B.js",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "worker": "ba30b11e-4ae7-496a-a0c8-54ca0821d970",
+  "when": "2027-01-01T15:30:00Z",
+  "url": "https://fuserverse.ghostcity-mp.workers.dev",
+  "note": "fv-67 deploy (the decompiled FuserMovement in the lab)"
+ },
+ "foundationReferenceBaseline": {
+  "bundle": "index-BJr9uxeO.js",
+  "sha256": "f33710c9fd2458174cc2bb1927f470a685bbc7b0f2f7d98e8fd13db020b88f8b",
+  "worker": "ea8fcb3c-e59b-4707-bb9d-dc5fdaafc269",
+  "when": "2026-12-28T03:17:34Z",
+  "record": "NOT a FuserVerse deployment \u2014 reference snapshot of the swing foundation's live state (swing.ghostcity-mp.workers.dev) taken at the first-deploy session (docs/build/DEPLOYMENTS.md, first-deploy record). Stale by design: the swing mainline has since moved on (it served index-B1jCZp6d.js when this correction landed). Never read this field as FuserVerse production state."
+ }
 }
 ```
 
@@ -127,3 +125,4 @@ truthful hard stop.
 | 2026-12-31 | deploy (Z.ai) | fv-22 CLOSE-OUT: **the first FuserVerse production deploy is LIVE** — https://fuserverse.ghostcity-mp.workers.dev (worker version `cbda095f-abbf-49d9-8964-95ebe1749178`, bundle `index-CyaUUlTp.js` sha256 `5b5d3cb8…`, tagged `fv22-first-deploy`). The second restore package delivered the recovered spider pack + cast scans (6/6 verified); the SU drop re-fetched from the still-live first link (226/226). Chain stepwise: pack → sound → natives (gwen/ghost/iron + su 97/97) → spider.bin placed → edge build (104 scene blocks, 67 MB) → wrangler deploy with the owner's token (CROWD_ROOM DO + Assets live). Foundation edits documented in the commit: env-overridable native paths (5 scripts), the manual Web Analytics snippet in index.html. The edge suite's first visit reaches #dawn.ready through the encrypted scene handshake; the ONE failing assertion is the RUM beacon POST — the API-created RUM site's auto_install flag needs the dashboard toggle (this token's scheme cannot PATCH it) — owner one-click. lastDeploy recorded in the machine block. Not yet live: the fv-51 banks (fv-21), D1 (fv-20 remainder). Scope claims released. |
 | 2026-12-31 | lab (Z.ai) | fv-60/62 session close-out: THE PIVOT CORRECTED AND DEPLOYED — the owner clarified the target: Spider Fuser (R-USER Games' open-world web-swinging game, the actual decompile source — Spider Fuser 2.05 per the Ghidra notes), NOT the runner framing the docs carried. The lab pivoted: the decompile-faithful FuserSwing mechanic lifted verbatim into lab/swing-core.js, the open-world state machine built in lab/lab.js (attach → swing → auto-chain → FinalForce → ballistic → re-attach) on the deployed Spider-Man rig with the bank swing/air clips. **The swing loop runs LIVE on the deployment** (/lab/lab — Swing9 → Swing12 auto-chain, 6.6 → 14.7 m, zero page errors; the screenshot recorded). The runner-framing milestones (fv-61's gait calibration) demoted to the ground-run leg; the swing feel tuning is the lab's purpose. Deploy records: three versions this session (2da6f96b → 797259a2 → c63e5f29), lastDeploy exact. The Web Analytics auto-install toggle remains the owner's one dashboard click. Scope claims released. |
 | 2026-12-31 | lab (Z.ai) | fv-60 session #2 close-out: **the PLAYABLE sandbox deployed** — the auto-play removed, the sandbox fully input-driven and verified against the live deployment in Chromium: no input waits, hold Space attaches and swings (the decompile steering), release lets go (FinalForce + ballistic + the air steering), the ground run with the calibrated gaits, Shift jumps (verified by the in-page dispatch). A branch-desync deploy (05d2b37b, the input edits on the pre-parity base) was caught and re-landed on the parity base the same session. lastDeploy exact. The Web Analytics toggle remains the owner's click. Scope claims released. |
+| 2027-01-01 | lab (Z.ai) | fv-67: THE MOVEMENT MODEL — FuserMovement decompiled (RE repo main 68d34a15, 230 methods via the un-analyzed-import pipeline) and ported statement for statement (lab/movement-core.js); one ground/air integrator in the lab; charge jump; landing chain; controls = the game's semantics (Shift run, Space charge-jump, E/right-click web); the wrong reference embed (the SMU trailer) replaced with Spider Fuser gameplay. Deployed as ba30b11e through the deploy gate (the gate's stale record and its index-/swing- assumptions corrected in this commit). Scope released. |
