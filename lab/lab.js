@@ -24,6 +24,7 @@
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { createSwingMechanic } from './swing-core.js'
+import { createFuserMovement, createJumpState, STATE, clamp01 } from './movement-core.js'
 
 const status = (t) => { document.getElementById('status').textContent = t }
 const hudEl = document.getElementById('hud')
@@ -175,44 +176,76 @@ const dropLine = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(
 scene.add(dropLine)
 
 // ---------- the state machine (mechSt — the viewer's phase machine, open world) ----------
-// FuserController::UpdateTraversalSpeed — the DECOMPILE PORT (verbatim rates;
-// the decompiled body is docs/spiderfuser-decompile/UpdateTraversalSpeed__bdd788.c).
-// TraversalSpeed lives in [1,10]: the swing accumulates it (dt × (swingFloat − 0.5)),
-// the ground decays it (−dt × 1.0, or +dt × 0.5 while the run input holds — the
-// decompile's Fuser+0x45 sprint branch), the air blends the drift, and a hard
-// dump (−dt × 10) fires on the Fuser+0x21 event. Normalized = (speed − 1) / 9 —
-// the swing curve inputs, the fall falloff and the skill term all read it.
-let traversalSpeed = 1.0
-let traversalNorm = 0.0
-function updateTraversalSpeed(dt, { swingFloat = 0, sprinting = false, grounded = true }) {
-  if (mechSt.phase === 'swing') {
-    // the game reads Animator GetFloat("Swing") — the swing parameter rides
-    // the swing progress (rev 0→1); staged mapping until the parameter curves
-    // are extracted from the restored bundles
-    let add = Math.max(-0.5, Math.min(1, mech.rev) - 0.5)
-    traversalSpeed += dt * add
-  } else if (mechSt.phase === 'falling' || mechSt.phase === 'end') {
-    traversalSpeed += dt * -0.75
-  } else {
-    if (!sprinting) traversalSpeed -= dt * 1.0
-    else traversalSpeed += dt * 0.5
-  }
-  traversalSpeed = Math.max(1, Math.min(10, traversalSpeed))
-  traversalNorm = Math.max(0, Math.min(1, (traversalSpeed - 1) / 9))
+// fv-67: THE REAL MOVEMENT MODEL. The ground and the air are ONE integrator
+// now — FuserMovement::UpdateMovement (lab/movement-core.js, the verbatim port
+// of the decompile). The body moves along its facing at Jog/Sprint/Swim speed
+// times the Animator "Speed" parameter; the input turns the facing; _gravity is
+// the vertical velocity; the jump is charge-on-hold / launch-on-release; the
+// landing clip comes from the decompile's own selection. The traversal speed
+// (FuserController::UpdateTraversalSpeed, also ported verbatim) now feeds the
+// gravity falloff curve instead of the ground speed.
+const GROUND_Y = 0.9                       // the carrier's root height standing on the street
+const fuser = {
+  State: STATE.Normal, isGrounded: true, isJumpHold: false, isJumping: false, isRolling: false,
+  isQuickZip: false, isFalling: false, isFallingBack: false, isZapTop: false, isWallCrash: false,
+  isPointLaunch: false, isFighting: false, isDodging: false, isHurting: false, isDiving: false,
+  forceRoll: false, isSwingEnd: false, dontMove: false, interiorMode: false, cutsceneMode: false,
+  isInWater: false, TraversalSpeed: 1.0, TraversalSpeedNormalized: 0.0, fallTimer: 0,
 }
-
+const animParams = { Speed: 0, Lean: 0, Hold: 0, AirTime: 0, Swing: 0, FallBack: 0 }
 const mechSt = {
-  phase: 'ground', search: 0,
-  root: new T.Vector3(0, 0.9, 0), vy: 0, vel: new T.Vector3(),
+  phase: 'move', search: 0,
+  root: new T.Vector3(0, GROUND_Y, 0), vy: 0, vel: new T.Vector3(),
   mirror: false, falling: false, isFallingBack: false,
   airTime: 0, peakSpeed: 0, swingTravel: 0, lastBackTangent: null,
   cooldownUntil: 0, rigYaw: 0, yawFix: 0,
   styleName: null, endName: null, clipDur: 0,
-  swingStartY: 0, endPlayTime: 0, rigQ: null, landT: null, airClip: null, airClipTime: 0,
+  swingStartY: 0, endPlayTime: 0, rigQ: null, landT: null, landName: null, airClip: null, airClipTime: 0,
+  impactShake: 0, jumped: false,
 }
-// the traversal speed lives in updateTraversalSpeed
-const CAL_GROUND = { Walk: 1.6, CombatRun: 4.5, Sprint: 8.0 }   // fv-61's calibration (starting values)
-let groundGait = 'CombatRun'
+const jumpState = createJumpState()
+const mv = createFuserMovement({
+  fuser,
+  anim: {
+    getFloat: (n) => animParams[n] ?? 0,
+    setFloat: (n, v) => { animParams[n] = v },
+    play: (name) => { const r = resolveClip(name); if (!r) return false; playClip(r, { loop: false, fade: 0 }); if (AIR_CLIPS.has(name)) { mechSt.airClip = name; mechSt.airClipTime = 0 } if (LAND_CLIPS.has(name)) { mechSt.landT = 0; mechSt.landName = name; mechSt.airClip = null } return true },
+    crossFade: (name, t) => { const r = name === 'Null_Air' ? null : resolveClip(name); if (r) playClip(r, { loop: false, fade: t }) },
+    isTagPlayingAbs: () => false,
+    setLayerWeight: () => {},
+    getBool: (n) => !!animParams[n], setBool: (n, v) => { animParams[n] = v },
+    stateNormalizedTime: () => (mechSt.landT ?? mechSt.airClipTime / Math.max(1e-3, byName.get(resolveClip(mechSt.airClip))?.duration ?? 1)),
+  },
+  body: {
+    get forward() { return { x: Math.sin(mechSt.rigYaw), z: Math.cos(mechSt.rigYaw) } },
+    rotateTowards(targetYaw, maxRad) {
+      let d = targetYaw - mechSt.rigYaw
+      d = Math.atan2(Math.sin(d), Math.cos(d))
+      mechSt.rigYaw += Math.max(-maxRad, Math.min(maxRad, d))
+    },
+    move(dx, dy, dz) {
+      mechSt.root.x += dx; mechSt.root.y += dy; mechSt.root.z += dz
+      if (mechSt.root.y <= GROUND_Y) { mechSt.root.y = GROUND_Y; if (mv._gravity < 0) mv._gravity = 0 }
+    },
+    inverseTransformDirection(v) {
+      const c = Math.cos(-mechSt.rigYaw), s = Math.sin(-mechSt.rigYaw)
+      return { x: v.x * c + v.z * s, y: v.y, z: -v.x * s + v.z * c }
+    },
+  },
+  ground: { get height() { return Math.max(0, GROUND_Y - mechSt.root.y) } },
+  skills: { jumpMultiplier: 1.0, jumpHoldLevel: 1, powerJumpLevel: 0 },
+})
+// The decompile names clips this build of the library does not carry. Each
+// fallback is the same-role clip that IS in the library (data.json catalog);
+// nothing is re-timed or re-targeted.
+const CLIP_FALLBACK = {
+  'Jump_Front': 'Jump_High', 'Jump_Hold': 'Jump_Charge', 'Land_Impact': 'Land',
+  'Roll_Land': 'Land', 'Fall_Loop': 'Fall', 'Point Launch': 'PointLaunch', 'Run': 'CombatRun',
+}
+const resolveClip = (name) => hasClip(name) ? name : (CLIP_FALLBACK[name] && hasClip(CLIP_FALLBACK[name]) ? CLIP_FALLBACK[name] : null)
+const AIR_CLIPS = new Set(['Jump_Front', 'Jump_High', 'Jump_Charge', 'Jump_Hold', 'Air', 'Fall', 'Fall_Loop', 'Point Launch'])
+const LAND_CLIPS = new Set(['Land', 'LandAdd', 'Roll_Land', 'Roll_Land_Back', 'Land_Impact'])
+const updateTraversalSpeed = (dt) => mv.updateTraversalSpeed(dt)
 
 // ---------- the mixer + the clip serving ----------
 const mixer = new T.AnimationMixer(rig)
@@ -230,32 +263,30 @@ function playClip(name, { loop = true, fade = 0.2 } = {}) {
   return act
 }
 
-// ---------- input ----------
+// ---------- input (the game's own semantics: InputManager.Run / Jump_State) ----------
+// WASD / arrows move (the left stick) · Shift = Run (a held button, as in the
+// game) · Space = Jump — press starts the charge, hold extends it, release
+// launches (Jump_State 1 / 2 / 3) · E or the right mouse button = the web
+// (hold to swing, release to let go)
 const keysDown = {}
 let webHeld = false
 let releaseRequested = false
-let jumpQueued = false
 addEventListener('keydown', (e) => {
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault()
+  if (e.repeat) return
   keysDown[e.code] = true
-  if (e.code === 'Space') {
-    e.preventDefault()
-    if (!webHeld) {
-      webHeld = true
-      if (mechSt.phase === 'swing') return            // already on the web
-      jumpQueued = false
-      mechSt.search = 0.99                            // attach now: the search completes this frame
-    }
-  }
-  if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight') && mechSt.phase === 'ground') jumpQueued = true
+  if ((e.code === 'KeyE') && mechSt.phase !== 'swing') { webHeld = true; jumpQueuedWeb() }
 })
 addEventListener('keyup', (e) => {
   keysDown[e.code] = false
-  if (e.code === 'Space') {
-    webHeld = false
-    if (mechSt.phase === 'swing') releaseRequested = true   // let go — the game's release
-  }
-  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') mechSt.jumpHeld = false
+  if (e.code === 'KeyE') { webHeld = false; if (mechSt.phase === 'swing') releaseRequested = true }
 })
+stage.addEventListener('pointerdown', (e) => { if (e.button === 2 && mechSt.phase !== 'swing') { webHeld = true; jumpQueuedWeb() } })
+addEventListener('pointerup', (e) => { if (e.button === 2) { webHeld = false; if (mechSt.phase === 'swing') releaseRequested = true } })
+stage.addEventListener('contextmenu', (e) => e.preventDefault())
+function jumpQueuedWeb() { mechSt.search = 0.99; mechSt.cooldownUntil = Math.min(mechSt.cooldownUntil, performance.now() / 1000) }
+const isRun = () => !!(keysDown['ShiftLeft'] || keysDown['ShiftRight'])
+const isJumpDown = () => !!keysDown['Space']
 function readInput() {
   const f = (keysDown['KeyW'] || keysDown['ArrowUp'] ? 1 : 0) - (keysDown['KeyS'] || keysDown['ArrowDown'] ? 1 : 0)
   const s = (keysDown['KeyD'] || keysDown['ArrowRight'] ? 1 : 0) - (keysDown['KeyA'] || keysDown['ArrowLeft'] ? 1 : 0)
@@ -307,6 +338,8 @@ function doAttach() {
   mechSt.swingTravel = 0; mechSt.peakSpeed = 0
   playClip(swingClip.name, { loop: true })
   mechSt.phase = 'swing'
+  fuser.State = STATE.Swinging
+  mechSt.landT = null; mechSt.landName = null; mechSt.airClip = null
   webFade = 1
 }
 let webFade = 1
@@ -326,14 +359,20 @@ function endSwing(fullEnd) {
     mechSt.isFallingBack = false
   }
   mechSt.endName = endName
-  traversalSpeed += 0.5
+  fuser.TraversalSpeed = Math.min(10, fuser.TraversalSpeed + 0.5)
   mechSt.cooldownUntil = performance.now() / 1000 + K.endCdAny
   const camF = new T.Vector3(); camera.getWorldDirection(camF)
   const rootF = new T.Vector3(Math.sin(mechSt.rigYaw), 0, Math.cos(mechSt.rigYaw))
   const impulse = swing.finalForce(camF, rootF, mechSt.lastBackTangent || new T.Vector3(0, 0, -1), Math.max(0, Math.min(1, mech.swingFloat)) * 7 + 3)
+  // the release hands its impulse to the movement model exactly as the game
+  // does (FuserSwing writes movement.force and movement._gravity)
+  mv.force.x = impulse.x; mv.force.y = 0; mv.force.z = impulse.z
+  mv._gravity = impulse.y
   mechSt.vel.copy(impulse); mechSt.vy = impulse.y
   playClip(endName, { loop: false })
   mechSt.phase = 'end'; endPlayTime = 0
+  fuser.State = STATE.SwingEnd
+  mv.forceFall()
   mechSt.clipDur = byName.get(endName)?.duration ?? 0
 }
 
@@ -353,50 +392,73 @@ function mechFrame(dt) {
   const now = performance.now() / 1000
   const inp = readInput()
   switch (mechSt.phase) {
-    case 'ground': {
-      // Layer 0's movement economy: the traversal speed (the decompile's
-      // UpdateTraversalSpeed) drives the Speed parameter; the Locomotion
-      // blend mixes Idle/Walk/Run/Sprint by it; the Land/Roll_Land recovery
-      // states play on landing with their decompile exit times.
-      const v = traversalSpeed
-      const norm = traversalNorm
-      if (jumpQueued) {                                 // the jump: the decompile's Jump flow
-        jumpQueued = false
-        mechSt.jumpHeld = true
-        const jumpV = Math.sqrt(2 * Math.abs(K.fallG) * 2.2)   // the launch: v = √(2·g·h), ~2.2 m
-        mechSt.vel.y = jumpV
-        mechSt.vy = jumpV
-        mechSt.phase = 'falling'
-        mechSt.airTime = 0
-        mechSt.airClip = null
-        // the moving jump uses Jump_Front (→ Air @0.76); the stationary uses Jump_High (→ Air @0.90)
-        const jumpClip = inp.mag > 0 ? 'Jump_Front' : 'Jump_High'
-        if (hasClip(jumpClip)) playClip(jumpClip, { loop: false, fade: 0.15 })
-        else if (hasClip('Jump_High')) playClip('Jump_High', { loop: false, fade: 0.15 })
-        mechSt.airClip = hasClip(jumpClip) ? jumpClip : 'Jump_High'
-        mechSt.airClipTime = 0
-        break
+    case 'move': {
+      // FuserController::Update — UpdateMovement, then UpdateOverall, then the
+      // traversal speed, every frame, grounded or not
+      fuser.isGrounded = mechSt.root.y <= GROUND_Y + 1e-3
+      if (fuser.isGrounded && fuser.State === STATE.Air) fuser.State = STATE.Normal
+      if (!fuser.isGrounded && fuser.State === STATE.Normal) fuser.State = STATE.Air
+      const stick = { x: inp.dir.x * inp.mag, y: inp.dir.z * inp.mag }
+      // the Jump press while grounded starts the hold. The game's setter for
+      // Fuser.isJumpHold lives in a class outside the exported set (the
+      // controller hands InputManager.Jump() to the wall-crawl and zip
+      // systems); the rule here is read off the hold state machine itself
+      // (Jump / JumpReset / JumpHoldReset all treat a grounded press as the
+      // hold's start)
+      const js = jumpState.update(isJumpDown())
+      if (js === 1 && fuser.isGrounded && fuser.State === STATE.Normal && !fuser.isJumpHold && !fuser.isHurting) fuser.isJumpHold = true
+      const before = mv._gravity
+      const wasLaunched = mv.launched
+      mv.launched = null; mv.landed = null
+      mv.updateMovement(inp.mag > 0 ? inp.dir : { x: 0, y: 0, z: 0 }, stick, isRun(), js, false, dt)
+      mv.updateOverall(dt)
+      mv.updateTraversalSpeed(dt)
+      fuser.isSwingEnd = false
+      if (mv.launched) { mechSt.jumped = true; mechSt.airTime = 0; fuser.isFalling = false; mechSt.landT = null; mechSt.landName = null }
+      if (mv.landed) {
+        mechSt.jumped = false
+        if (mv.impact) { mechSt.impactShake = 0.35; mv.impact = false }
       }
-      // the Land recovery state: Land plays once, exits into the blend at 59%
-      // of its normalized time (the Layer 0 table: Land → Locomotion @0.59)
+      // the Layer 1 clip flow (the tables): Jump_* → Air · Air → Fall when the
+      // vertical velocity is clearly down · Fall → Fall_Loop @0.76 ·
+      // Fall_Loop → Air when rising — the game drives "Fall" from an animator
+      // bool that is not in the exported tables; the velocity rule is a
+      // recreation that matches the visible behaviour
+      const vy = mv._gravity
+      const cur = mechSt.airClip
+      if (cur && !mechSt.landT) {
+        const clip = byName.get(resolveClip(cur))
+        const nt = clip ? (mechSt.airClipTime / clip.duration) : 1
+        const falling = vy < -0.6
+        if (cur === 'Jump_Front' && nt >= 0.76) setAirClip('Air')
+        else if (cur === 'Jump_High' && nt >= 0.90) setAirClip('Air')
+        else if (cur === 'Jump_Charge' && nt >= 0.76) setAirClip('Air')
+        else if (cur === 'Air' && falling) setAirClip('Fall')
+        else if (cur === 'Fall' && nt >= 0.76) setAirClip('Fall_Loop')
+        else if (cur === 'Fall_Loop' && !falling) setAirClip('Air')
+        mechSt.airClipTime += dt
+      }
+      // the landing clip plays once, then the blend returns (Layer 0: Land →
+      // Locomotion @0.59; the other landing clips exit at their end)
       if (mechSt.landT != null) {
-        mechSt.landT += dt / Math.max(1e-3, byName.get('Land')?.duration ?? 1)
-        if (mechSt.landT >= 0.59) mechSt.landT = null
-        else break
+        const exit = mechSt.landName === 'Land' ? 0.59 : 1.0
+        mechSt.landT += dt / Math.max(1e-3, byName.get(resolveClip(mechSt.landName))?.duration ?? 1)
+        if (mechSt.landT >= exit) { mechSt.landT = null; mechSt.landName = null }
+      } else if (!mechSt.airClip && mechSt.phase === 'move' && !fuser.isJumpHold) locomotionBlend(mv, dt)
+      // during a jump hold the hold pose owns the body (the game plays it on
+      // the air layer over an Idle-weighted base); the lab's single mixer
+      // simply skips the blend while the hold is active
+      if (fuser.isJumpHold) {
+        for (const act of Object.values(LOCO_ACTIONS)) act.setEffectiveWeight(0)
+      } else if (!mechSt.airClip && mechSt.landT == null && mechSt.phase === 'move') {
+        for (const [key, act] of Object.entries(LOCO_ACTIONS)) if (!act.isRunning()) act.setEffectiveWeight(0)
       }
-      if (inp.mag > 0) {
-        mechSt.root.x += inp.dir.x * v * dt
-        mechSt.root.z += inp.dir.z * v * dt
-        mechSt.rigYaw = Math.atan2(inp.dir.x, inp.dir.z)
-      }
-      locomotionBlend(norm, dt)
-      mechSt.vy = 0
-      // the web attaches ONLY while the player holds the button (fv-60's fix:
-      // nothing auto-plays in the sandbox)
+      // the web attaches ONLY while the player holds the web button
       if (webHeld && now >= mechSt.cooldownUntil) {
         mechSt.search += K.searchInc
         if (mechSt.search >= 1) { mechSt.search = 0; doAttach() }
       }
+      void before; void wasLaunched
       break
     }
     case 'swing': {
@@ -405,7 +467,8 @@ function mechFrame(dt) {
       // Swinging state → speed = clamp01(GetFloat("Swing")) × 7 + 3 — the
       // swing's speed range [3, 10] matches the traversal cap exactly. The
       // hand-chase speed stays the mechanic's internal measure.
-      const charSpeed = Math.max(0, Math.min(1, mech.swingFloat)) * 7 + 3
+      animParams.Swing = Math.max(0, Math.min(1, mech.swingFloat))
+      const charSpeed = animParams.Swing * 7 + 3
       const hand = gripHandWorld(mech.grip)
       mech.speed = mech.prevHand.distanceTo(hand) / Math.max(dt, 1e-4)
       mechSt.peakSpeed = Math.max(mechSt.peakSpeed, mech.speed)
@@ -422,112 +485,104 @@ function mechFrame(dt) {
       const reul = new T.Euler().setFromQuaternion(mechSt.rigQ, 'YXZ')
       mechSt.rigYaw = reul.y + (mechSt.yawFix || 0)
       if (mechSt.root.y < 0.45) { mechSt.root.y = 0.45; if (mechSt.vy < 0) mechSt.vy = 0 }
-      const skill01 = Math.max(0, Math.min(1, traversalSpeed / 3))
+      const skill01 = Math.max(0, Math.min(1, fuser.TraversalSpeed / 3))
       const thresh = K.skillBase + K.skillK * skill01
       if (!mech.fullEnd && mech.rev >= thresh) { mech.fullEnd = 1; mech.graceEnd = now + K.graceCooldown }
       if (mech.fullEnd && now >= mech.graceEnd) endSwing(true)
       else if (releaseRequested || !webHeld) { releaseRequested = false; endSwing(false) }
       break
     }
-    case 'end':
-    case 'falling': {
-      // the jump-hold (the decompile's JumpHoldStart 0.2 / JumpHoldTime 2.0):
-      // while the jump key stays held in the early flight, the gravity is
-      // reduced — the hold extends the arc. Released → the full −15.
-      const holdWindow = mechSt.jumpHeld && mechSt.airTime > GAME.JumpHoldStart && mechSt.airTime < GAME.JumpHoldTime
-      const gEff = holdWindow ? K.fallG * 0.35 : K.fallG
-      if (mechSt.airTime >= GAME.JumpHoldTime) mechSt.jumpHeld = false
-      mechSt.vel.y += gEff * swing.evalCurve(swing.STAGED.fallCurve, traversalNorm) * dt
-      mechSt.root.addScaledVector(mechSt.vel, dt)
-      mechSt.airTime += dt
-      // the Layer 1 clip flow (the tables): Jump_Front → Air @0.76 ·
-      // Jump_High → Air @0.90 · Air → Fall (Fall==true) · Fall → Fall_Loop
-      // @0.76 · Fall_Loop → Air (Fall==false)
-      const cur = mechSt.airClip
-      if (cur) {
-        const clip = byName.get(cur)
-        const nt = clip ? (mechSt.airClipTime / clip.duration) : 1
-        const vyFalling = mechSt.vel.y < -0.6
-        if (cur === 'Jump_Front' && nt >= 0.76) setAirClip('Air')
-        else if (cur === 'Jump_High' && nt >= 0.90) setAirClip('Air')
-        else if (cur === 'Air' && vyFalling) setAirClip('Fall')
-        else if (cur === 'Fall' && nt >= 0.76) setAirClip('Fall_Loop')
-        else if (cur === 'Fall_Loop' && !vyFalling) setAirClip('Air')
-        mechSt.airClipTime += dt
-      }
-      if (mechSt.root.y <= 0.9) { mechSt.root.y = 0.9; land(); break }
-      // the air steering: the decompile's air control nudges the velocity toward the input
-      if (inp.mag > 0) {
-        mechSt.vel.x += (inp.dir.x * 14 - mechSt.vel.x) * Math.min(1, dt * 2.2)
-        mechSt.vel.z += (inp.dir.z * 14 - mechSt.vel.z) * Math.min(1, dt * 2.2)
-      }
-      // the web attaches ONLY while the player holds the button
-      if (webHeld && now >= mechSt.cooldownUntil) {
-        mechSt.search += K.searchInc
-        if (mechSt.search >= 1) { mechSt.search = 0; doAttach() }
+    case 'end': {
+      // SwingEnd (State 0x80): UpdateMovement returns early in the game, so the
+      // end clip plays while UpdateOverall carries the release impulse (the
+      // force vector dumps at 1.5/s falling / 0.75/s otherwise). The game's
+      // swing code integrates the vertical velocity through this state; the
+      // lab integrates _gravity with the same -15 × falloff the movement uses.
+      fuser.State = STATE.SwingEnd
+      fuser.isGrounded = mechSt.root.y <= GROUND_Y + 1e-3
+      mv.updateForce(dt)
+      if (!fuser.isGrounded) mv._gravity += dt * -15.0 * mv.fallOff(fuser.TraversalSpeedNormalized)
+      mechSt.root.y += mv._gravity * dt
+      if (mechSt.root.y <= GROUND_Y) { mechSt.root.y = GROUND_Y; landFromAir(); break }
+      if (mv._gravity < -0.6) fuser.isFalling = true
+      mv.updateTraversalSpeed(dt)
+      endPlayTime += dt
+      const exit = mechSt.endName && /^(SwingFail|SwingCut)/.test(mechSt.endName) ? 0.85 : 1.0
+      if (endPlayTime >= mechSt.clipDur * exit || mv._gravity < -12) {
+        // the end state is over: the air/ground integrator takes over with the
+        // impulse it already holds
+        mechSt.phase = 'move'
+        fuser.State = fuser.isGrounded ? STATE.Normal : STATE.Air
+        fuser.isSwingEnd = true
+        mechSt.rigQ = null
+        mechSt.airClip = mv._gravity < -0.6 ? 'Fall' : 'Air'; mechSt.airClipTime = 0
+        if (resolveClip(mechSt.airClip)) playClip(resolveClip(mechSt.airClip), { loop: mechSt.airClip === 'Air', fade: 0.15 })
       }
       break
     }
   }
 }
-function land() {
-  mechSt.phase = 'ground'
-  mechSt.falling = false
-  mechSt.vel.set(0, 0, 0); mechSt.vy = 0
+// the landing from the air states (swing end / fall): the decompile's landing
+// block runs inside UpdateMovement on the next grounded frame; the lab hands
+// it the flags it needs
+function landFromAir() {
+  if (!mv.landTrigger) mv.landTrigger = true
+  mechSt.phase = 'move'
+  fuser.State = STATE.Normal
   mechSt.rigQ = null
-  // the Layer 0 Land recovery: Land plays once, exits into the blend @0.59
-  // (the hard landings get Roll_Land — the decompile's Roll_Land/_Back/_Turn
-  // chain is the future leg; Land covers the normal landing)
-  if (hasClip('Land')) { playClip('Land', { loop: false, fade: 0.1 }); mechSt.landT = 0 }
   mechSt.airClip = null
+  fuser.isFalling = false
 }
 // the air clip flow helper (the Layer 1 tables)
 function setAirClip(name) {
   mechSt.airClip = name
   mechSt.airClipTime = 0
-  if (hasClip(name)) playClip(name, { loop: name === 'Air' || name === 'Fall_Loop', fade: 0.15 })
+  const r = resolveClip(name); if (r) playClip(r, { loop: name === 'Air' || name === 'Fall_Loop', fade: 0.15 })
 }
 // the Locomotion blend: the Speed-driven mix of Idle/Walk/Run/Sprint. The
 // blend bands are recreation (the tree internals are not in the exported
 // tables) — tuned against the reference video; the traversal speed is the
 // decompile's Speed parameter.
 const LOCO_ACTIONS = {}
+// The Locomotion blend (Layer 0's Speed-driven tree). The game feeds the
+// Animator "Speed" parameter (0..2: the stick magnitude, doubled while Run is
+// held) into a blend tree whose thresholds are not in the exported tables.
+// RECREATION, speed-matched instead of guessed: the clips are mixed so the
+// feet travel at the body's real ground speed (JogSpeed 2.0 → mostly Walk,
+// SprintSpeed 9.0 → Sprint). The band centres are the clips' measured natural
+// gait speeds (fv-61: Walk 1.6, CombatRun 4.5, Sprint 8.0 m/s).
 const LOCO_BANDS = [
   { clip: 'Idle', at: 0.0 },
-  { clip: 'Walk', at: 0.18 },
-  { clip: 'Run', at: 0.5 },
-  { clip: 'Sprint', at: 0.82 },
+  { clip: 'Walk', at: 1.6 },
+  { clip: 'CombatRun', at: 4.5 },
+  { clip: 'Sprint', at: 8.0 },
 ]
-let locoLast = null
-function locomotionBlend(norm, dt) {
-  const clipsAt = LOCO_BANDS.map((b) => ({ name: b.clip, clip: byName.get(b.clip) })).filter((b) => b.clip)
-  // the weights: the piecewise-linear over the normalized speed
-  // the two nearest band clips blend by the fractional position between the
-  // band centers
-  const centers = LOCO_BANDS.map((b) => b.at)
+function locomotionBlend(mv, dt) {
+  const speed = (fuser.isGrounded ? (isRun() ? mv.SprintSpeed : mv.JogSpeed) : mv.SprintSpeed) * clamp01(animParams.Speed)
+  const bands = LOCO_BANDS.filter((b) => hasClip(b.clip))
   let seg = 0
-  for (let i = 0; i < centers.length - 1; i++) if (norm >= centers[i]) seg = i
-  const c0 = centers[seg], c1 = centers[Math.min(centers.length - 1, seg + 1)]
-  let lo = clipsAt[seg], hi = clipsAt[Math.min(clipsAt.length - 1, seg + 1)], t = 0
-  if (c1 > c0) t = Math.max(0, Math.min(1, (norm - c0) / (c1 - c0)))
-  // the actions: created once, all playing, the weights per frame
-  for (const b of clipsAt) {
-    const key = 'loco|' + b.name
+  for (let i = 0; i < bands.length - 1; i++) if (speed >= bands[i].at) seg = i
+  const c0 = bands[seg].at, c1 = bands[Math.min(bands.length - 1, seg + 1)].at
+  const t = c1 > c0 ? Math.max(0, Math.min(1, (speed - c0) / (c1 - c0))) : 0
+  for (const b of bands) {
+    const key = 'loco|' + b.clip
     if (!LOCO_ACTIONS[key]) {
-      const act = mixer.clipAction(poseOnlyClip(b.clip))
+      const act = mixer.clipAction(poseOnlyClip(byName.get(b.clip)))
       act.setLoop(T.LoopRepeat, Infinity)
       act.play()
       act.setEffectiveWeight(0)
       LOCO_ACTIONS[key] = act
     }
   }
-  const wLo = 1 - t, wHi = t
   for (const [key, act] of Object.entries(LOCO_ACTIONS)) {
     const name = key.split('|')[1]
-    act.setEffectiveWeight(name === lo.name ? wLo : name === hi.name ? wHi : 0)
+    const w = name === bands[seg].clip ? 1 - t : name === bands[Math.min(bands.length - 1, seg + 1)].clip ? t : 0
+    act.setEffectiveWeight(w)
+    if (w > 0) { currentAct = act; currentName = name }
   }
-  currentAct = LOCO_ACTIONS['loco|' + hi.name]
-  currentName = hi.name
+  // the clip rate follows the ground speed so the feet do not skate
+  const gait = bands[seg].at + (c1 - c0) * t
+  for (const [key, act] of Object.entries(LOCO_ACTIONS)) act.timeScale = gait > 0.05 ? Math.max(0.6, Math.min(1.6, speed / gait)) : 1
 }
 
 // ---------- the web visuals + the camera + the HUD ----------
@@ -547,11 +602,11 @@ function drawWeb() {
 
 const skEl = document.getElementById('skate')
 const HUD = () => hudEl.innerHTML =
-  `phase <b>${mechSt.phase}</b> · clip <b>${mechSt.styleName ?? (mechSt.phase === 'ground' ? groundGait : '—')}</b> · ` +
-  `speed <b>${(Math.max(0, Math.min(1, mech.swingFloat)) * 7 + 3).toFixed(1)}</b> m/s · swingFloat <b>${mech.swingFloat.toFixed(2)}</b> · rev <b>${mech.rev.toFixed(2)}</b><br>` +
-  `position <b>${mechSt.root.x.toFixed(0)}, ${mechSt.root.y.toFixed(1)}, ${mechSt.root.z.toFixed(0)}</b> · ` +
-  `peak <b>${mechSt.peakSpeed.toFixed(1)}</b> m/s · traversal <b>${traversalSpeed.toFixed(1)}</b>` +
-  ` · <span class="note">WASD steer/run · Space attach/release</span>`
+  `phase <b>${mechSt.phase}</b>${mechSt.phase === 'swing' ? ` · clip <b>${mechSt.styleName ?? '—'}</b> · swingFloat <b>${mech.swingFloat.toFixed(2)}</b>` : ` · <b>${fuser.isGrounded ? 'grounded' : 'air'}</b> · Speed param <b>${animParams.Speed.toFixed(2)}</b> · clip <b>${mechSt.landName ?? mechSt.airClip ?? currentName ?? '—'}</b>`} · ` +
+  `vy <b>${mv._gravity.toFixed(1)}</b> m/s · traversal <b>${fuser.TraversalSpeed.toFixed(1)}</b>` +
+  ` · position <b>${mechSt.root.x.toFixed(0)}, ${mechSt.root.y.toFixed(1)}, ${mechSt.root.z.toFixed(0)}</b>` +
+  `<br><span class="note">WASD move · Shift run · Space jump (hold to charge, release to launch) · E / right-click web (hold)</span>` +
+  (fuser.isJumpHold ? ` · <b>charging ${(Math.max(0, Math.min(1, (mv._jumpCooldown - mv.JumpHoldStart) / mv.JumpHoldTime)) * 100).toFixed(0)}%</b>` : '')
 
 let groundLastPos = new T.Vector3()
 renderer.setAnimationLoop(() => {
@@ -565,20 +620,25 @@ renderer.setAnimationLoop(() => {
   const feetWorld = footProbes.map((b) => b.getWorldPosition(new T.Vector3()))
   if (feetWorld.length) {
     const low = feetWorld.reduce((a, b) => a.y < b.y ? a : b)
-    if (mechSt.phase === 'ground' && lastFootWorld && dt > 0) skate = Math.min(30, low.distanceTo(lastFootWorld) / Math.max(dt, 1e-3))
+    if (mechSt.phase === 'move' && fuser.isGrounded && lastFootWorld && dt > 0) skate = Math.min(30, low.distanceTo(lastFootWorld) / Math.max(dt, 1e-3))
     lastFootWorld = low.clone()
   }
   const camYaw = mechSt.rigYaw
-  const height = mechSt.phase === 'ground' ? 2.2 : 3.2
+  const height = mechSt.phase === 'move' && fuser.isGrounded ? 2.2 : 3.2
   camPos.set(mechSt.root.x - Math.sin(camYaw) * 5.5, mechSt.root.y + height, mechSt.root.z - Math.cos(camYaw) * 5.5)
   camera.position.lerp(camPos, 1 - Math.exp(-dt * 4))
+  if (mechSt.impactShake > 0) {
+    mechSt.impactShake -= dt
+    const a = Math.max(0, mechSt.impactShake) * 0.25
+    camera.position.x += (Math.random() - 0.5) * a; camera.position.y += (Math.random() - 0.5) * a
+  }
   camLook.set(mechSt.root.x, mechSt.root.y + 1.1, mechSt.root.z)
   camera.lookAt(camLook)
   drawWeb()
   renderer.render(scene, camera)
   HUD()
   skEl.firstElementChild.style.width = Math.min(100, skate / 3 * 100) + '%'
-  skEl.classList.toggle('bad', mechSt.phase === 'ground' && skate > traversalSpeed * 0.35)
+  skEl.classList.toggle('bad', mechSt.phase === 'move' && fuser.isGrounded && skate > (isRun() ? mv.SprintSpeed : mv.JogSpeed) * 0.35)
   skEl.title = `stance-foot world speed: ${skate.toFixed(2)} m/s (the ground gait calibration)`
   void groundLastPos
 })

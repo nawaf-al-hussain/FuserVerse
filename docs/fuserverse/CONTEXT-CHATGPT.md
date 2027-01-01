@@ -339,3 +339,63 @@ variant the extraction shipped (the game swaps whole meshes per suit; the
 classic red/blue is a suit-swap asset in the roster's own suit system). The
 lab's animation parity with the proven viewer is the new baseline: any
 future divergence is a lab bug, not an asset question.
+
+## 14. The movement model lands (2027-01-01, fv-67)
+
+The blocker was never the reverse engineering — it was that the decompile of
+`FuserMovement` had never been exported. The RE repo's first batch (772
+methods) covered FuserController/FuserSwing/FuserGlide/FuserWallCrawl but not
+the class that holds the ground/air movement. Full Ghidra auto-analysis of the
+46 MB `libil2cpp.so` does not complete on a small machine (it timed out on the
+owner's machine after an hour and stalls outright in a 2-CPU sandbox), so the
+second batch was produced without it: `-noanalysis` import (~10 s), import the
+135,941-method symbol map as labels, create functions only at the targets and
+their direct callees, decompile, then annotate float literals / metadata slots
+/ field names from the Il2CppDumper tables. 230 methods across 34 classes
+landed on SpideyReverseEng `main` (68d34a15) with the pipeline scripts
+(`CreateCalleeFunctions.java`, `annotate_decomp.py`, `ghidra_inputs.py`) and
+the README's Route A. A follow-up batch added InputManager, GroundCheck,
+FuserSkills and CamControl resets.
+
+Facts every future session must know (the readable reconstruction is
+`docs/spiderfuser-decompile/FuserMovement.md`):
+
+- **Ground speed is not the traversal speed.** The body moves along its
+  facing: `forward × speed × clamp01(Animator "Speed")` with speed =
+  JogSpeed 2.0 (grounded, no Run), SprintSpeed 9.0 (Run held, or airborne),
+  SwimSpeed 7.0 (water). The Speed parameter walks toward `run ? 2·mag : mag`
+  at 4/s. The earlier lab (fv-64/65) moved the body at the traversal speed
+  (1…10) — that is why it never felt like the game.
+- The facing turns toward the input at 300°/s grounded, 200°/s airborne,
+  100°/s in water.
+- `_gravity` is the vertical velocity. Airborne: `+= −15 ×
+  GravitySpeedFallOff(traversal) × dt`; the curve is the serialized Hermite
+  1.0 → 1.65 over the traversal normalization.
+- The jump is **charge-on-hold, launch-on-release** (`Jump_State` 1/2/3):
+  `_gravity = 10.5 + hold × 14.5` (JumpHeight 7 × 1.5 … 25). A tap is 10.5 m/s,
+  a full 2 s hold is 25 m/s. The hold pose (`Jump_Hold`) fades in after 0.2 s.
+- Impulses live in `force`, moved and dumped exponentially: 15/s grounded,
+  1.5/s falling, 0.75/s otherwise. The swing release writes `force` and
+  `_gravity` (FuserSwing::FinalForce / UpdateSwing).
+- Landing clip: Speed < 0.3 → `Land`, else `LandAdd`; `rollLand`/`forceRoll` →
+  `Roll_Land`; `FallBack` < 0.4 → `Roll_Land_Back`; and `Land_Impact` (air
+  layer off, camera shake, ground impact) unless a pending roll landing has
+  counted 0.55 s of passive fall.
+- `UpdateTraversalSpeed` corrected: falling +0.5/s, grounded −10/s, ground
+  decay −0.1/s (−1.0/s right after a swing end), swing-end −0.75/s. It feeds
+  only the gravity falloff and the swing's speed curve now.
+- Input: `Run` is a held button; `Zip` is a **double-tap of Jump within 0.5 s**.
+- This library build lacks `Jump_Front`, `Jump_Hold`, `Land_Impact`,
+  `Roll_Land`, `Fall_Loop` and `Run`; the lab maps each to the same-role clip
+  it has (`CLIP_FALLBACK` in lab/lab.js). The locomotion blend-tree
+  thresholds are not in the exported tables — the lab blends by matching
+  measured gait speeds to the real ground speed (labeled recreation).
+
+The lab's controls are the game's semantics on a keyboard: WASD move, Shift
+run, Space jump (hold = charge), E / right-click web. The lab page's reference
+embed now points at actual Spider Fuser gameplay (it had been the Marvel
+Spider-Man Unlimited trailer — the wrong game).
+
+Still open from the decompile: Point Launch from a roll (needs the roll
+state), the wall-crash landing, water, the hero-landing effects, the interior
+pads, and the zip-to-point (FuserZipToPoint is now decompiled, 24 methods).

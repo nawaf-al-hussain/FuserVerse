@@ -28,21 +28,16 @@
 <body>
 <div id="stage"></div>
 <div id="side">
-  <h1>Spider Fuser mechanics lab <span style="color:var(--dim)">(fv-60)</span></h1>
-  <div class="sub">The game's own rig, clips and root motion — movement <b>driven by the animation</b> (the fv-16 formula's baked FuserRig path), no procedural motor underneath. Desktop keyboard first; touch later. <span class="k">W/S</span> or <span class="k">↑/↓</span> ramp the target speed through the measured locomotion ladder. <span class="k">Space</span> attaches (releases mid-swing). The decompile-faithful FuserSwing mechanic (lab/swing-core.js — the statement-for-statement port) drives the body: swing → release → ballistic fall → re-attach. The street run uses the calibrated gait speeds. The clips play in-place — the world speed is the calibrated value per gait. The reference video plays beside the lab — tune until they match.</div>
+  <h1>Spider Fuser mechanics lab <span style="color:var(--dim)">(fv-67)</span></h1>
+  <div class="sub">The game's own rig and clips, moved by <b>the game's own movement code</b> — FuserMovement decompiled from Spider Fuser 2.05 and ported statement for statement (<code>lab/movement-core.js</code>): the body moves along its facing at JogSpeed 2.0 / SprintSpeed 9.0 × the Animator Speed parameter, turns at 300°/s (200 in the air), falls under −15 × the serialized GravitySpeedFallOff curve, charges a jump on the ground and launches it on release (10.5…25 m/s), and lands on the decompile's own clip. The swing is the decompile-faithful FuserSwing mechanic. Desktop keyboard; touch later. <span class="k">WASD</span> move · <span class="k">Shift</span> run (hold) · <span class="k">Space</span> jump — hold to charge, release to launch · <span class="k">E</span> or <span class="k">right-click</span> web (hold to swing, release to let go).
   <div id="hud"></div>
   <div class="meter" id="skate" title="world speed of the planted (lowest) foot while its cycle is in stance — near zero when the feel is right"><i style="width:0%"></i></div>
   <div class="note">skate meter: stance-foot world speed (0 = planted). This is the measurable 'does it feel right' for locomotion: with the authored root motion driving, the planted foot does not slide.</div>
   <table id="ladder"><tr><th>clip</th><th class="num">dur</th><th class="num">stride/cycle</th><th class="num">speed m/s</th><th>class</th></tr></table>
   <div class="note" id="status">loading the canonical rig…</div>
   <h1 style="margin-top:14px">Reference — the real game</h1>
-  <iframe id="video" src="https://www.youtube.com/embed/k30MbQYLoik?start=30&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-  <div class="sub">Gameloft's trailer (<a href="https://www.youtube.com/watch?v=k30MbQYLoik" target="_blank">watch full</a>) ·
-    <a href="#" data-v="k30MbQYLoik?start=30&rel=0">trailer</a> ·
-    <a href="#" data-v="_3zIj860D-o">longplay</a> ·
-    <a href="#" data-v="byzU5stcJgY">walkthrough</a> ·
-    <a href="#" data-v="jyWC_hO_YUs">livestream</a>
-  </div>
+  <iframe id="video" src="https://www.youtube.com/embed/0T4IHjkvrOI?rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  <div class="sub">Spider Fuser gameplay by R-USER Games (<a href="https://www.youtube.com/watch?v=0T4IHjkvrOI" target="_blank">watch full</a>) — the reference this lab is tuned against (not Spider-Man Unlimited; that game only lends its character models).</div>
   <div class="note">Side-by-side workflow: pick the video segment that matches the lab's state (run, jump, swing), then compare cadence, stride, body lean, camera feel. Any mismatch is a lab bug or a missing mechanic — both get recorded in docs/fuserverse/LAB-LOG.md.</div>
 </div>
 <script type="importmap">
