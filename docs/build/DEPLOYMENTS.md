@@ -3173,3 +3173,12 @@ sandbox; the committed `assets/` natives were used as-is (`npm run pack` +
 - Deployed through the gate (`npm run pack` → `vite build --mode edge` → `deploy_stale_check` passed against the fv-69 record → `wrangler@4.173.1 deploy`).
 - Commit `001213b` (plus the record commit) on `main` and `task/mechanics-lab`; the RE repo's `main` at `d2abd170` (195 new annotated exports: CamControl, SpeedLines, ValuePulseModifier, WaterParticle, WaterManager, RandomAudioClip, FuserZipMove, <ZipSpin>d__26, FuserController.Velocity; the camera export with additionalValues; the camera / speed-line / water / zip-move reads).
 - New served paths: `/lab-assets/audio/<name>.mp3` (the game's water clips) and `/lab-assets/zipmove.json`.
+
+## fv-71 deploy — the remaining camera branches, the camera collision, the FOV pulse and the game's particle systems — 2027-01-02
+
+- Worker version `a6f6d0d9-260f-46d0-83a0-3ca907c0c6d6`; bundles `main-C5AQi9U1.js` (829,723 B, sha256 `fe53d75ac1dadc747548b3e285fe8f99adb240af9ce7d21ffbc03ee9c0ed06b6`) and `lab-Bv-QfEkg.js` (81,515 B, sha256 `f167e184deb515d630ef2c6347681c19c7be235057b9b777d8ed3abac010b7e9`), both read from the live bytes after the deploy.
+- Deployed through the gate (`npm run pack` → `vite build --mode edge` → `deploy_stale_check` against the fv-70 record → `wrangler@4.173.1 deploy`). The sandbox executor restarted as the deploy finished; the live worker version, both bundle hashes and the five `/lab-assets/particles/*` files (200, image/png or application/json) were then read back from the live site before recording.
+- Commit `89df14d` (plus the record commit) on `main` and `task/mechanics-lab`; the RE repo's `main` at `5b3d430a` (9 new annotated exports: AdvCamCollision, ValuePulseModifier.PulseEvent, Helper, Utilities; the particle systems, textures and shaders under `assets/particles/`).
+- New served paths: `/lab-assets/particles.json` and `/lab-assets/particles/<name>.png` (the game's particle textures and the SpeedLines vignette sprite).
+- Verified this session: `npm run test:activity` 1460/1460; `scripts/fv70-audit.mjs` (idle → walk → sprint → jump → land → fall → swing → swing end, no errors); `scripts/fv71-camera-branches.mjs` (the four branches, the FOV pulse shape, the collision pull to 0.10 m in front of a facade); frames in `out/fv71/` inspected.
+

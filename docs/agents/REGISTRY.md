@@ -78,12 +78,12 @@ truthful hard stop.
  "mainline": "main",
  "sessions": [],
  "lastDeploy": {
-  "bundle": "main-BSJuJfwY.js",
-  "sha256": "cc912499a66a24e8fc0d77ed2797b9a04afd5108e66b424ab4d8b5e0ad433d1e",
-  "worker": "7a917246-6e8f-4cd8-9305-8e3f235ba6b9",
-  "when": "2027-01-02T12:10:00Z",
+  "bundle": "main-C5AQi9U1.js",
+  "sha256": "fe53d75ac1dadc747548b3e285fe8f99adb240af9ce7d21ffbc03ee9c0ed06b6",
+  "worker": "a6f6d0d9-260f-46d0-83a0-3ca907c0c6d6",
+  "when": "2027-01-02T07:32:00Z",
   "url": "https://fuserverse.ghostcity-mp.workers.dev",
-  "note": "fv-70 deploy (CamControl::LateUpdate; the zip spin; water effects; speed lines; the animation audit) — lab bundle lab-ab6SbVjK.js sha256 13a19b97831545231208e19f5f0faa60ce34248582438c012db4362fe9409427"
+  "note": "fv-71 deploy (the remaining camera branches; the camera collision; the FOV pulse; the game's particle systems, textures and shaders) — lab bundle lab-Bv-QfEkg.js sha256 f167e184deb515d630ef2c6347681c19c7be235057b9b777d8ed3abac010b7e9"
  },
  "foundationReferenceBaseline": {
   "bundle": "index-BJr9uxeO.js",
@@ -131,3 +131,4 @@ truthful hard stop.
 | 2027-01-02 | lab (Z.ai) | fv-70 check-in on `task/mechanics-lab` (worktree `<workspace>/FuserVerse`, scope: `lab/`, `lab-assets/`, `worker/files.js` (one serving rule), `vite.config.js` (lab-asset copy), `scripts/fv70-*`, `docs/fuserverse/`): CamControl::LateUpdate ported on the new decompile, FuserZipMove paths + <ZipSpin>d__26, WaterParticle + the game's water clips, SpeedLines, the animation audit fixes. RE repo `main` at `d2abd170` (195 new annotated exports, camera/zip-move/speed-line/water reads). |
 | 2027-01-02 | lab (Z.ai) | fv-70 close-out: **LIVE** — worker `7a917246-6e8f-4cd8-9305-8e3f235ba6b9`, `main-BSJuJfwY.js` (sha256 cc912499…) and the lab bundle `lab-ab6SbVjK.js` (sha256 13a19b97…), both read from the live bytes; commit `001213b` + the record commit on `main` and `task/mechanics-lab`; RE repo `main` at `d2abd170`. `npm run test:activity` 1460/1460 this session; probes `scripts/fv70-camera-fx.mjs` and `scripts/fv70-audit.mjs` run with frames inspected. Scope released; `sessions[]` empty. |
 | 2027-01-02 | lab (Z.ai) | fv-71 check-in on `task/mechanics-lab` (worktree `<workspace>/FuserVerse`, scope: `lab/`, `lab-assets/`, `worker/files.js` (one serving rule), `vite.config.js` (lab-asset copy), `scripts/fv71-*`, `docs/fuserverse/`): the WallCrawling / Combat / Gliding / Interaction camera branches, AdvCamCollision::CameraCollision, PulseEvent::Update (the FOV pulse), the game's state enum, the particle prefabs + textures + shaders in the lab. RE repo `main` at `5b3d430a` (9 new annotated exports, particle systems + shaders exported). |
+| 2027-01-02 | lab (Z.ai) | fv-71 close-out: **LIVE** — worker `a6f6d0d9-260f-46d0-83a0-3ca907c0c6d6`, `main-C5AQi9U1.js` (sha256 fe53d75a…) and the lab bundle `lab-Bv-QfEkg.js` (sha256 f167e184…), both read from the live bytes; the five `lab-assets/particles/*` files answered 200 live; commit `89df14d` + the record commit on `main` and `task/mechanics-lab`; RE repo `main` at `5b3d430a`. `npm run test:activity` 1460/1460 this session; probes `scripts/fv71-camera-branches.mjs`, `scripts/fv71-frames.mjs` and `scripts/fv70-audit.mjs` run with frames inspected. Scope released; `sessions[]` empty. |
