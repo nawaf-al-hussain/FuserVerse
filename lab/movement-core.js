@@ -331,6 +331,12 @@ export function createFuserMovement({ fuser, anim, body, ground, skills }) {
       if (F.isWallCrash) m._gravity = 0
     } else if (g <= 0) {
       m._gravity = ground.height * -4.0
+      // Fuser::CheckCrashFall — landing out of a wall-crash fall: the air layer
+      // is released and the landing becomes a roll (landTrigger and rollLand)
+      if (anim.checkCrashFall && anim.checkCrashFall()) {
+        anim.crossFade('Null_Air', 0.1)
+        m.landTrigger = true; m.rollLand = true
+      }
       if (F.isJumping || m.landTrigger) {
         m.landTrigger = false
         F.isJumping = false

@@ -288,6 +288,23 @@ export function createAnimator({ mixer, clipOf, poseOnly, controller }) {
       const c = clipOf(name); if (!c) return null
       return { duration: c.duration, tracks: c.tracks.map((t) => { const v = t.values; return [t.name, t.times.length, t.name.endsWith('.position') ? [Array.from(v.slice(0, 3)).map((x) => +x.toFixed(3)), Array.from(v.slice(-3)).map((x) => +x.toFixed(3))] : undefined] }) }
     },
+    // FuserController.isNamePlayingAbs(name, layer): the current or the incoming state has that NAME
+    isStatePlaying(name, layer = -1) {
+      for (const L of layers) {
+        if (layer >= 0 && L.index !== layer) continue
+        for (const i of L.live) if (i.weight > 0.5 && i.state.name === name) return true
+      }
+      return false
+    },
+    // Fuser::CheckCrashFall: the air layer's current state is WallCrashFalling and
+    // the incoming state is not yet Null_Air (Unity's GetNextAnimatorStateInfo
+    // returns the current state itself outside a transition)
+    checkCrashFall() {
+      const L = layers[1], live = L ? L.live : []
+      const cur = live.length ? live[live.length - 1].state.name : null
+      if (cur !== 'WallCrashFalling') return false
+      return live.length < 2 || live[live.length - 1].state.name !== 'Null_Air'
+    },
     // the clips contributing this frame: [name, weight, time]
     activeClips() { return [...active.entries()].map(([a, e]) => [a.getClip().name, +e.w.toFixed(2), +e.t.toFixed(2)]) },
     debug() {

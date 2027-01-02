@@ -1,0 +1,1126 @@
+{
+ "swing": {
+  "tetherLength": 5.0,
+  "maxSwingAngle": 75.0,
+  "swingSpeed": 1.0,
+  "swingTime": 0.0,
+  "swingAssist": 0.75,
+  "swingGroundSafe": 3.5,
+  "airZipForce": 65.0,
+  "airZipHeight": 2.0,
+  "airZipJumpForce": 6.0
+ },
+ "swingPathCurve": [
+  {
+   "time": 0.0,
+   "value": 0.0,
+   "inSlope": 3.8531596660614014,
+   "outSlope": 3.8531596660614014
+  },
+  {
+   "time": 0.5007900595664978,
+   "value": 1.0032827854156494,
+   "inSlope": 0.03373882174491882,
+   "outSlope": 0.03373882174491882
+  },
+  {
+   "time": 1.0014541149139404,
+   "value": -0.016508210450410843,
+   "inSlope": -4.296895503997803,
+   "outSlope": -4.296895503997803
+  }
+ ],
+ "swingAnimationCurve": [
+  {
+   "time": 0.0,
+   "value": 0.0,
+   "inSlope": 1.1195690631866455,
+   "outSlope": 1.1195690631866455
+  },
+  {
+   "time": 0.8714871406555176,
+   "value": 0.9756900072097778,
+   "inSlope": 0.6543664932250977,
+   "outSlope": 0.6543664932250977
+  },
+  {
+   "time": 1.0,
+   "value": 1.0,
+   "inSlope": 0.18916389346122742,
+   "outSlope": 0.18916389346122742
+  }
+ ],
+ "swingSpeedCurve": [
+  {
+   "time": 0.0,
+   "value": 0.75,
+   "inSlope": 1.9108903408050537,
+   "outSlope": 1.9108903408050537
+  },
+  {
+   "time": 1.0,
+   "value": 1.0,
+   "inSlope": 1.3994942903518677,
+   "outSlope": 1.3994942903518677
+  }
+ ],
+ "grappleSearch": {
+  "webSearchCount": 10,
+  "webAttachMask": {
+   "m_Bits": 2065
+  },
+  "minSearchLength": 10.0,
+  "maxSearchLength": 75.0,
+  "maxZipSearchLength": 120.0,
+  "_debug": 0
+ },
+ "groundCheck": {
+  "offset": 0.4000000059604645,
+  "radius": 0.30000001192092896,
+  "distance": 100.0,
+  "height": 0.0
+ },
+ "groundCheckHeight": 0.5,
+ "styles": [
+  {
+   "name": "Swing1",
+   "swingAnimation": "Swing1",
+   "fallBack": false,
+   "startTransition": 2,
+   "playHandStart": true,
+   "swapHand": false,
+   "swapTime": [
+    0.4000000059604645,
+    1.0
+   ],
+   "handIK": [
+    {
+     "time": 0.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    },
+    {
+     "time": 1.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    }
+   ],
+   "swingEnds": [
+    {
+     "name": "SwingEnd1",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd3",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd4",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd5",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd7",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd8",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd9",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd10",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    }
+   ]
+  },
+  {
+   "name": "Swing2",
+   "swingAnimation": "Swing2",
+   "fallBack": false,
+   "startTransition": 2,
+   "playHandStart": true,
+   "swapHand": false,
+   "swapTime": [
+    0.4000000059604645,
+    1.0
+   ],
+   "handIK": [
+    {
+     "time": 0.5,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    },
+    {
+     "time": 1.0,
+     "value": 0.0,
+     "inSlope": -13.024481773376465,
+     "outSlope": -13.024481773376465
+    }
+   ],
+   "swingEnds": [
+    {
+     "name": "SwingEnd2",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd3",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd4",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd6",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd8",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd9",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd10",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd11",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    }
+   ]
+  },
+  {
+   "name": "Swing3",
+   "swingAnimation": "Swing3",
+   "fallBack": false,
+   "startTransition": 1,
+   "playHandStart": true,
+   "swapHand": false,
+   "swapTime": [
+    0.4000000059604645,
+    1.0
+   ],
+   "handIK": [
+    {
+     "time": 0.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    },
+    {
+     "time": 1.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    }
+   ],
+   "swingEnds": [
+    {
+     "name": "SwingEnd3",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd4",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd5",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd6",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd8",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd9",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd10",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd11",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    }
+   ]
+  },
+  {
+   "name": "Swing4",
+   "swingAnimation": "Swing4",
+   "fallBack": false,
+   "startTransition": 2,
+   "playHandStart": true,
+   "swapHand": false,
+   "swapTime": [
+    0.4000000059604645,
+    1.0
+   ],
+   "handIK": [
+    {
+     "time": 0.5,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    },
+    {
+     "time": 1.0,
+     "value": 0.0,
+     "inSlope": -13.024481773376465,
+     "outSlope": -13.024481773376465
+    }
+   ],
+   "swingEnds": [
+    {
+     "name": "SwingEnd3",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd5",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd6",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd8",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd10",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd11",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    }
+   ]
+  },
+  {
+   "name": "Swing5",
+   "swingAnimation": "Swing5",
+   "fallBack": false,
+   "startTransition": 2,
+   "playHandStart": true,
+   "swapHand": true,
+   "swapTime": [
+    0.6499999761581421,
+    1.0
+   ],
+   "handIK": [
+    {
+     "time": 0.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    },
+    {
+     "time": 1.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    }
+   ],
+   "swingEnds": [
+    {
+     "name": "SwingEnd1",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd4",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd5",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd7",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd8",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd9",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd10",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    }
+   ]
+  },
+  {
+   "name": "Swing6",
+   "swingAnimation": "Swing6",
+   "fallBack": false,
+   "startTransition": 1,
+   "playHandStart": true,
+   "swapHand": false,
+   "swapTime": [
+    0.0,
+    1.0
+   ],
+   "handIK": [
+    {
+     "time": 0.5,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    },
+    {
+     "time": 1.0,
+     "value": 0.0,
+     "inSlope": -13.024481773376465,
+     "outSlope": -13.024481773376465
+    }
+   ],
+   "swingEnds": [
+    {
+     "name": "SwingEnd5",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd6",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd7",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd8",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd9",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd10",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd11",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    }
+   ]
+  },
+  {
+   "name": "Swing7",
+   "swingAnimation": "Swing7",
+   "fallBack": false,
+   "startTransition": 1,
+   "playHandStart": true,
+   "swapHand": false,
+   "swapTime": [
+    0.0,
+    1.0
+   ],
+   "handIK": [
+    {
+     "time": 0.5,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    },
+    {
+     "time": 1.0,
+     "value": 0.0,
+     "inSlope": -13.024481773376465,
+     "outSlope": -13.024481773376465
+    }
+   ],
+   "swingEnds": [
+    {
+     "name": "SwingEnd1",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd3",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd5",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd6",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd8",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd9",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd10",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    }
+   ]
+  },
+  {
+   "name": "Swing8",
+   "swingAnimation": "Swing8",
+   "fallBack": false,
+   "startTransition": 1,
+   "playHandStart": true,
+   "swapHand": false,
+   "swapTime": [
+    0.0,
+    1.0
+   ],
+   "handIK": [
+    {
+     "time": 0.5,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    },
+    {
+     "time": 1.0,
+     "value": 0.0,
+     "inSlope": -0.015509580262005329,
+     "outSlope": -0.015509580262005329
+    }
+   ],
+   "swingEnds": [
+    {
+     "name": "SwingEnd4",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd5",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd9",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    }
+   ]
+  },
+  {
+   "name": "Swing9",
+   "swingAnimation": "Swing9",
+   "fallBack": false,
+   "startTransition": 0,
+   "playHandStart": false,
+   "swapHand": false,
+   "swapTime": [
+    0.0,
+    1.0
+   ],
+   "handIK": [
+    {
+     "time": 0.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    },
+    {
+     "time": 1.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    }
+   ],
+   "swingEnds": [
+    {
+     "name": "SwingEnd3",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd4",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd5",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd8",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd9",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd10",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    }
+   ]
+  },
+  {
+   "name": "Swing10",
+   "swingAnimation": "Swing10",
+   "fallBack": false,
+   "startTransition": 0,
+   "playHandStart": true,
+   "swapHand": false,
+   "swapTime": [
+    0.0,
+    1.0
+   ],
+   "handIK": [
+    {
+     "time": 0.5,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    },
+    {
+     "time": 1.0,
+     "value": 0.0,
+     "inSlope": -13.024481773376465,
+     "outSlope": -13.024481773376465
+    }
+   ],
+   "swingEnds": [
+    {
+     "name": "SwingEnd1",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd2",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd3",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd4",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd5",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd7",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd8",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd9",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd10",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    }
+   ]
+  },
+  {
+   "name": "Swing12",
+   "swingAnimation": "Swing12",
+   "fallBack": false,
+   "startTransition": 2,
+   "playHandStart": false,
+   "swapHand": false,
+   "swapTime": [
+    0.0,
+    1.0
+   ],
+   "handIK": [
+    {
+     "time": 0.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    },
+    {
+     "time": 1.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    }
+   ],
+   "swingEnds": [
+    {
+     "name": "SwingEnd1",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd3",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd4",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd5",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd8",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd10",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd11",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    }
+   ]
+  },
+  {
+   "name": "Swing13",
+   "swingAnimation": "Swing13",
+   "fallBack": false,
+   "startTransition": 1,
+   "playHandStart": false,
+   "swapHand": false,
+   "swapTime": [
+    0.0,
+    1.0
+   ],
+   "handIK": [
+    {
+     "time": 0.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    },
+    {
+     "time": 1.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    }
+   ],
+   "swingEnds": [
+    {
+     "name": "SwingEnd2",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd5",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd9",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd11",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    }
+   ]
+  },
+  {
+   "name": "Swing14",
+   "swingAnimation": "Swing14",
+   "fallBack": false,
+   "startTransition": 0,
+   "playHandStart": true,
+   "swapHand": true,
+   "swapTime": [
+    0.33000001311302185,
+    1.0
+   ],
+   "handIK": [
+    {
+     "time": 0.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    },
+    {
+     "time": 1.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    }
+   ],
+   "swingEnds": [
+    {
+     "name": "SwingEnd2",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd3",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd6",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd7",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd8",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd10",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd11",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    }
+   ]
+  },
+  {
+   "name": "Swing16",
+   "swingAnimation": "Swing16",
+   "fallBack": false,
+   "startTransition": 0,
+   "playHandStart": true,
+   "swapHand": true,
+   "swapTime": [
+    0.4000000059604645,
+    1.0
+   ],
+   "handIK": [
+    {
+     "time": 0.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    },
+    {
+     "time": 1.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    }
+   ],
+   "swingEnds": [
+    {
+     "name": "SwingEnd1",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd3",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd5",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd6",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd8",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd9",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd10",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    }
+   ]
+  }
+ ],
+ "backStyles": [
+  {
+   "name": "Swing11",
+   "swingAnimation": "Swing11",
+   "fallBack": true,
+   "startTransition": 1,
+   "playHandStart": true,
+   "swapHand": false,
+   "swapTime": [
+    0.0,
+    1.0
+   ],
+   "handIK": [
+    {
+     "time": 0.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    },
+    {
+     "time": 1.0,
+     "value": 0.0,
+     "inSlope": 0.0,
+     "outSlope": 0.0
+    }
+   ],
+   "swingEnds": [
+    {
+     "name": "SwingEnd2",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd3",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd4",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd5",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd6",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd8",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd9",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd10",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    },
+    {
+     "name": "SwingEnd11",
+     "animation": null,
+     "fallBack": false,
+     "woosh": 0
+    }
+   ]
+  }
+ ]
+}

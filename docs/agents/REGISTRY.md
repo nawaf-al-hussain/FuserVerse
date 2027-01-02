@@ -76,7 +76,22 @@ truthful hard stop.
 {
  "schema": "fv.registry/1",
  "mainline": "main",
- "sessions": [],
+ "sessions": [
+  {
+   "agent": "lab (Z.ai)",
+   "branch": "task/mechanics-lab",
+   "worktree": ".",
+   "scope": [
+    "lab/",
+    "lab-assets/",
+    "scripts/fv69-*.mjs",
+    "docs/fuserverse/TASKS.md",
+    "docs/fuserverse/CONTEXT-CHATGPT.md"
+   ],
+   "since": "2027-01-02T01:05:00Z",
+   "task": "fv-69: FuserSwing on the game's serialized data, wall-crash landings, the air zip; then zip-to-point and water"
+  }
+ ],
  "lastDeploy": {
   "bundle": "main-CjqtyxOk.js",
   "sha256": "2a224d2cda22f7d42d1bb228e77a8e056ed876088762d1272e59b4f70ecbe996",
@@ -90,7 +105,7 @@ truthful hard stop.
   "sha256": "f33710c9fd2458174cc2bb1927f470a685bbc7b0f2f7d98e8fd13db020b88f8b",
   "worker": "ea8fcb3c-e59b-4707-bb9d-dc5fdaafc269",
   "when": "2026-12-28T03:17:34Z",
-  "record": "NOT a FuserVerse deployment \u2014 reference snapshot of the swing foundation's live state (swing.ghostcity-mp.workers.dev) taken at the first-deploy session (docs/build/DEPLOYMENTS.md, first-deploy record). Stale by design: the swing mainline has since moved on (it served index-B1jCZp6d.js when this correction landed). Never read this field as FuserVerse production state."
+  "record": "NOT a FuserVerse deployment — reference snapshot of the swing foundation's live state (swing.ghostcity-mp.workers.dev) taken at the first-deploy session (docs/build/DEPLOYMENTS.md, first-deploy record). Stale by design: the swing mainline has since moved on (it served index-B1jCZp6d.js when this correction landed). Never read this field as FuserVerse production state."
  }
 }
 ```
