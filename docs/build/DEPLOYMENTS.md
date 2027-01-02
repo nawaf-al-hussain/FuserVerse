@@ -3167,3 +3167,9 @@ sandbox; the committed `assets/` natives were used as-is (`npm run pack` +
 - Deployed through the gate (`npm run pack` → `vite build --mode edge` → `deploy_stale_check` passed against the fv-68 record → `wrangler@4.173.1 deploy`).
 - Commit `50d66b4` on `main` and `task/mechanics-lab`; the RE repo's `main` at `de1bcd75` (annotated decompiles, compact viewer, swing export, the corrected wall-crash gates, the FuserZipToPoint and WaterSurf reads).
 
+## fv-70 deploy — the game's camera, the zip spin, water effects and speed lines — 2027-01-02
+
+- Worker version `7a917246-6e8f-4cd8-9305-8e3f235ba6b9`; bundles `main-BSJuJfwY.js` (829,723 B, sha256 `cc912499a66a24e8fc0d77ed2797b9a04afd5108e66b424ab4d8b5e0ad433d1e`) and `lab-ab6SbVjK.js` (73,329 B, sha256 `13a19b97831545231208e19f5f0faa60ce34248582438c012db4362fe9409427`), both read from the live bytes after the deploy.
+- Deployed through the gate (`npm run pack` → `vite build --mode edge` → `deploy_stale_check` passed against the fv-69 record → `wrangler@4.173.1 deploy`).
+- Commit `001213b` (plus the record commit) on `main` and `task/mechanics-lab`; the RE repo's `main` at `d2abd170` (195 new annotated exports: CamControl, SpeedLines, ValuePulseModifier, WaterParticle, WaterManager, RandomAudioClip, FuserZipMove, <ZipSpin>d__26, FuserController.Velocity; the camera export with additionalValues; the camera / speed-line / water / zip-move reads).
+- New served paths: `/lab-assets/audio/<name>.mp3` (the game's water clips) and `/lab-assets/zipmove.json`.

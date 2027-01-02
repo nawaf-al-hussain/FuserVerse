@@ -78,12 +78,12 @@ truthful hard stop.
  "mainline": "main",
  "sessions": [],
  "lastDeploy": {
-  "bundle": "main-Au0saHiL.js",
-  "sha256": "ee75025d4e83beddf2f082b98fc7ecd936e98732bb30de47d2f169b2495a4045",
-  "worker": "c6ee5884-029c-4711-bde8-5459954e422a",
-  "when": "2027-01-02T05:40:00Z",
+  "bundle": "main-BSJuJfwY.js",
+  "sha256": "cc912499a66a24e8fc0d77ed2797b9a04afd5108e66b424ab4d8b5e0ad433d1e",
+  "worker": "7a917246-6e8f-4cd8-9305-8e3f235ba6b9",
+  "when": "2027-01-02T12:10:00Z",
   "url": "https://fuserverse.ghostcity-mp.workers.dev",
-  "note": "fv-69 deploy (FuserSwing on the game's data; wall-crash landings; the air zip; zip-to-point; water)"
+  "note": "fv-70 deploy (CamControl::LateUpdate; the zip spin; water effects; speed lines; the animation audit) — lab bundle lab-ab6SbVjK.js sha256 13a19b97831545231208e19f5f0faa60ce34248582438c012db4362fe9409427"
  },
  "foundationReferenceBaseline": {
   "bundle": "index-BJr9uxeO.js",
@@ -129,3 +129,4 @@ truthful hard stop.
 | 2027-01-02 | lab (Z.ai) | fv-68: THE GAME'S ANIMATOR, CAMERA AND CITY — the FuserController asset exported whole and executed by the lab (lab/animator-core.js; the six 'missing clips' were state names, the walk/run thresholds are in the data); three animator defects fixed (blended-duration playback, clip looping, additive layers as deltas); UpdateFallTimer re-ported (Fall bool, FallBack float, isFalling = Air tag, ground height = distance down) → long falls roll, jump during the roll = Point Launch; CamControl view profiles with an independent yaw (lab/camera-core.js; LateUpdate's rates still recreation); Starfall City with its real material slots, sky cubemap, reflection map, rooms and light (lab/city-materials.js; facades are a labeled recreation), a heightfield for streets and rooftops, spawn on a street in the block. Deploy recorded below. Scope released. |
 | 2027-01-02 | lab (Z.ai) | fv-69 (chunk 2): ZIP-TO-POINT AND WATER — FuserZipToPoint ported (lab/zip-point-core.js: the aim, StartZipPoint, the ZipHand beats, the lerp move on the "Swing" float, the point launch or the CornerSit perch) against roof-corner points derived from the heightfield (RECREATION: level1 has no FuserZipPoints); FuserMovement::WaterSurf ported verbatim against a labeled basin carved west of the spawn; the wall-crash gates corrected (only swing-end / quick-zip / point-launch flights crash) with isQuickZip mirrored from AnimLayerControl. Verified by hand-stepped probes with inspected frames. Deploy recorded below. Scope released. |
 | 2027-01-02 | lab (Z.ai) | fv-70 check-in on `task/mechanics-lab` (worktree `<workspace>/FuserVerse`, scope: `lab/`, `lab-assets/`, `worker/files.js` (one serving rule), `vite.config.js` (lab-asset copy), `scripts/fv70-*`, `docs/fuserverse/`): CamControl::LateUpdate ported on the new decompile, FuserZipMove paths + <ZipSpin>d__26, WaterParticle + the game's water clips, SpeedLines, the animation audit fixes. RE repo `main` at `d2abd170` (195 new annotated exports, camera/zip-move/speed-line/water reads). |
+| 2027-01-02 | lab (Z.ai) | fv-70 close-out: **LIVE** — worker `7a917246-6e8f-4cd8-9305-8e3f235ba6b9`, `main-BSJuJfwY.js` (sha256 cc912499…) and the lab bundle `lab-ab6SbVjK.js` (sha256 13a19b97…), both read from the live bytes; commit `001213b` + the record commit on `main` and `task/mechanics-lab`; RE repo `main` at `d2abd170`. `npm run test:activity` 1460/1460 this session; probes `scripts/fv70-camera-fx.mjs` and `scripts/fv70-audit.mjs` run with frames inspected. Scope released; `sessions[]` empty. |
