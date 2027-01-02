@@ -3161,3 +3161,9 @@ sandbox; the committed `assets/` natives were used as-is (`npm run pack` +
 - New Worker routes: `/lab-assets/city/{,sky/,env/,tex/}*.{glb,json,jpg}` and `/lab-assets/*.json`.
 - Commit `990fd18` on `main` and `task/mechanics-lab`; the RE repo's `main` at `cfcbf920` (scene reader, controller/camera exporters, the UpdateFallTimer re-read).
 
+## fv-69 deploy — the game's swing, crash, zips and water in the lab — 2027-01-02
+
+- Worker version `c6ee5884-029c-4711-bde8-5459954e422a`; bundle `main-Au0saHiL.js` (829,723 B), sha256 `ee75025d4e83beddf2f082b98fc7ecd936e98732bb30de47d2f169b2495a4045` read from the live bytes at `/assets/main-Au0saHiL.js` after the deploy. The lab page serves `lab-DpHd0iwV.js` and `lab-assets/swing.json` (both 200 live).
+- Deployed through the gate (`npm run pack` → `vite build --mode edge` → `deploy_stale_check` passed against the fv-68 record → `wrangler@4.173.1 deploy`).
+- Commit `50d66b4` on `main` and `task/mechanics-lab`; the RE repo's `main` at `de1bcd75` (annotated decompiles, compact viewer, swing export, the corrected wall-crash gates, the FuserZipToPoint and WaterSurf reads).
+
