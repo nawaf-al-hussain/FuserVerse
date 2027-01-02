@@ -47,6 +47,26 @@ function quatToEulerYXZdeg(q){
 }
 // Unity AnimationCurve.Evaluate for the exported keys (cubic Hermite with
 // the authored slopes; clamped outside the key range)
+// Unity's AnimationCurve.Evaluate: each segment is a cubic Bezier whose inner control
+// points sit along the key tangents at a distance of dt × weight (1/3 when the key is
+// unweighted, the serialized in/out weights otherwise); x(u) is solved for t
+function evalUnityCurve(keys, t) {
+  if (t <= keys[0].time) return keys[0].value
+  const last = keys[keys.length - 1]
+  if (t >= last.time) return last.value
+  let i = 1
+  while (i < keys.length - 1 && t > keys[i].time) i++
+  const k0 = keys[i - 1], k1 = keys[i], dt = k1.time - k0.time
+  const w0 = (k0.weightedMode & 2) ? k0.outWeight : 1 / 3, w1 = (k1.weightedMode & 1) ? k1.inWeight : 1 / 3
+  const x0 = k0.time, x1 = k0.time + dt * w0, x2 = k1.time - dt * w1, x3 = k1.time
+  const y0 = k0.value, y1 = k0.value + k0.outSlope * dt * w0, y2 = k1.value - k1.inSlope * dt * w1, y3 = k1.value
+  const bez = (a, b, c, d, u) => { const v = 1 - u; return v * v * v * a + 3 * v * v * u * b + 3 * v * u * u * c + u * u * u * d }
+  const bezd = (a, b, c, d, u) => { const v = 1 - u; return 3 * v * v * (b - a) + 6 * v * u * (c - b) + 3 * u * u * (d - c) }
+  let u = (t - x0) / dt
+  for (let k = 0; k < 8; k++) { const dx = bezd(x0, x1, x2, x3, u); if (Math.abs(dx) < 1e-9) break; u -= (bez(x0, x1, x2, x3, u) - t) / dx }
+  u = Math.max(0, Math.min(1, u))
+  return bez(y0, y1, y2, y3, u)
+}
 function evalHermite(keys, t){
   if (t <= keys[0].time) return keys[0].value
   const last = keys[keys.length-1]
@@ -92,9 +112,9 @@ export function createSwingMechanic({ hasClip, data }){
   if (!data) throw new Error('createSwingMechanic needs the swing data (lab-assets/swing.json)')
   const ctor = data.swing
   const maxSearchLength = data.grappleSearch.maxSearchLength
-  const swingPathCurve = t => evalHermite(data.swingPathCurve, clamp01(t))
-  const swingAnimationCurve = t => evalHermite(data.swingAnimationCurve, clamp01(t))
-  const swingSpeedCurve = t => evalHermite(data.swingSpeedCurve, clamp01(t))
+  const swingPathCurve = t => evalUnityCurve(data.swingPathCurve, clamp01(t))
+  const swingAnimationCurve = t => evalUnityCurve(data.swingAnimationCurve, clamp01(t))
+  const swingSpeedCurve = t => evalUnityCurve(data.swingSpeedCurve, clamp01(t))
   const STYLE_DATA = data.styles.map(s => ({
     clip: s.swingAnimation, st: s.startTransition, fb: s.fallBack ? 1 : 0, playHand: s.playHandStart ? 1 : 0, swap: s.swapHand ? 1 : 0,
     win: s.swapTime, handIK: s.handIK, ends: s.swingEnds.map(e => [e.name, e.fallBack ? 1 : 0, e.woosh]),
@@ -168,16 +188,22 @@ export function createSwingMechanic({ hasClip, data }){
       const s2 = V3().copy(mech.subPos).addScaledVector(mech.subFwd, mech.tetherLen)
       const e2 = V3().copy(s2).addScaledVector(mech.subFwd, -2*mech.tetherLen)
       start.lerp(s2, k); end = end.lerp(e2, k)
-      down = V3().copy(mech.tetherUp).multiplyScalar(-1).lerp(V3(0,1,0), k)   // RECREATION: see the header
+      // RECREATION: the decompile blends −tether.up toward a vector it reads off an
+      // unnamed cached slot (sub_tether + 0x24). The arc has to open downward — a
+      // pendulum valley under the anchor — so the blend target is world down; an
+      // earlier guess of world up turned the valley into a hill and threw the
+      // character above the anchor
+      down = V3().copy(mech.tetherUp).multiplyScalar(-1).lerp(V3(0,-1,0), k)
     } else {
       down = V3().copy(mech.tetherUp).multiplyScalar(-1)
     }
     const groundRoad = groundHitY + K.groundOffset
     const p1 = parabola3D(start, end, down, mech.tetherLen, t, groundRoad, null)
     const p2 = parabola3D(start, end, down, mech.tetherLen, t + K.tDelta, groundRoad, V3())
+    mech.dbgP = p1.clone(); mech.dbgHand = handPos.clone(); mech.dbgDown = down.clone()
     const dx = (p1.x - handPos.x) * mech.swingLerp
     const dz = (p1.z - handPos.z) * mech.swingLerp
-    const dy = rootVy * dt + ((p1.y - handPos.y) - rootVy * dt) * mech.swingLerp
+    const dy = rootVy * dt + ((p1.y - handPos.y) - rootVy * dt) * mech.swingLerp   // rootVy = movement._gravity
     const back = normalize(V3().subVectors(p1, p2), V3(0,0,-1))
     const upToAnchor = normalize(V3().subVectors(mech.tetherPos, handPos), V3(0,1,0))
     const proj = normalize(projectOnPlane(back, upToAnchor), V3(0,0,-1))
@@ -382,7 +408,14 @@ export function createSwingMechanic({ hasClip, data }){
     }
   }
   function resetZipTries() { zip.tries = 0 }
-  return { mech, K, evalHermite, startSwingMechanism, swingMechanism, finalForce, updateWallCrash, updateAirZip, updateZipForce, resetZipTries, zip,
-           swingEndNatural, pickRandomStyle, pickSwingEnd, STYLE_DATA, BACK_DATA, ctor, maxSearchLength,
+  // FuserIK.swingIk (serialized on the controller): the hand-IK weight over
+  // FuserSwing.swingIKLerp, and the component's settings (smooth 3, head ratios)
+  const swingIkCurve = t => evalUnityCurve(data.swingIkCurve, clamp01(t))
+  // FuserIK.swingIk is the style's HandIK curve once a swing has attached (FuserSwing
+  // assigns it from the SwingAnimationData); Unity clamps an IK weight to [0, 1]
+  const ikWeight = (mech, t) => Math.max(0, Math.min(1, evalUnityCurve(mech.swingIk || data.swingIkCurve, clamp01(t))))
+  const ik = data.ik
+  return { mech, K, evalHermite, evalUnityCurve, swingIkCurve, ik, startSwingMechanism, swingMechanism, finalForce, updateWallCrash, updateAirZip, updateZipForce, resetZipTries, zip,
+           swingEndNatural, pickRandomStyle, pickSwingEnd, ikWeight, STYLE_DATA, BACK_DATA, ctor, maxSearchLength,
            swingPathCurve, swingAnimationCurve, swingSpeedCurve, parabola3D }
 }

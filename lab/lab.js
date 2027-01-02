@@ -28,6 +28,7 @@ import { createSwingMechanic } from './swing-core.js'
 import { createFuserMovement, createJumpState, STATE, clamp01, moveTowards } from './movement-core.js'
 import { createAnimator } from './animator-core.js'
 import { createCamControl } from './camera-core.js'
+import { createSpeedLines, createSfx, createWaterFX } from './fx-core.js'
 import { shadeCity } from './city-materials.js'
 
 const status = (t) => { document.getElementById('status').textContent = t }
@@ -130,9 +131,9 @@ function buildCityHeight() {
 if (cityMeshes.length) buildCityHeight()
 // RECREATION — a water basin to test the game's water code against: the loaded
 // city block (level1) has no water surface. A 50 × 50 m basin west of the spawn
-// (x 380–430, z −820…−770) is carved 0.9 m below its water level, so the
-// character floats at the surface (the game's water holds him there), with the
-// street as the quay and 6 m sloped shores.
+// (x 380–430, z −820…−770) is carved 0.9 m below its water level, so the character
+// stands grounded on the surface as the game's water holds him, with the street
+// as the quay and 4 m sloped shores.
 const WATER = { x0: 380, x1: 430, z0: -820, z1: -770, y: 38.3 }
 if (CITY.h) {
   // the shores slope from the street (38.8) down to the bottom over 4 m, so a surf
@@ -140,8 +141,8 @@ if (CITY.h) {
   for (let cz = Math.floor(WATER.z0 - CITY.z0); cz < Math.floor(WATER.z1 - CITY.z0); cz++)
     for (let cx = Math.floor(WATER.x0 - CITY.x0); cx < Math.floor(WATER.x1 - CITY.x0); cx++) {
       const d = Math.min(cx - (WATER.x0 - CITY.x0), (WATER.x1 - CITY.x0) - 1 - cx, cz - (WATER.z0 - CITY.z0), (WATER.z1 - CITY.z0) - 1 - cz)
-      const bottom = WATER.y - 3.0
-      CITY.h[cz * CITY.w + cx] = d >= 6 ? bottom : CITY.streetY + (bottom - CITY.streetY) * (d + 1) / 6
+      const bottom = WATER.y - 0.9
+      CITY.h[cz * CITY.w + cx] = d >= 4 ? bottom : CITY.streetY + (bottom - CITY.streetY) * (d + 1) / 4
     }
 }
 const waterMesh = new T.Mesh(new T.PlaneGeometry(WATER.x1 - WATER.x0, WATER.z1 - WATER.z0), new T.MeshStandardMaterial({ color: 0x3b86c6, emissive: 0x163a5e, transparent: true, opacity: 0.85, roughness: 0.2, metalness: 0.0 }))
@@ -314,6 +315,27 @@ const camCtl = createCamControl({ camera, data: cameraData, collide: (from, to) 
 } })
 status(`the canonical rig + ${animations.length} authentic clips loaded · the game's animator controller (${controller.layers.length} layers) · camera`)
 window.__cam = camCtl  // the probe hook
+// SpeedLines (FuserController's effect) and WaterParticle (WaterManager's prefab)
+const speedLines = createSpeedLines({ camera, stage })
+// the audio context needs a user gesture first; the clips are the game's
+// (SpideyReverseEng assets/audio, encoded to mp3 for the web)
+let sfx = null
+const ensureSfx = () => {
+  if (sfx) return
+  sfx = createSfx({ Waterlapping: '/lab-assets/audio/Waterlapping.mp3', WaterSpray: '/lab-assets/audio/WaterSpray.mp3', WaterDive: '/lab-assets/audio/WaterDive.mp3' })
+    .then((x) => { sfx = x; if (sfx.ctx.state === 'suspended') sfx.ctx.resume() }).catch((e) => console.warn('audio unavailable', e))
+}
+window.addEventListener('keydown', ensureSfx, { once: true }); window.addEventListener('pointerdown', ensureSfx, { once: true })
+const waterFX = createWaterFX({ scene, sfx: { loop: (...a) => sfx.loop(...a), oneshot: (...a) => sfx.oneshot(...a) }, get sfxReady() { return !!sfx && !(sfx instanceof Promise) } })
+const _feet = new T.Vector3()
+// CamControl's DynamicFOV pulses (ValuePulseModifier.AddInOutEvent(value, in,
+// name, out)): the two the zip code raises
+const camPulse = (name) => {
+  if (name === 'Zip To Crouch') camCtl.pulseFov(-10, 1.5, 0.3)
+  else if (name === 'Point Launch' || name === 'Point Jump') camCtl.pulseFov(20.5, 1.2, 0.15)
+  else if (name === 'Zip Point') camCtl.pulseFov(-10, 1.5, 0.3)   // RECREATION: the zip start's event is read from the arrival branch
+}
+window.__fx = { speedLines, waterFX }
 // the look input: drag with the left button (the right button is the web)
 let lookDrag = null
 stage.addEventListener('pointerdown', (e) => { if (e.button === 0) { lookDrag = { x: e.clientX, y: e.clientY }; stage.setPointerCapture(e.pointerId) } })
@@ -369,47 +391,61 @@ const mv = createFuserMovement({
   ground: { get height() { return Math.max(0, mechSt.root.y - (groundYAt(mechSt.root.x, mechSt.root.z) + 0.9)) } },
   skills,
 })
-// FuserController::AnimLayerControl — the Fuser flags the movement code reads
-// are mirrors of the animator's state tags, refreshed every frame
-let windAdd = 0
 function syncFlagsFromAnimator() {
-  fuser.isRolling = animator.isTagPlaying('Roll', 0)
-  // AnimLayerControl: isFalling = airborne while the 'Air' tag plays (current or
-  // next state) — the tag slot 0x2b1f018 resolves to "Air" in the other exports
-  fuser.isFalling = !fuser.isGrounded && animator.isTagPlaying('Air', 1)
-  fuser.isSwingEnd = animator.isTagPlaying('SwingEnd', 1)
-  fuser.isJumpingAnim = animator.isTagPlaying('Jump', 1)
-  // the point-launch flag mirrors the 'PointJump' tag (PointLaunch / Point_Jump)
-  fuser.isPointLaunch = animator.isTagPlaying('PointJump', 1)
-  // AnimLayerControl: isWallCrash mirrors the WallCrash state's name (current or next)
-  fuser.isWallCrash = animator.isStatePlaying('WallCrash', 1)
-  // AnimLayerControl: isQuickZip = an "AirZip"-tagged state plays on the air layer
-  // and the incoming state is not "Air"-tagged
-  fuser.isQuickZip = animator.isTagPlaying('AirZip', 1) && !animator.nextStateTag(1, 'Air')
-  // AnimLayerControl: the Mode parameter mirrors the player state (Normal 0,
-  // Swinging 1, SwingEnd 2, wall crawl 3, Air 4, Combat 5, anything else -1)
+  // FuserController::AnimLayerControl — every Fuser flag here is a mirror of the
+  // animator's tags and state names (verbatim):
+  fuser.isRolling = animator.isTagPlayingAbs('Roll', 0) && !animator.stateInfo(0, 'tag', 'Locomotion').next
+  fuser.isAir = animator.isTag('Air', 1) && !fuser.isGrounded
+  fuser.isCrawlOff = animator.isTagPlayingAbs('Crawl', 1) && !animator.stateInfo(1, 'tag', 'Air').next
+  // isFalling: airborne while a "Fall"-tagged state plays (current or incoming) —
+  // Fall_Loop and WallCrashFalling carry the tag; the "Fall" start state is Air-tagged
+  fuser.isFalling = !fuser.isGrounded && animator.isTagPlayingAbs('Fall', 1)
+  fuser.isQuickZip = animator.isTagPlayingAbs('AirZip', 1) && !animator.stateInfo(1, 'tag', 'Air').next
+  fuser.isWallCrash = animator.isNamePlayingAbs('WallCrash', 1)
+  fuser.isJumpingAnim = animator.isTagPlayingAbs('Jump', 1)
+  fuser.isPointLaunch = animator.isTagPlayingAbs('PointJump', 1)
+  // isSwingEnd: a SwingEnd-tagged state plays and the incoming state is neither
+  // Air- nor Fall-tagged (once the end hands off to the air loop the flag clears)
+  const se = animator.stateInfo(1, 'tag', 'SwingEnd')
+  fuser.isSwingEnd = (se.cur || se.next) && !animator.stateInfo(1, 'tag', 'Air').next && !animator.stateInfo(1, 'tag', 'Fall').next
+  fuser.isWallZap = animator.isTag('WallZip', 5)
+  fuser.isZapTop = animator.isTagPlayingAbs('WallZapEnd', 1) && !animator.stateInfo(1, 'tag', 'Air').next
+  // the ZipSpin state carries no tag, so the game's check reads the state's NAME on
+  // layer 1 (current or incoming — the coroutine starts it with a crossfade)
+  fuser.isZipSpin = animator.isNamePlayingAbs('ZipSpin', 1)
+  // the Mode parameter mirrors the player state (Normal 0, Swinging 1, SwingEnd 2,
+  // wall crawl 3, Air 4, Combat 5, anything else -1)
   const S = fuser.State
   animator.set('Mode', S === STATE.Normal ? 0 : S === STATE.Air ? 4 : S === 4 ? 3 : S === 0x20 ? 5 : S === STATE.Swinging ? 1 : S === STATE.SwingEnd ? 2 : -1)
 }
-// AnimLayerControl's layer weights: the swing layer follows the Swinging
-// state (6/s). The air layer's driver in the decompile is a tag test whose
-// string the first export did not resolve; the lab's rule — on while airborne,
-// in a jump/hold state or charging, off on the ground, eased at 5/s — stands
-// in for that line until the tag is recovered.
-let airWeight = 0
+// FuserController::AnimLayerControl's layer weights (verbatim). The air layer (1):
+// weight 1 while its current state is not Air-tagged (jump, swing end, zip, crash,
+// perch), 1 while airborne or falling, and toward 0 when grounded in an Air-tagged
+// state (the game eases toward a static float there; 0 is the only value that lets
+// the ground pose show — LAB ASSUMPTION until the static is read from the binary).
+// Swing layer 4 follows the Swinging state (6/s), the crawl layer 5 the crawl
+// state (8/s), the water layer 6 grounded-in-water (5/s), and the wind layer 8
+// follows the WindAdd value (5/s).
+let windAdd = 0
 function syncLayerWeights(dt) {
-  animator.setLayerWeight(4, fuser.State === STATE.Swinging ? 1 : 0, dt * 6)
-  animator.setLayerWeight(6, fuser.isInWater ? 1 : 0, dt * 6)   // the water layer (WaterSurf blend tree on the Surf bool)
-  const airOn = !fuser.isGrounded || fuser.isJumpHold || animator.isTagPlaying('Jump', 1)
-  airWeight += ((airOn ? 1 : 0) - airWeight) * Math.min(1, dt * 5)
-  animator.setLayerWeight(1, airWeight)
-  // AnimLayerControl: in the Air / SwingEnd modes WindAdd eases toward
-  // |velocity| / 30 at 6/s (slot 0x2b1eff4 = "WindAdd"); the wind layer (8)
-  // follows it at 5/s
-  const windTarget = animator.get('Mode') === 2 || animator.get('Mode') === 4 ? Math.min(1, camSpeed / 30) : 0
-  windAdd = moveTowards(windAdd, windTarget, 6 * dt)
+  const airTagged = animator.isTag('Air', 1)
+  const airTarget = !airTagged ? 1 : (!fuser.isGrounded || fuser.isFalling) ? 1 : 0
+  animator.setLayerWeight(1, moveTowards(animator.getLayerWeight(1), airTarget, dt * 5))
+  animator.setLayerWeight(4, moveTowards(animator.getLayerWeight(4), fuser.State === STATE.Swinging ? 1 : 0, dt * 6))
+  animator.setLayerWeight(5, moveTowards(animator.getLayerWeight(5), fuser.State === 4 ? 1 : 0, dt * 8))
+  // WindAdd: 1 in a swing end; in Air / crawl it eases toward |vertical speed| / 30 at
+  // 6/s (and AirTime advances by the game's per-frame 0.1); 0 otherwise
+  if (fuser.State === STATE.SwingEnd) windAdd = 1
+  else if (fuser.State === STATE.Air || fuser.State === 4) {
+    windAdd = moveTowards(windAdd, Math.abs(mv._gravity) / 30, dt * 6)
+    animator.set('AirTime', animator.get('AirTime') + 0.1)
+  } else windAdd = 0
   animator.set('WindAdd', windAdd)
-  animator.setLayerWeight(8, windAdd, dt * 5)
+  animator.setLayerWeight(8, moveTowards(animator.getLayerWeight(8), windAdd, dt * 5))
+  animator.setLayerWeight(6, moveTowards(animator.getLayerWeight(6), fuser.isGrounded && fuser.isInWater ? 1 : 0, dt * 5))
+  // SpeedLines: while falling, the amount is |vertical speed| × a serialized factor,
+  // clamped to 1 (the factor 0.03 is the static the code multiplies by, read from the binary)
+  mv.speedLines = fuser.isFalling ? Math.min(1, Math.abs(mv._gravity) * 0.03) : 0
 }
 const lerp = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t))
 
@@ -458,19 +494,26 @@ const DEG = Math.PI / 180
 function findWebAnchor(fwd) {
   findWebAnchor.lastHit = false
   if (!cityMeshes.length) return null
-  const origin = mechSt.root.clone().add(new T.Vector3(0, 1.5, 0))
-  raycaster.far = swing.maxSearchLength          // GrappleSearch.maxSearchLength (75 m)
+  const origin = mechSt.root.clone().add(new T.Vector3(0, 2, 0))     // position + up × 2
   const up = new T.Vector3(0, 1, 0)
-  for (const pitch of [55, 40, 70, 25]) {
-    for (const yaw of [0, 18, -18, 36, -36]) {
-      const d = new T.Vector3(0, Math.sin(pitch * DEG), Math.cos(pitch * DEG))
-        .applyAxisAngle(up, (yaw * DEG) + Math.atan2(fwd.x, fwd.z)).normalize()
-      raycaster.set(origin, d)
-      const hit = raycaster.intersectObjects(cityMeshes, false)[0]
-      // RECREATION of FuserSwing's search limits: the web needs a wall far and
-  // high enough to swing from (a tether to the nearest facade drags the
-  // character up it); the game's search itself is a coroutine outside the export
-  if (hit && hit.point.y > mechSt.root.y + 8 && hit.distance >= swingData.grappleSearch.minSearchLength) { findWebAnchor.lastHit = true; return hit.point.clone() }
+  // FuserGrapplePoint::WebAttachPoint casts a fan of webSearchCount (10) rays whose
+  // reach grows with the search progress (0.2 per call) up to 55 m and takes the
+  // nearest hit at least minSearchLength (10 m) away; its base frame is Euler(-90°,
+  // yaw + 180°) — the web goes up. The fan's exact angles are read off the export
+  // only partially, so the lab sweeps pitch 70° / 55° / 40° at yaw 0 / ±20° / ±40°
+  // (RECREATION) and takes the first hit as the reach grows, nearest first.
+  const yaw0 = Math.atan2(fwd.x, fwd.z)
+  const dirs = []
+  for (const reach of [11, 22, 33, 44, 55]) {
+    for (const pitch of [70, 55, 40]) {
+      for (const yaw of [0, 20, -20, 40, -40]) {
+        const d = new T.Vector3(0, Math.sin(pitch * DEG), Math.cos(pitch * DEG)).applyAxisAngle(up, yaw * DEG + yaw0).normalize()
+        if (!dirs.includes(d)) {
+          raycaster.set(origin, d); raycaster.far = reach
+          const hit = raycaster.intersectObjects(cityMeshes, false)[0]
+          if (hit && hit.point.y > mechSt.root.y + 8 && hit.distance >= swingData.grappleSearch.minSearchLength) { findWebAnchor.lastHit = true; return hit.point.clone() }
+        }
+      }
     }
   }
   return null
@@ -480,6 +523,7 @@ function findWebAnchor(fwd) {
 const V3 = (x=0,y=0,z=0)=>new T.Vector3(x,y,z)
 function doAttach() {
   const pick = swing.pickRandomStyle(mechSt.falling, mechSt.isFallingBack, mechSt.styleName)
+  mech.swingIk = pick.entry && pick.entry.handIK && pick.entry.handIK.length ? pick.entry.handIK : null   // FuserIK.swingIk = style.HandIK
   const swingClip = byName.get(pick.name)
   if (!swingClip) return
   mechSt.styleName = swingClip.name
@@ -598,9 +642,9 @@ const traversalCtx = {
   // hand to the tether point (the swing's own line is drawn from mech.grip)
   startGrapple: (p) => { zipWeb.point.copy(p); zipWeb.on = true },
   stopWeb: () => { zipWeb.on = false },
-  speedLines: () => {},          // SpeedLines: the lab has no speed-line effect yet
+  speedLines: (v) => speedLines.setWeight(v),
   zipVelocity: () => 1.5,          // ZipVelocity's decompile truncates at a Math call; 1.5 is its visible literal
-  pulse: () => {},
+  pulse: camPulse,
 }
 let zipPointJumpPressed = false, zipQHeld = false
 function zipPressedEdge() { const q = !!keysDown['KeyQ']; const e = q && !zipQHeld; zipQHeld = q; return e }
@@ -619,10 +663,20 @@ const zipCtx = {
   setCrosshair: (p) => { zipMarker.visible = !!p; if (p) zipMarker.position.copy(p); zipMarker.quaternion.copy(camera.quaternion) },
   stopGlide: () => {}, resetZipTries: swing.resetZipTries,
   localX: (p) => traversalCtx.localX(p), startGrapple: (p, hand) => { traversalCtx.startGrapple(p); zipWeb.hand = hand || 'right' }, stopWeb: () => traversalCtx.stopWeb(),
-  speedLines: () => {}, zeroForce: () => Object.assign(mv.force, { x: 0, y: 0, z: 0 }), pulse: () => {},
+  speedLines: (v) => speedLines.setWeight(v), zeroForce: () => Object.assign(mv.force, { x: 0, y: 0, z: 0 }), pulse: camPulse,
   setGravity: (g) => { mv._gravity = g }, setForce: (x, y, z) => Object.assign(mv.force, { x, y, z }),
-  forceLandRoll: () => mv.forceLandRoll(), camYaw: () => camCtl.cam.yaw / DEG,
+  forceLandRoll: () => mv.forceLandRoll(), camYaw: () => camCtl.cam.yaw / DEG, camControl: camCtl,
+  // the ZipSpin coroutine's view of the rig (the carrier is the game's hips)
+  hasClip: (n) => byName.has(n),
+  hipsQuaternion: () => carrier.quaternion.clone(),
+  yawQuaternion: (yaw) => new T.Quaternion().setFromEuler(new T.Euler(0, yaw, 0)),
+  hipsForward: () => new T.Vector3(0, 0, 1).applyQuaternion(carrier.quaternion),
+  slerpHips: (ra, rb, t) => { mechSt.rigQ = ra.clone().slerp(rb, t); mechSt.rigYaw = new T.Euler().setFromQuaternion(mechSt.rigQ, 'YXZ').y - (mechSt.yawFix || 0) },
+  beginZipSpin: () => { fuser.isZipSpin = true },
+  endZipSpin: () => { fuser.isZipSpin = false; mechSt.rigQ = null },
+  setIgnoreColliders: (v) => camCtl.setIgnoreColliders(v), clearFovPulses: () => camCtl.clearFovPulses(),
 }
+window.__zipCtx = zipCtx  // the probe hook
 function mechFrame(dt) {
   gameTime += dt
   // InputManager.Zip(): the jump button double-tapped within 0.5 s
@@ -639,10 +693,11 @@ function mechFrame(dt) {
   // FuserZipToPoint::UpdateZipPoint(input) → UpdateMechanism(dirX, dirZ, stickMag, jump).
   // The ZipPoint button is Q on the keyboard (the lab's mapping; the owner has
   // not confirmed the desktop bindings)
-  if (zipPoint.st.points.length === 0 && CITY.h) zipPoint.setPoints(zipPoint.derivePoints(groundYAt, CITY, CITY.streetY))
+  if (zipPoint.st.points.length === 0 && CITY.h) zipPoint.setPoints(zipPoint.derivePoints(groundYAt, CITY, CITY.streetY), groundYAt)
   zipPoint.updateZipPoint(zipCtx, zipPressedEdge())
   zipPoint.updateZipHand(zipCtx, dt)
   zipPoint.updateMechanism(zipCtx, inp.dir.x, inp.dir.z, inp.mag, zipPointJumpPressed, dt)
+  zipPoint.updateZipSpin(zipCtx, dt)   // <ZipSpin>d__26 runs while it is active
   switch (mechSt.phase) {
     case 'move': {
       // FuserController::Update — UpdateMovement, then UpdateOverall, then the
@@ -665,9 +720,6 @@ function mechFrame(dt) {
       fuser.isInWater = water
       mv.updateMovement(inp.mag > 0 ? inp.dir : { x: 0, y: 0, z: 0 }, stick, isRun(), js, water, dt)
       mv.waterSurf(water, dt)
-      // the game's water surface holds the character up (WaterGlide): the lab floats
-      // him at the surface, not grounded, so the entry force decays at the air rate
-      if (water) { mechSt.root.y = WATER.y + 0.9; mv._gravity = 0 }
       mv.updateOverall(dt)
       mv.updateTraversalSpeed(dt)
       if (mv.landed && mv.impact) { mechSt.impactShake = 0.35; mv.impact = false }
@@ -689,7 +741,10 @@ function mechFrame(dt) {
       const hand = gripHandWorld(mech.grip)
       mech.speed = mech.prevHand.distanceTo(hand) / Math.max(dt, 1e-4)
       mechSt.peakSpeed = Math.max(mechSt.peakSpeed, mech.speed)
-      const out = swing.swingMechanism(hand, mechSt.vy, dt, inp.dir, inp.mag, groundYAt(mechSt.root.x, mechSt.root.z))
+      // UpdateSwing: Move(x = p.x × L, y = gravity×dt + (p.y − gravity×dt) × L, z = p.z × L)
+      // with movement._gravity — the movement's vertical velocity, which stays as it
+      // was at the attach (UpdateMovement leaves it alone while swinging)
+      const out = swing.swingMechanism(hand, mv._gravity, dt, inp.dir, inp.mag, groundYAt(mechSt.root.x, mechSt.root.z))
       mech.prevHand.copy(hand)
       mechSt.root.add(new T.Vector3(out.dx, out.dy, out.dz))
       mechSt.vy = out.dy / dt
@@ -784,9 +839,11 @@ let groundLastPos = new T.Vector3()
 // the character's travel (world units per second) and its heading, smoothed —
 // the camera's air/swing auto-center and FOV read these
 let camSpeed = 0, camVelYaw = 0, lastRoot = new T.Vector3()
+const vel = new T.Vector3()   // the character's velocity (world units per second), for FuserController.Velocity
 function velocityHeadingYaw(dt) {
   if (dt <= 0) return camVelYaw
-  const dx = mechSt.root.x - lastRoot.x, dz = mechSt.root.z - lastRoot.z
+  const dx = mechSt.root.x - lastRoot.x, dz = mechSt.root.z - lastRoot.z, dy = mechSt.root.y - lastRoot.y
+  vel.set(dx / dt, dy / dt, dz / dt)
   camSpeed += (Math.hypot(dx, dz) / dt - camSpeed) * Math.min(1, dt * 6)
   if (dx * dx + dz * dz > 1e-6) camVelYaw += Math.atan2(Math.sin(Math.atan2(dx, dz) - camVelYaw), Math.cos(Math.atan2(dx, dz) - camVelYaw)) * Math.min(1, dt * 6)
   lastRoot.copy(mechSt.root)
@@ -794,12 +851,75 @@ function velocityHeadingYaw(dt) {
 }
 // one presented frame: simulation, camera, web line, HUD, render (also the hand-stepped
 // probe entry point through window.__dbg.frame)
+// FuserIK::UpdateIK — while swinging, the hand on the web side (the SwingMirror bool)
+// is pulled toward a point 3 m from the character's position along the tether, with
+// the weight FuserIK.swingIk gives for FuserSwing.swingIKLerp; both hand weights ease
+// toward their goals (the serialized `smooth` is the rate — the factor line is cut in
+// the export, LAB ASSUMPTION). Unity's two-bone IK is solved analytically here with
+// the elbow pointing outward.
+const ikHands = { r: { w: 0, goal: 0, target: new T.Vector3() }, l: { w: 0, goal: 0, target: new T.Vector3() } }
+const _v1 = new T.Vector3(), _v2 = new T.Vector3(), _v3 = new T.Vector3(), _q1 = new T.Quaternion(), _q2 = new T.Quaternion(), _q3 = new T.Quaternion()
+function applySwingIK(dt) {
+  const on = fuser.State === STATE.Swinging && mech.on
+  if (on) {
+    _v1.subVectors(mech.tetherPos, mechSt.root)
+    if (_v1.lengthSq() < 1e-8) _v1.set(0, 1, 0); else _v1.normalize()
+    _v2.copy(mechSt.root).addScaledVector(_v1, 3.0)
+    // FuserIK.swingIk is the style's HandIK curve (assigned at attach); Unity clamps an IK weight to [0, 1]
+    const w = swing.ikWeight(mech, mech.ikLerp)
+    const m = animator.getBool('SwingMirror')
+    ikHands.l.goal = m ? w : 0; ikHands.r.goal = m ? 0 : w
+    ;(m ? ikHands.l : ikHands.r).target.copy(_v2)
+  } else { ikHands.r.goal = 0; ikHands.l.goal = 0 }
+  const k = Math.min(1, dt * swing.ik.smooth)
+  ikHands.r.w += (ikHands.r.goal - ikHands.r.w) * k
+  ikHands.l.w += (ikHands.l.goal - ikHands.l.w) * k
+  if (ikHands.r.w > 0.002) twoBoneIK(bones.armR, bones.foreR, bones.handR, ikHands.r.target, ikHands.r.w, -1)
+  if (ikHands.l.w > 0.002) twoBoneIK(bones.armL, bones.foreL, bones.handL, ikHands.l.target, ikHands.l.w, 1)
+}
+function twoBoneIK(upper, fore, hand, target, w, side) {
+  upper.updateMatrixWorld(true)
+  const S = upper.getWorldPosition(_v1).clone(), E = fore.getWorldPosition(_v2).clone(), H = hand.getWorldPosition(_v3).clone()
+  const a = S.distanceTo(E), b = E.distanceTo(H)
+  const toTarget = target.clone().sub(S)
+  let d = toTarget.length()
+  d = Math.max(Math.abs(a - b) + 1e-3, Math.min(a + b - 1e-3, d))
+  const dir = toTarget.normalize()
+  const cosA = Math.max(-1, Math.min(1, (a * a + d * d - b * b) / (2 * a * d))), sinA = Math.sqrt(1 - cosA * cosA)
+  // the elbow bends toward the character's side (slightly back)
+  const fx = Math.sin(mechSt.rigYaw), fz = Math.cos(mechSt.rigYaw)
+  _v1.set(fz * side - fx * 0.3, 0, -fx * side - fz * 0.3)
+  _v1.addScaledVector(dir, -_v1.dot(dir))
+  if (_v1.lengthSq() < 1e-6) _v1.set(dir.y, -dir.x, 0)
+  _v1.normalize()
+  const E2 = S.clone().addScaledVector(dir, a * cosA).addScaledVector(_v1, a * sinA)
+  const H2 = S.clone().addScaledVector(dir, d)
+  // rotate the upper arm so the elbow lands on E2, then the forearm so the hand lands on H2,
+  // each rotation slerped from identity by the IK weight (world space, applied in parent space)
+  const turn = (bone, from, to) => {
+    _q1.setFromUnitVectors(from.normalize(), to.normalize())
+    _q2.identity().slerp(_q1, w)
+    bone.parent.getWorldQuaternion(_q3)
+    bone.quaternion.premultiply(_q3.clone().invert().multiply(_q2).multiply(_q3))
+  }
+  turn(upper, E.sub(S), E2.sub(S))
+  upper.updateMatrixWorld(true)
+  const E3 = fore.getWorldPosition(new T.Vector3()), H3 = hand.getWorldPosition(new T.Vector3())
+  turn(fore, H3.sub(E3), H2.sub(E3))
+  fore.updateMatrixWorld(true)
+}
 function frame(dt) {
 mechFrame(dt)
 mixer.update(dt)
 animator.postUpdate()
 carrier.position.copy(mechSt.root)
-carrier.rotation.y = mechSt.rigYaw
+// the root rotation: FuserSwing slerps the whole root quaternion (pitch and
+// roll included — the lab used to keep only its yaw); yawFix folds in the
+// viewer's rig offset
+if (mechSt.rigQ) { _q3.setFromEuler(new T.Euler(0, mechSt.yawFix || 0, 0)); carrier.quaternion.copy(_q3).multiply(mechSt.rigQ) }
+else carrier.rotation.set(0, mechSt.rigYaw, 0)
+carrier.updateMatrixWorld(true)
+applySwingIK(dt)
 // the skate meter: the ground gait's calibration instrument (the feet ride
 // the legs; the lowest of the four is the planted one)
 const feetWorld = footProbes.map((b) => b.getWorldPosition(new T.Vector3()))
@@ -813,13 +933,32 @@ const velYaw = velocityHeadingYaw(dt)
 const camState = mechSt.phase === 'swing' ? 'Swing'
   : fuser.isGrounded ? 'Movement'
   : fuser.isFalling ? 'Fall' : 'Air'
-window.__dbg = { frame, zipWeb, swing, zipPoint, CITY, zipMarker, scene, camera, mechSt, towers, carrier, cityMeshes, renderer, clip: (n) => byName.get(n), mv, fuser, jumpState, groundYAt, raycast: traversalCtx.raycast, animator, ctx: traversalCtx, feet: () => footProbes.map((b) => b.getWorldPosition(new T.Vector3())), step: (dt) => { mechFrame(dt); mixer.update(dt); animator.postUpdate(); carrier.position.copy(mechSt.root); carrier.rotation.y = mechSt.rigYaw; carrier.updateMatrixWorld(true) }, footBones: () => footProbes }
-if (!window.__freeCam) camCtl.update(dt, {
-  root: mechSt.root, headingYaw: mechSt.phase === 'swing' ? Math.atan2(mech.tetherFwd.x, mech.tetherFwd.z) : fuser.isGrounded ? mechSt.rigYaw : velYaw,
-  speed: camSpeed, state: camState,
-  swingT: mechSt.phase === 'swing' ? Math.max(0, Math.min(1, mech.rev)) : null,
-  moving: mechSt.phase === 'swing' || (fuser.isGrounded && animParams.Speed > 0.2 && lastInput.fwd > 0.3) || (!fuser.isGrounded && camSpeed > 4 && lastInput.fwd > 0.3),
-})
+window.__dbg = { frame, zipWeb, swing, zipPoint, CITY, zipMarker, ikDebug: () => ({ r: +ikHands.r.w.toFixed(2), rg: +ikHands.r.goal.toFixed(2), l: +ikHands.l.w.toFixed(2), lg: +ikHands.l.goal.toFixed(2) }), scene, camera, mechSt, towers, carrier, cityMeshes, renderer, clip: (n) => byName.get(n), mv, fuser, jumpState, groundYAt, raycast: traversalCtx.raycast, animator, ctx: traversalCtx, feet: () => footProbes.map((b) => b.getWorldPosition(new T.Vector3())), step: (dt) => { mechFrame(dt); mixer.update(dt); animator.postUpdate(); carrier.position.copy(mechSt.root); carrier.rotation.y = mechSt.rigYaw; carrier.updateMatrixWorld(true); applySwingIK(dt) }, footBones: () => footProbes }
+if (!window.__freeCam) {
+  // the character's world orientation (UpdateSwingAngle reads eulerAngles.x, the
+  // swing branch its z, the zip branch its y)
+  _q3.copy(carrier.quaternion)
+  const rigE = new T.Euler().setFromQuaternion(_q3, 'YXZ')
+  camCtl.update(dt, {
+    root: mechSt.root, state: fuser.State, speed: vel.length(),
+    swing: animParams.Swing, isJumpHold: fuser.isJumpHold, hold: animParams.Hold,
+    isFalling: fuser.isFalling, isSwingEnd: fuser.isSwingEnd, inWater: fuser.isInWater, surf: !!mv.surf,
+    isZapTop: fuser.isZapTop, isCrawlTop: animator.isNamePlayingAbs('Crawl_Top', 1),
+    rootYaw: rigE.y / DEG, rigYaw: rigE.y, rigPitch: rigE.x / DEG, rigRoll: rigE.z / DEG,
+    rootForward: new T.Vector3(0, 0, 1).applyQuaternion(_q3),
+  })
+}
+// the effects: SpeedLines (gameplay pushes Weight; the falling hook is a floor)
+speedLines.floorWeight(mv.speedLines || 0)
+speedLines.update(dt)
+// WaterParticle: SetParticle on entering / leaving water, SetJetParticle on
+// the surf flag; the effect sits at the feet (WaterManager.particleOffset 0.15)
+waterFX.setParticle(!!fuser.isInWater)
+waterFX.setJetParticle(!!(mv.surf && fuser.isInWater))
+_feet.set(mechSt.root.x, WATER.y + 0.15, mechSt.root.z)
+waterFX.updatePosition(_feet, vel)
+waterFX.fixedUpdate(dt)
+waterFX.update(dt, camSpeed)
 if (mechSt.impactShake > 0) {
   mechSt.impactShake -= dt
   const a = Math.max(0, mechSt.impactShake) * 0.25

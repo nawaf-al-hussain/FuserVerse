@@ -288,6 +288,21 @@ export function createAnimator({ mixer, clipOf, poseOnly, controller }) {
       const c = clipOf(name); if (!c) return null
       return { duration: c.duration, tracks: c.tracks.map((t) => { const v = t.values; return [t.name, t.times.length, t.name.endsWith('.position') ? [Array.from(v.slice(0, 3)).map((x) => +x.toFixed(3)), Array.from(v.slice(-3)).map((x) => +x.toFixed(3))] : undefined] }) }
     },
+    // Unity's current / next AnimatorStateInfo for a layer, read by tag or by
+    // name: the incoming state is the newest live instance, the current one the
+    // heaviest (through a transition the source keeps the weight)
+    stateInfo(li, key, value) {
+      const live = layers[li] ? layers[li].live : []
+      let heavy = null
+      for (const i of live) if (!heavy || i.weight > heavy.weight) heavy = i
+      const next = live.length ? live[live.length - 1] : null
+      return { cur: !!heavy && heavy.state[key] === value, next: !!next && next.state[key] === value }
+    },
+    // FuserController.isTagPlaying(tag, layer): the CURRENT state carries the tag
+    isTag(tag, li) { return this.stateInfo(li, 'tag', tag).cur },
+    // FuserController.isTagPlayingAbs(tag, layer): the current OR the incoming state does
+    isTagPlayingAbs(tag, li) { const t = this.stateInfo(li, 'tag', tag); return t.cur || t.next },
+    isNamePlayingAbs(name, li) { const t = this.stateInfo(li, 'name', name); return t.cur || t.next },
     // FuserController.isNamePlayingAbs(name, layer): the current or the incoming state has that NAME
     isStatePlaying(name, layer = -1) {
       for (const L of layers) {
@@ -313,6 +328,7 @@ export function createAnimator({ mixer, clipOf, poseOnly, controller }) {
     },
     // the clips contributing this frame: [name, weight, time]
     activeClips() { return [...active.entries()].map(([a, e]) => [a.getClip().name, +e.w.toFixed(2), +e.t.toFixed(2)]) },
+    debugLayer(li) { return (layers[li] ? layers[li].live : []).map((i) => ({ name: i.state.name, t: +i.normTime.toFixed(3), dur: +i.duration.toFixed(3), speed: i.speed, w: +i.weight.toFixed(2), target: i.target })) },
     debug() {
       return layers.filter((L) => L.live.length).map((L) => `L${L.index}:${L.live.map((i) => `${i.state.name}@${i.normTime.toFixed(2)}×${i.weight.toFixed(2)}`).join('+')}`).join('  ')
     },

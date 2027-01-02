@@ -1,4 +1,5 @@
 {
+ "source": "assets/monobehaviours/CamControl/37687.json (level2)",
  "pitchClamp": {
   "x": -75.0,
   "y": 75.0
@@ -6,6 +7,19 @@
  "sensitivity": 1.0,
  "defaultYOffset": 1.8,
  "fovLerpSpeed": 15.0,
+ "dynamicFovPulseEvents": [],
+ "collision": {
+  "method": 3,
+  "factorPI": 0.10000000149011612,
+  "mask": {
+   "m_Bits": 4215
+  },
+  "debug": 0,
+  "colliding": 0
+ },
+ "currentProperties": {
+  "fov": 55.0
+ },
  "profiles": {
   "Movement": {
    "offset": {
@@ -14,7 +28,8 @@
     "z": 4.0
    },
    "fov": 45.0,
-   "fovVelocityMultiplier": 1.0
+   "fovVelocityMultiplier": 1.0,
+   "additionalValues": []
   },
   "Swing": {
    "offset": {
@@ -23,7 +38,13 @@
     "z": 5.800000190734863
    },
    "fov": 55.0,
-   "fovVelocityMultiplier": 1.0
+   "fovVelocityMultiplier": 1.0,
+   "additionalValues": [
+    -0.20000000298023224,
+    -0.800000011920929,
+    50.0,
+    70.0
+   ]
   },
   "Air": {
    "offset": {
@@ -32,7 +53,11 @@
     "z": 5.25
    },
    "fov": 55.0,
-   "fovVelocityMultiplier": 0.5
+   "fovVelocityMultiplier": 0.5,
+   "additionalValues": [
+    5.25,
+    7.0
+   ]
   },
   "Wall Crawling": {
    "offset": {
@@ -41,7 +66,8 @@
     "z": 2.5
    },
    "fov": 55.0,
-   "fovVelocityMultiplier": 0.5
+   "fovVelocityMultiplier": 0.5,
+   "additionalValues": []
   },
   "Fall": {
    "offset": {
@@ -50,7 +76,8 @@
     "z": 3.0
    },
    "fov": 45.0,
-   "fovVelocityMultiplier": 0.5
+   "fovVelocityMultiplier": 0.5,
+   "additionalValues": []
   },
   "Cit": {
    "offset": {
@@ -59,7 +86,8 @@
     "z": 3.0
    },
    "fov": 40.0,
-   "fovVelocityMultiplier": 0.5
+   "fovVelocityMultiplier": 0.5,
+   "additionalValues": []
   },
   "Slingshot": {
    "offset": {
@@ -68,7 +96,13 @@
     "z": 4.0
    },
    "fov": 45.0,
-   "fovVelocityMultiplier": 0.5
+   "fovVelocityMultiplier": 0.5,
+   "additionalValues": [
+    35.0,
+    55.0,
+    3.700000047683716,
+    2.5
+   ]
   },
   "Car Chasing (Stopping)": {
    "offset": {
@@ -77,7 +111,8 @@
     "z": 3.0
    },
    "fov": 18.0,
-   "fovVelocityMultiplier": 0.5
+   "fovVelocityMultiplier": 0.5,
+   "additionalValues": []
   },
   "Combat": {
    "offset": {
@@ -86,7 +121,15 @@
     "z": 7.0
    },
    "fov": 45.0,
-   "fovVelocityMultiplier": 0.5
+   "fovVelocityMultiplier": 0.5,
+   "additionalValues": [
+    7.0,
+    5.0,
+    45.0,
+    35.0,
+    -0.5,
+    -0.699999988079071
+   ]
   },
   "Swim": {
    "offset": {
@@ -95,7 +138,8 @@
     "z": 5.5
    },
    "fov": 45.0,
-   "fovVelocityMultiplier": 1.0
+   "fovVelocityMultiplier": 1.0,
+   "additionalValues": []
   },
   "AirTrick": {
    "offset": {
@@ -104,7 +148,8 @@
     "z": 5.0
    },
    "fov": 55.0,
-   "fovVelocityMultiplier": 0.5
+   "fovVelocityMultiplier": 0.5,
+   "additionalValues": []
   },
   "Glide": {
    "offset": {
@@ -113,7 +158,11 @@
     "z": 4.5
    },
    "fov": 60.0,
-   "fovVelocityMultiplier": 1.0
+   "fovVelocityMultiplier": 1.0,
+   "additionalValues": [
+    50.0,
+    70.0
+   ]
   },
   "ZipToPoint": {
    "offset": {
@@ -122,7 +171,11 @@
     "z": 4.0
    },
    "fov": 45.0,
-   "fovVelocityMultiplier": 0.5
+   "fovVelocityMultiplier": 0.5,
+   "additionalValues": [
+    45.0,
+    30.0
+   ]
   },
   "Room": {
    "offset": {
@@ -131,7 +184,8 @@
     "z": 1.2000000476837158
    },
    "fov": 65.0,
-   "fovVelocityMultiplier": 4.0
+   "fovVelocityMultiplier": 4.0,
+   "additionalValues": []
   }
  },
  "swingCurve": [

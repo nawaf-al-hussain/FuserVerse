@@ -57,6 +57,8 @@ export function fileOf(path){
   if(/^\/lab-assets\/[\w-]+\.glb$/.test(path))return {source:path,type:'model/gltf-binary',cache:kept}
   // fv-68: the lab's animator controller and camera data (exports of the game's own assets)
   if(/^\/lab-assets\/[\w-]+\.json$/.test(path))return {source:path,type:'application/json',cache:kept}
+  // fv-70: the water clips (the game's own audio, encoded to mp3) for the lab's WaterParticle port
+  if(/^\/lab-assets\/audio\/[\w-]+\.mp3$/.test(path))return {source:path,type:'audio/mpeg',cache:kept}
   // fv-68: the city's geometry, material table, sky / reflection faces and textures
   const cityAsset=path.match(/^\/lab-assets\/city(?:\/[\w-]+)?\/([\w-]+)\.(glb|json|jpg)$/)
   if(cityAsset)return {source:path,type:cityAsset[2]==='glb'?'model/gltf-binary':cityAsset[2]==='json'?'application/json':'image/jpeg',cache:kept}

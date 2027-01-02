@@ -6,6 +6,20 @@
 // points from the block's heightfield (RECREATION, labeled below).
 //
 // Frame order in FuserController::Update: UpdateZipPoint(input) → UpdateMechanism.
+//
+// FuserZipMove (the component beside the FuserZipPoints): MovePath[] with local
+// A, B, WebAttach, UI points; Initialize() transforms them to world space
+// relative to the zip point and sets Dir = normalize(B − A); PossiblePath(dir)
+// picks the path whose Dir dots best with dir (above 0.5). When the aimed zip
+// point has such a path in the camera's direction, UpdateZipPoint stores the
+// path (B as _lastSavedPointB) and the arrival runs <ZipSpin>d__26 instead of
+// the perch: the character spins to face the path while travelling from the
+// point to B (t += dt × 0.9, rotation Lerp(ra, rb, t × 10)), then launches with
+// force = forward × 15. The loaded city block has no FuserZipMove objects (all
+// 55 are in level2), so the lab gives every derived point the 4-way pattern
+// 50 of the game's 55 components use (lab-assets/zipmove.json; RECREATION of
+// placement, the game's geometry). The ZipSpin state plays the ZipTank clip at
+// 1.5× (the controller's motion).
 import * as THREE from 'three'
 
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z)
@@ -31,6 +45,40 @@ export function createZipToPoint({ data }) {
     cornerTimer: 0, cooldownUntil: 0,
     hand: { active: false, step: 0, t: 0 },   // the ZipHand coroutine
     points: [],                   // the derived zip points
+    movePath: null, pointB: V3(),  // CurrentActiveMovePath / _lastSavedPointB
+    spin: { active: false, t: 0, ra: null, rb: null, wait: 0 },   // <ZipSpin>d__26
+  }
+  // the game's 4-way pattern (FuserZipMove level2): A→B 7.5 m along ±x / ±z, 5.5 m below the point
+  const PATHS = (data.zipmove && data.zipmove.pattern) || [
+    { A: [-3.5, -5.5, 0], B: [4, -5.5, 0], WebAttach: [-1.7, -5.35, 0], UI: [-1.7, -4.45, 0] },
+    { A: [3.5, -5.5, 0], B: [-4, -5.5, 0], WebAttach: [1.7, -5.35, 0], UI: [1.7, -4.45, 0] },
+    { A: [0, -5.5, 3.5], B: [0, -5.5, -4], WebAttach: [0, -5.35, 1.7], UI: [0, -4.45, 1.7] },
+    { A: [0, -5.5, -3.5], B: [0, -5.5, 4], WebAttach: [0, -5.35, -1.7], UI: [0, -4.45, -1.7] },
+  ]
+  // FuserZipMove::PossiblePath(dir) — the path whose Dir dots best with dir, above 0.5
+  function possiblePath(point, dir) {
+    let best = null, bestDot = 0.5
+    // the game's paths are placed by hand so B lies in open air past the corner;
+    // the lab keeps only the directions that lead away from the point's building
+    // (RECREATION of placement)
+    const outward = point.center ? [(point.x - point.center[0]), (point.z - point.center[1])] : null
+    const ol = outward ? Math.hypot(outward[0], outward[1]) || 1 : 1
+    const candidates = PATHS.filter((p) => {
+      // the game's paths end in open air past the corner; a path whose B would be inside
+      // the lab's heightfield is not offered
+      if (groundY && groundY(point.x + p.B[0], point.z + p.B[2]) + 0.6 > point.y + p.B[1]) return false
+      if (!outward) return true
+      const dx = p.B[0] - p.A[0], dz = p.B[2] - p.A[2], l = Math.hypot(dx, dz) || 1
+      return (dx / l) * (outward[0] / ol) + (dz / l) * (outward[1] / ol) > 0.3
+    })
+    for (const p of (candidates.length ? candidates : PATHS)) {
+      const d = V3(p.B[0] - p.A[0], p.B[1] - p.A[1], p.B[2] - p.A[2]).normalize()
+      const dot = d.x * dir.x + d.y * dir.y + d.z * dir.z
+      if (dot > bestDot) { bestDot = dot; best = p }
+    }
+    if (!best) return null
+    return { A: V3(point.x + best.A[0], point.y + best.A[1], point.z + best.A[2]), B: V3(point.x + best.B[0], point.y + best.B[1], point.z + best.B[2]),
+      WebAttach: V3(point.x + best.WebAttach[0], point.y + best.WebAttach[1], point.z + best.WebAttach[2]), UI: V3(point.x + best.UI[0], point.y + best.UI[1], point.z + best.UI[2]) }
   }
 
   // ---- Fuser.get_ZipPointAnimation ----
@@ -60,6 +108,10 @@ export function createZipToPoint({ data }) {
     // StartCoroutine(ZipHand(ZipPointAnimation))
     st.hand.active = true; st.hand.step = 0; st.hand.t = 0
     st.hand.anim = zipPointAnimation(F)
+    // the move path found for this point by UpdateZipPoint (recomputed here so a direct start works)
+    st.movePath = possiblePath(point, ctx.camera().fwd)
+    if (st.movePath) st.pointB.copy(st.movePath.B)
+    st.spin.active = false; st.spin.wait = 0
   }
 
   // ---- <ZipHand>d__25::MoveNext: 0.1 s → web line; 0.3 s → the move starts ----
@@ -104,9 +156,12 @@ export function createZipToPoint({ data }) {
         if (st.mover > 0.5 && (F.isJumpingAnim || jump)) st.pointLaunch = true
         return
       }
-      // arrived
+      // arrived (the game's isZipSpin guard: once the spin owns the arrival, this
+      // branch returns before anything else)
+      if (st.spin.active || st.spin.wait > 0) return
       ctx.animator.set('Swing', 1)
       ctx.stopWeb()
+      if (st.movePath) { startZipSpin(ctx); return }   // CurrentActiveMovePath → the zip spin
       ctx.speedLines(0)
       if (st.pointLaunch) {
         // the point launch: Air, _gravity = _pointJumpForce, force = forward × _pointJumpForce
@@ -123,7 +178,7 @@ export function createZipToPoint({ data }) {
         ctx.animator.crossFade('CornerSit', 0.1, { layer: 1 })
         st.cornerTimer = 0
         F.State = ZIP_STATE.CornerIdle
-        ctx.pulse('Corner Sit')
+        ctx.pulse('Zip To Crouch')
       }
       return
     }
@@ -158,6 +213,52 @@ export function createZipToPoint({ data }) {
     }
   }
 
+  // ---- <ZipSpin>d__26::MoveNext ----
+  // start: _t = 0; ra = hips.rotation; rb = the yaw facing (B − point); the
+  // camera ignores colliders; SpeedLines.Weight = 0.5; DynamicFOV.ClearAll.
+  // each frame while _t < 1 and the spin animation is playing: hips.position =
+  // Lerp(point, B, _t), hips.rotation = Lerp(ra, rb, clamp01(_t × 10)), _t += dt × 0.9.
+  // end: State = Air; colliders count again; force = hips.forward × 15; wait 1 s.
+  // (the game ends the spin when the ZipSpin state stops playing on layer 1)
+  function startZipSpin(ctx) {
+    const F = ctx.fuser
+    const sp = st.spin
+    sp.t = 0
+    sp.ra = ctx.hipsQuaternion()
+    const d = V3(st.pointB.x - st.savedPoint.x, 0, st.pointB.z - st.savedPoint.z)
+    sp.rb = ctx.yawQuaternion(Math.atan2(d.x, d.z))
+    sp.active = true
+    F.isZipSpin = true
+    ctx.beginZipSpin()
+    ctx.setIgnoreColliders(true)
+    ctx.speedLines(0.5)
+    ctx.clearFovPulses()
+    ctx.animator.crossFade('ZipSpin', 0.1, { layer: 1 })   // CrossFadeInFixedTime("ZipSpin", 0.1)
+  }
+  function updateZipSpin(ctx, dt) {
+    const sp = st.spin
+    if (!sp.active) return
+    const F = ctx.fuser
+    if (sp.wait > 0) { sp.wait -= dt; if (sp.wait <= 0) sp.active = false; return }
+    if (sp.t >= 1.0 || !F.isZipSpin) {
+      F.State = ctx.STATE.Air
+      ctx.setIgnoreColliders(false)
+      const f = ctx.hipsForward()
+      ctx.setForce(f.x * 15, f.y * 15, f.z * 15)
+      ctx.endZipSpin()
+      sp.wait = 1.0
+      ctx.pulse('Zip Spin Launch')
+      return
+    }
+    const k = clamp01(sp.t)
+    ctx.setPosition(
+      st.savedPoint.x + (st.pointB.x - st.savedPoint.x) * k,
+      st.savedPoint.y + (st.pointB.y - st.savedPoint.y) * k,
+      st.savedPoint.z + (st.pointB.z - st.savedPoint.z) * k)
+    ctx.slerpHips(sp.ra, sp.rb, clamp01(sp.t * 10))
+    sp.t += dt * 0.9
+  }
+
   // ---- FuserZipToPoint::UpdateZipPoint(input): the aim and the start ----
   // The game casts a sphere (Radius 1, MaxDistance 70, layerMask) from the camera,
   // reads FuserZipPoints off the hit, checks the line of sight (HitCapsule.
@@ -181,7 +282,10 @@ export function createZipToPoint({ data }) {
       if (along < bestD) { bestD = along; best = p }
     }
     st.target = best
-    ctx.setCrosshair(best)
+    // GetComponent<FuserZipMove>().PossiblePath(camera.forward): a path in the camera's direction
+    st.movePath = best ? possiblePath(best, cam.fwd) : null
+    if (st.movePath) st.pointB.copy(st.movePath.B)
+    ctx.setCrosshair(st.movePath ? st.movePath.UI : best)
     if (input && best && ctx.now() >= st.cooldownUntil) {
       st.cooldownUntil = ctx.now() + 0.5
       startZipPoint(ctx, best)
@@ -223,17 +327,21 @@ export function createZipToPoint({ data }) {
       const ti = topCells.map((c) => c[0]), tj = topCells.map((c) => c[1])
       const a = Math.min(...ti), b = Math.max(...ti), c = Math.min(...tj), d = Math.max(...tj)
       const corners = [[a, c], [b, c], [a, d], [b, d]]
+      const center = [(at(a, c).x + at(b, d).x) / 2, (at(a, c).z + at(b, d).z) / 2]
       for (const [i, j] of corners) {
         // snap to the nearest top cell when the bounding corner is a lower tier
         let best = null, bd = Infinity
         for (const [ci, cj] of topCells) { const dd = Math.abs(ci - i) + Math.abs(cj - j); if (dd < bd) { bd = dd; best = [ci, cj] } }
-        pts.push(V3(at(best[0], best[1]).x, at(best[0], best[1]).y, at(best[0], best[1]).z))
+        const pt = V3(at(best[0], best[1]).x, at(best[0], best[1]).y, at(best[0], best[1]).z)
+        pt.center = center
+        pts.push(pt)
       }
     }
     return pts
   }
 
-  function setPoints(points) { st.points = points }
+  function setPoints(points, groundYAt) { st.points = points; groundY = groundYAt || null }
+  let groundY = null
 
-  return { st, ctor, TRIGGER_RADIUS, zipPointAnimation, startZipPoint, updateZipHand, updateMechanism, updateZipPoint, derivePoints, setPoints }
+  return { st, ctor, TRIGGER_RADIUS, PATHS, possiblePath, zipPointAnimation, startZipPoint, updateZipHand, updateMechanism, updateZipSpin, updateZipPoint, derivePoints, setPoints }
 }
