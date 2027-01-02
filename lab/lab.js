@@ -25,7 +25,7 @@ import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { createZipToPoint, ZIP_STATE } from './zip-point-core.js'
 import { createSwingMechanic } from './swing-core.js'
-import { createFuserMovement, createJumpState, STATE, clamp01, moveTowards } from './movement-core.js'
+import { createFuserMovement, createJumpState, STATE, clamp01, moveTowards, MOVEMENT_DEFAULTS } from './movement-core.js'
 import { createAnimator } from './animator-core.js'
 import { createCamControl } from './camera-core.js'
 import { createSpeedLines, createSfx, createWaterFX } from './fx-core.js'
@@ -305,18 +305,26 @@ const animParams = animator.params
 window.__animator = animator  // the probe hook
 // ---------- the camera: CamControl on the game's own view profiles ----------
 const cameraData = await (await fetch('/lab-assets/camera.json')).json()
-const camCtl = createCamControl({ camera, data: cameraData, collide: (from, to) => {
-  // the city blocks the camera: the first wall between the character and the camera
-  if (!cityMeshes.length) return Infinity
-  const d = to.clone().sub(from); const len = d.length()
-  raycaster.set(from, d.normalize()); raycaster.far = len
+cameraData.sprintSpeed = MOVEMENT_DEFAULTS.SprintSpeed   // FuserController::Velocity's cap (movement+0x14)
+// the camera's physics queries: the city meshes stand in for the game's colliders
+// (AdvCamCollision casts on a layer mask; the lab has one set of geometry)
+const cityRaycast = (origin, dir, far) => {
+  if (!cityMeshes.length) return null
+  raycaster.set(origin, dir); raycaster.far = far
   const hit = raycaster.intersectObjects(cityMeshes, false)[0]
-  return hit ? hit.distance : Infinity
-} })
+  return hit ? { distance: hit.distance, point: hit.point, normal: hit.face ? hit.face.normal.clone().transformDirection(hit.object.matrixWorld) : dir.clone().negate() } : null
+}
+const camCtl = createCamControl({ camera, data: cameraData, raycast: cityRaycast })
 status(`the canonical rig + ${animations.length} authentic clips loaded · the game's animator controller (${controller.layers.length} layers) · camera`)
 window.__cam = camCtl  // the probe hook
 // SpeedLines (FuserController's effect) and WaterParticle (WaterManager's prefab)
-const speedLines = createSpeedLines({ camera, stage })
+// the game's particle systems (WaterParticle's foam / jet / splash, SpeedLines' streaks and
+// vignette) — lab-assets/particles.json + textures, exported from the game bundle
+const particleData = await (await fetch('/lab-assets/particles.json')).json()
+const texLoader = new T.TextureLoader()
+const loadTex = async (url) => { try { const t = await texLoader.loadAsync(url); t.colorSpace = T.SRGBColorSpace; return t } catch (e) { console.warn('texture failed', url, e); return null } }
+const particleTex = { foam: await loadTex('/lab-assets/particles/water-foam-Liquid02.png'), jet: await loadTex('/lab-assets/particles/water-jet-Liquid01_tiled.png'), splash: await loadTex('/lab-assets/particles/water-splash-LDR_LLL1_25.png') }
+const speedLines = createSpeedLines({ camera, scene, stage, vignetteUrl: '/lab-assets/particles/speedlines-vignette.png', data: particleData })
 // the audio context needs a user gesture first; the clips are the game's
 // (SpideyReverseEng assets/audio, encoded to mp3 for the web)
 let sfx = null
@@ -326,7 +334,9 @@ const ensureSfx = () => {
     .then((x) => { sfx = x; if (sfx.ctx.state === 'suspended') sfx.ctx.resume() }).catch((e) => console.warn('audio unavailable', e))
 }
 window.addEventListener('keydown', ensureSfx, { once: true }); window.addEventListener('pointerdown', ensureSfx, { once: true })
-const waterFX = createWaterFX({ scene, sfx: { loop: (...a) => sfx.loop(...a), oneshot: (...a) => sfx.oneshot(...a) }, get sfxReady() { return !!sfx && !(sfx instanceof Promise) } })
+const ready = () => !!sfx && !(sfx instanceof Promise)   // the audio handle exists only after the first user gesture
+const waterFX = createWaterFX({ scene, data: particleData, textures: particleTex, sfx: { loop: (...a) => (ready() ? sfx.loop(...a) : null), oneshot: (...a) => { if (ready()) sfx.oneshot(...a) } } })
+// the clips load on the first user gesture; until then there is no audio handle
 const _feet = new T.Vector3()
 // CamControl's DynamicFOV pulses (ValuePulseModifier.AddInOutEvent(value, in,
 // name, out)): the two the zip code raises
@@ -416,7 +426,7 @@ function syncFlagsFromAnimator() {
   // the Mode parameter mirrors the player state (Normal 0, Swinging 1, SwingEnd 2,
   // wall crawl 3, Air 4, Combat 5, anything else -1)
   const S = fuser.State
-  animator.set('Mode', S === STATE.Normal ? 0 : S === STATE.Air ? 4 : S === 4 ? 3 : S === 0x20 ? 5 : S === STATE.Swinging ? 1 : S === STATE.SwingEnd ? 2 : -1)
+  animator.set('Mode', S === STATE.Normal ? 0 : S === STATE.Air ? 4 : S === 4 ? 3 : S === 0x20 ? 5 : S === STATE.Swinging ? 1 : S === STATE.Gliding ? 2 : -1)
 }
 // FuserController::AnimLayerControl's layer weights (verbatim). The air layer (1):
 // weight 1 while its current state is not Air-tagged (jump, swing end, zip, crash,
@@ -435,7 +445,7 @@ function syncLayerWeights(dt) {
   animator.setLayerWeight(5, moveTowards(animator.getLayerWeight(5), fuser.State === 4 ? 1 : 0, dt * 8))
   // WindAdd: 1 in a swing end; in Air / crawl it eases toward |vertical speed| / 30 at
   // 6/s (and AirTime advances by the game's per-frame 0.1); 0 otherwise
-  if (fuser.State === STATE.SwingEnd) windAdd = 1
+  if (fuser.State === STATE.Gliding) windAdd = 1
   else if (fuser.State === STATE.Air || fuser.State === 4) {
     windAdd = moveTowards(windAdd, Math.abs(mv._gravity) / 30, dt * 6)
     animator.set('AirTime', animator.get('AirTime') + 0.1)
@@ -588,7 +598,7 @@ function endSwing(fullEnd) {
   // it hands off to Air or Fall_Loop by itself
   animator.play(endName, { layer: 1 })
   mechSt.phase = 'end'
-  fuser.State = STATE.SwingEnd
+  fuser.State = STATE.Air   // FuserSwing::UpdateSwing at the release: State = Air, animator.Play(SwingEnd) — the SwingEnd clip sets isSwingEnd
   mv.forceFall()
 }
 
@@ -770,7 +780,7 @@ function mechFrame(dt) {
       // (the force vector dumps at 1.5/s falling / 0.75/s otherwise). The
       // game's swing code integrates the vertical velocity through this
       // state; the lab integrates _gravity with the same -15 × falloff.
-      fuser.State = STATE.SwingEnd
+      fuser.State = STATE.Air   // the release: State = Air while the SwingEnd clip plays
       fuser.isGrounded = mechSt.root.y <= groundYAt(mechSt.root.x, mechSt.root.z) + 0.9 + 1e-3
       mv.updateFallTimer(dt)
       mv.updateForce(dt)
@@ -933,20 +943,26 @@ const velYaw = velocityHeadingYaw(dt)
 const camState = mechSt.phase === 'swing' ? 'Swing'
   : fuser.isGrounded ? 'Movement'
   : fuser.isFalling ? 'Fall' : 'Air'
-window.__dbg = { frame, zipWeb, swing, zipPoint, CITY, zipMarker, ikDebug: () => ({ r: +ikHands.r.w.toFixed(2), rg: +ikHands.r.goal.toFixed(2), l: +ikHands.l.w.toFixed(2), lg: +ikHands.l.goal.toFixed(2) }), scene, camera, mechSt, towers, carrier, cityMeshes, renderer, clip: (n) => byName.get(n), mv, fuser, jumpState, groundYAt, raycast: traversalCtx.raycast, animator, ctx: traversalCtx, feet: () => footProbes.map((b) => b.getWorldPosition(new T.Vector3())), step: (dt) => { mechFrame(dt); mixer.update(dt); animator.postUpdate(); carrier.position.copy(mechSt.root); carrier.rotation.y = mechSt.rigYaw; carrier.updateMatrixWorld(true); applySwingIK(dt) }, footBones: () => footProbes }
+window.__dbg = { frame, zipWeb, swing, zipPoint, CITY, zipMarker, ikDebug: () => ({ r: +ikHands.r.w.toFixed(2), rg: +ikHands.r.goal.toFixed(2), l: +ikHands.l.w.toFixed(2), lg: +ikHands.l.goal.toFixed(2) }), scene, camera, mechSt, towers, carrier, cityMeshes, renderer, clip: (n) => byName.get(n), mv, fuser, jumpState, groundYAt, raycast: traversalCtx.raycast, cityRaycast, animator, ctx: traversalCtx, feet: () => footProbes.map((b) => b.getWorldPosition(new T.Vector3())), step: (dt) => { mechFrame(dt); mixer.update(dt); animator.postUpdate(); carrier.position.copy(mechSt.root); carrier.rotation.y = mechSt.rigYaw; carrier.updateMatrixWorld(true); applySwingIK(dt) }, footBones: () => footProbes }
 if (!window.__freeCam) {
   // the character's world orientation (UpdateSwingAngle reads eulerAngles.x, the
   // swing branch its z, the zip branch its y)
   _q3.copy(carrier.quaternion)
   const rigE = new T.Euler().setFromQuaternion(_q3, 'YXZ')
-  camCtl.update(dt, {
+  camCtl.update(dt, Object.assign({
     root: mechSt.root, state: fuser.State, speed: vel.length(),
     swing: animParams.Swing, isJumpHold: fuser.isJumpHold, hold: animParams.Hold,
     isFalling: fuser.isFalling, isSwingEnd: fuser.isSwingEnd, inWater: fuser.isInWater, surf: !!mv.surf,
     isZapTop: fuser.isZapTop, isCrawlTop: animator.isNamePlayingAbs('Crawl_Top', 1),
+    // the remaining branches' inputs: the crawl (Speed / Lean floats, crawlOnce), combat (no
+    // enemies in the lab), the glider (layer-2 state names, FuserGlide.X_OFFSET), the slingshot hold
+    speedParam: animParams.Speed, lean: animParams.Lean ?? 0, crawlOnce: false,   // no FuserWallCrawl component in the lab maxSearchLength: swingData.grappleSearch.maxSearchLength,
+    isFinisher: false, isFighting: false, combatTarget: null,
+    glideStarting: animator.isTag('Glide_Start', 2) && !animator.isNamePlayingAbs('Glide', 2), glideX: 0,
+    isSlingHold: false, speedLines: (v) => speedLines.setWeight(v),
     rootYaw: rigE.y / DEG, rigYaw: rigE.y, rigPitch: rigE.x / DEG, rigRoll: rigE.z / DEG,
     rootForward: new T.Vector3(0, 0, 1).applyQuaternion(_q3),
-  })
+  }, window.__camOverride || {}))   // the probe hook: force a branch's inputs
 }
 // the effects: SpeedLines (gameplay pushes Weight; the falling hook is a floor)
 speedLines.floorWeight(mv.speedLines || 0)

@@ -266,7 +266,7 @@ export function createZipToPoint({ data }) {
   // the same geometry against its derived trigger volumes (RECREATION).
   function updateZipPoint(ctx, input) {
     const F = ctx.fuser
-    if (F.State === ZIP_STATE.ZipPoint || F.State === ZIP_STATE.CornerIdle || F.State === ctx.STATE.Crawl) return
+    if (F.State === ZIP_STATE.ZipPoint || F.State === ZIP_STATE.CornerIdle || F.State === ctx.STATE.WallCrawling) return
     const cam = ctx.camera()
     let best = null, bestD = Infinity
     for (const p of st.points) {

@@ -17,6 +17,10 @@
   "debug": 0,
   "colliding": 0
  },
+ "finisherDrive": {
+  "x": 0.0,
+  "y": 0.0
+ },
  "currentProperties": {
   "fov": 55.0
  },

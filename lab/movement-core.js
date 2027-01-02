@@ -64,7 +64,11 @@ export function evalHermite(keys, t) {
   return last.value
 }
 
-export const STATE = { Normal: 1, Air: 2, Swinging: 0x40, SwingEnd: 0x80, Crawl: 0x20 }
+// Fuser.state (the il2cpp enum): Locomotion 1, Air 2, WallCrawling 4, ZipToPoint 8, Crouch 0x10,
+// Combat 0x20, Swinging 0x40, Gliding 0x80, Interaction 0x100. The swing end is NOT a state of
+// its own: FuserSwing::UpdateSwing sets Air and plays the SwingEnd clip (Fuser.isSwingEnd mirrors
+// the clip); 0x80 is the glider.
+export const STATE = { Normal: 1, Air: 2, WallCrawling: 4, ZipToPoint: 8, Crouch: 0x10, Combat: 0x20, Swinging: 0x40, Gliding: 0x80, Interaction: 0x100 }
 
 // InputManager::Jump_State — 1 press, 2 held, 3 release, 0 otherwise
 export function createJumpState() {
@@ -111,7 +115,7 @@ export function createFuserMovement({ fuser, anim, body, ground, skills }) {
     let s = fuser.TraversalSpeed
     if (fuser.State === STATE.Swinging) {
       s += dt * (clamp01(anim.getFloat('Swing')) - 0.5)
-    } else if (fuser.State === STATE.SwingEnd) {
+    } else if (fuser.State === STATE.Gliding) {
       s += dt * -0.75            // the glide-term half of this branch (glide.a - glide.b)*dt*0.1 is 0 without the glide leg
     } else {
       if (!fuser.isFalling) s -= dt * (fuser.isSwingEnd ? 1.0 : 0.1)
@@ -246,7 +250,7 @@ export function createFuserMovement({ fuser, anim, body, ground, skills }) {
     if (!m._waterOnce) m._waterOnce = true
     const fm = Math.sqrt(m.force.x * m.force.x + m.force.y * m.force.y + m.force.z * m.force.z) / 2.5
     let f = fm < 10 ? fm : 10
-    if (fuser.State === 0x80) f = 5.0
+    if (fuser.State === STATE.Gliding) f = 5.0
     if (f >= 0.5) {
       if (m.skills.waterSurf > 0) { m._waterSurfForce = f * 5.0; m.surf = true }
       // WaterParticle.SetParticle(true)
@@ -303,7 +307,7 @@ export function createFuserMovement({ fuser, anim, body, ground, skills }) {
   m.updateMovement = function (directionInput, l_stick, run, jump, water, dt) {
     const F = fuser
     if (F.State < 0x11 && ((1 << F.State) & 0x10110) !== 0) return
-    if (F.State === STATE.Swinging || F.State === STATE.SwingEnd) return
+    if (F.State === STATE.Swinging || F.State === STATE.Gliding) return   // the game: State == 0x40 || State == 0x80
     const isGrounded = F.isGrounded
     let blockMove, lockAnim
     // blockMove (bVar14): the decompile's chain — true while a jump hold has
@@ -330,7 +334,7 @@ export function createFuserMovement({ fuser, anim, body, ground, skills }) {
     // speed selection
     let off = isGrounded ? 0x10 : 0x14
     if (run) off = 0x14
-    if (F.State === STATE.Crawl) off = 0x14
+    if (F.State === STATE.WallCrawling) off = 0x14
     if (water) off = 0x1c
     let speed = off === 0x10 ? m.JogSpeed : off === 0x14 ? m.SprintSpeed : m.SwimSpeed
     if (blockMove) speed = 0
