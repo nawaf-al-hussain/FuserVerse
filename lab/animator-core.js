@@ -296,6 +296,12 @@ export function createAnimator({ mixer, clipOf, poseOnly, controller }) {
       }
       return false
     },
+    // the incoming (or current, outside a transition) state's tag on a layer
+    nextStateTag(li, tag) {
+      const L = layers[li], live = L ? L.live : []
+      const i = live.length ? live[live.length - 1] : null
+      return !!i && i.state.tag === tag
+    },
     // Fuser::CheckCrashFall: the air layer's current state is WallCrashFalling and
     // the incoming state is not yet Null_Air (Unity's GetNextAnimatorStateInfo
     // returns the current state itself outside a transition)

@@ -37,7 +37,7 @@ await page.evaluate(() => {
   for (let t = 2; t < 12; t += 0.05) { if (d.groundYAt(429.8 + cx * t, -793.3 + sz * t) + 0.9 > 44) { edge = t; break } }
   let stand = edge + 1.4
   for (; stand > edge - 2; stand -= 0.1) { const o = new T(429.8 + cx * stand, 45, -793.3 + sz * stand); if (d.raycast(o.clone().add(new T(0, 1, 0)), new T(cx, 0, sz), 1.0)) break }
-  d.mechSt.root.set(429.8 + cx * (stand - 4), 46, -793.3 + sz * (stand - 4)); d.mechSt.rigYaw = Math.atan2(cx, sz); d.fuser.State = 2; d.mv._gravity = 0
+  d.mechSt.root.set(429.8 + cx * (stand - 4), 46, -793.3 + sz * (stand - 4)); d.mechSt.rigYaw = Math.atan2(cx, sz); d.fuser.State = 0x80; d.mechSt.phase = 'end'; d.mv._gravity = 0; d.animator.crossFade('SwingEnd1', 0.05, { layer: 1 })   // a swing-end flight into the facade (the lab's end phase)
   Object.assign(d.mv.force, { x: cx * 14, y: 0, z: sz * 14 })   // swinging into the facade
 })
 await run(1)

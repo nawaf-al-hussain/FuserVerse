@@ -284,10 +284,10 @@ export function createSwingMechanic({ hasClip, data }){
   // and the vertical velocity.
   function updateWallCrash(run, ctx) {
     const F = ctx.fuser
-    if (F.isQuickZip) return false
-    if (F.isSwingEnd && !run) return false
-    if (F.isPointLaunch) return false
-    if (F.State === ctx.STATE.SwingEnd) return false
+    // the decompile's nesting: the crash is checked only while quick-zipping (the
+    // air-zip states play), in a swing end without run, after a point launch, or
+    // in the SwingEnd state — swinging or zipping into a facade, never a plain fall
+    if (!(F.isQuickZip || (F.isSwingEnd && !run) || F.isPointLaunch || F.State === ctx.STATE.SwingEnd)) return false
     if (F.isWallCrash) return false
     if (ctx.animator.isInTransition(1)) return false
     if (ctx.now() < ctx.cooldownUntil()) return false

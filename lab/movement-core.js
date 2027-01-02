@@ -225,6 +225,41 @@ export function createFuserMovement({ fuser, anim, body, ground, skills }) {
     }
   }
 
+  // ---- FuserMovement::WaterSurf(isInWater) (verbatim) ----
+  // The surf force builds from the entry speed (|force| / 2.5, capped at 10; a
+  // swing-end entry counts 5) when the WaterSurf skill is unlocked, and decays at
+  // 4/s; past 3 the character is surfing (the 'Surf' bool drives the water layer,
+  // WindAdd = 0.35 + force / 15, speed lines = min(1, force / 15) × 0.5).
+  m.waterSurf = function (isInWater, dt) {
+    const dec = dt * 4.0
+    const d = 0 - m._waterSurfForce
+    m._waterSurfForce = Math.abs(d) <= dec ? 0 : m._waterSurfForce + Math.sign(d) * dec
+    const anim2 = anim
+    if (!isInWater) {
+      if (m._waterOnce) {
+        m._waterOnce = false
+        anim2.setBool('Surf', false)      // the water particles switch off here in the game
+      }
+      if (m._waterSurfForce > 0 && fuser.isGrounded) m._waterSurfForce = 0
+      return
+    }
+    if (!m._waterOnce) m._waterOnce = true
+    const fm = Math.sqrt(m.force.x * m.force.x + m.force.y * m.force.y + m.force.z * m.force.z) / 2.5
+    let f = fm < 10 ? fm : 10
+    if (fuser.State === 0x80) f = 5.0
+    if (f >= 0.5) {
+      if (m.skills.waterSurf > 0) { m._waterSurfForce = f * 5.0; m.surf = true }
+      // WaterParticle.SetParticle(true)
+    }
+    if (m._waterSurfForce < 3 && m.surf) m.surf = false
+    const v = m._waterSurfForce / 15
+    let w = v + 0.35
+    if (w > 1.5) w = 1.5
+    if (w < 0) w = 0
+    anim2.setFloat('WindAdd', w)
+    anim2.setBool('Surf', m.surf)
+    if (m.surf) m.speedLines = Math.min(1, v) * 0.5
+  }
   // ---- FuserMovement::UpdateForce (verbatim) ----
   m.updateForce = function (dt) {
     if (m._waterSurfForce > 0.1) {
